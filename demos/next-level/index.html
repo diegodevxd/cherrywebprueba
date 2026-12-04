@@ -37,16 +37,16 @@
         .nav-menu a:hover { color: var(--accent); }
 
         .tag {
-            display: inline-block; font-size: 0.74rem; font-weight: 700;
-            letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem;
+            display: inline-block; font-size: 0.75rem; font-weight: 700;
+            letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 0.7rem;
         }
-        h1 { font-size: clamp(2.1rem, 4.6vw, 3.3rem); line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 1rem; }
+        h1 { font-size: clamp(2.05rem, 4.5vw, 3.25rem); line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 1rem; }
         h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -0.02em; margin-bottom: 0.7rem; }
-        .sub { color: var(--soft); max-width: 60ch; margin-bottom: 2rem; }
+        .sub { color: var(--soft); max-width: 60ch; margin-bottom: 1.85rem; }
 
         .btn {
             display: inline-flex; align-items: center; gap: 0.5rem;
-            padding: 0.78rem 1.3rem; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+            min-height: 44px; padding: 0.75rem 1.3rem; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
             cursor: pointer; border: 1px solid transparent; transition: transform 0.2s ease, background-color 0.2s ease;
         }
         .btn:hover { transform: translateY(-2px); }
@@ -56,18 +56,24 @@
 
         /* 1. Hero */
         .hero {
-            padding-block: clamp(2.5rem, 6vw, 5rem);
-            display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.2rem; align-items: center;
+            padding-block: clamp(2.4rem, 5.5vw, 4.5rem);
+            display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2.2rem; align-items: center;
         }
-        .hero-card {
-            background: linear-gradient(140deg, #dff1f5, #c3e4ec);
-            border: 1px solid var(--line); border-radius: 22px; padding: 2rem;
-            display: flex; flex-direction: column; gap: 1rem;
+        .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+        .hero-visual {
+            background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
         }
-        .hero-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .hero-photo { aspect-ratio: 3 / 2; background: var(--alt); overflow: hidden; }
+        .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero-caption-bar {
+            padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 0.65rem;
+            border-top: 1px solid var(--line);
+        }
+        .hero-caption-bar p { font-size: 0.96rem; font-weight: 700; color: var(--ink); }
+        .hero-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
         .pill {
-            background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
-            padding: 0.35rem 0.8rem; font-size: 0.8rem; font-weight: 600;
+            background: var(--alt); border: 1px solid var(--line); border-radius: 999px;
+            padding: 0.3rem 0.75rem; font-size: 0.78rem; font-weight: 600; color: var(--ink);
         }
 
         section.band { padding: clamp(3rem, 6vw, 4.5rem) 0; }
@@ -85,6 +91,7 @@
             gap: 1rem; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line);
             border-radius: 15px; padding: 1.25rem 1.5rem;
         }
+        .pdf-status { font-size: 0.84rem; color: var(--accent-dark); margin-top: 0.25rem; font-weight: 600; }
         .pdf-btns { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 
         /* 4. Carrusel de Testimonios */
@@ -96,28 +103,43 @@
         .testi-author { font-size: 0.9rem; font-weight: 700; color: var(--accent-dark); }
         .testi-controls { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.25rem; }
         .icon-btn {
-            width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--line);
+            width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--line);
             background: var(--bg); font-weight: 700; cursor: pointer;
         }
         .testi-dots { display: flex; gap: 0.4rem; margin-left: 0.5rem; }
         .testi-dots button {
-            width: 8px; height: 8px; border-radius: 999px; border: 0; background: var(--line); cursor: pointer;
+            width: 10px; height: 10px; border-radius: 999px; border: 0; background: var(--line); cursor: pointer;
         }
-        .testi-dots button.active { width: 22px; background: var(--accent); }
+        .testi-dots button.active { width: 24px; background: var(--accent); }
 
-        /* 5. Videos con enlace (YouTube/Drive bajo demanda) */
+        /* 5. Videos con póster real bajo demanda */
         .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
         .video-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
         .video-thumb {
-            aspect-ratio: 16 / 9; background: linear-gradient(135deg, #10252b, #0c7489);
-            color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
-            gap: 0.55rem; padding: 1rem; text-align: center;
+            position: relative; aspect-ratio: 16 / 9; background: #10252b; overflow: hidden;
+        }
+        .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.76); transition: transform 0.35s ease; }
+        .video-card:hover .video-thumb img { transform: scale(1.03); }
+        .video-overlay {
+            position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+            justify-content: center; gap: 0.55rem; padding: 1rem; text-align: center; color: #fff;
+            background: linear-gradient(180deg, rgba(16, 37, 43, 0.18), rgba(16, 37, 43, 0.72));
         }
         .play-btn {
-            width: 52px; height: 52px; border-radius: 50%; border: 2px solid #fff;
-            background: rgba(255,255,255,0.16); color: #fff; font-size: 1.1rem; cursor: pointer;
+            width: 54px; height: 54px; border-radius: 50%; border: 2px solid #fff;
+            background: rgba(12, 116, 137, 0.86); color: #fff; font-size: 1.15rem; cursor: pointer;
         }
+        .video-label { font-size: 0.88rem; font-weight: 700; }
+        .video-player-sim {
+            position: absolute; inset: 0; background: rgba(16, 37, 43, 0.92); color: #fff;
+            display: flex; flex-direction: column; justify-content: space-between; padding: 1rem 1.2rem;
+        }
+        .video-player-sim strong { font-size: 0.95rem; }
+        .video-player-sim p { font-size: 0.85rem; color: rgba(255, 255, 255, 0.85); }
+        .video-bar-track { height: 5px; background: rgba(255, 255, 255, 0.2); border-radius: 999px; overflow: hidden; }
+        .video-bar-fill { width: 45%; height: 100%; background: #4cd4e9; }
         .video-body { padding: 1.2rem; }
+        .video-body p { font-size: 0.9rem; color: var(--soft); margin-top: 0.25rem; }
 
         /* 6. Contacto avanzado + 2 ubicaciones */
         .contact-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.8rem; align-items: start; }
@@ -126,34 +148,45 @@
         }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
         .field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.9rem; }
-        .field label { font-size: 0.84rem; font-weight: 600; }
+        .field label { font-size: 0.86rem; font-weight: 600; }
         .field input, .field select, .field textarea {
-            font: inherit; padding: 0.68rem 0.8rem; border-radius: 9px; border: 1px solid var(--line); background: var(--bg);
+            font: inherit; padding: 0.68rem 0.8rem; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
         }
+        .form-submit { width: 100%; justify-content: center; }
+        .form-ok {
+            display: none; margin-top: 0.8rem; padding: 0.75rem; border-radius: 9px;
+            background: #e4f7ec; color: #115730; font-size: 0.88rem; font-weight: 600;
+        }
+        .form-ok.is-visible { display: block; }
         .branch-tabs { display: flex; gap: 0.5rem; margin-bottom: 0.9rem; }
         .branch-tab {
-            flex: 1; padding: 0.55rem 0.7rem; border-radius: 9px; border: 1px solid var(--line);
-            background: var(--bg); font-weight: 600; font-size: 0.84rem; cursor: pointer;
+            flex: 1; min-height: 44px; padding: 0.55rem 0.7rem; border-radius: 9px; border: 1px solid var(--line);
+            background: var(--bg); font-weight: 600; font-size: 0.85rem; cursor: pointer;
         }
         .branch-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
         .map-box { background: var(--alt); border: 1px solid var(--line); border-radius: 12px; padding: 1.15rem; margin-bottom: 1rem; }
+        .map-title { font-weight: 700; color: var(--accent-dark); }
+        .map-addr { font-size: 0.92rem; }
+        .map-hours { font-size: 0.86rem; color: var(--soft); margin-top: 0.35rem; }
+        .channels-note { font-size: 0.86rem; color: var(--soft); }
         .social-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
         .chip-link {
-            padding: 0.45rem 0.8rem; border-radius: 8px; border: 1px solid var(--line);
-            background: var(--bg); font-size: 0.82rem; font-weight: 600;
+            display: inline-flex; align-items: center; min-height: 40px;
+            padding: 0.45rem 0.85rem; border-radius: 8px; border: 1px solid var(--line);
+            background: var(--bg); font-size: 0.84rem; font-weight: 600;
         }
         .chip-wa { background: #25d366; color: #053318; border-color: #25d366; }
 
         /* Chatbot 24/7 */
         .chat-fab {
-            position: fixed; right: 20px; bottom: 20px; z-index: 9990;
+            position: fixed; right: 18px; bottom: 18px; z-index: 9990;
             background: var(--accent); color: #fff; border: 0; border-radius: 999px;
-            padding: 0.8rem 1.2rem; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+            min-height: 44px; padding: 0.72rem 1.15rem; font-weight: 700; font-size: 0.88rem; cursor: pointer;
             box-shadow: 0 10px 26px rgba(12, 116, 137, 0.35);
         }
         .chat-panel {
-            position: fixed; right: 20px; bottom: 76px; z-index: 9990;
-            width: min(330px, 90vw); background: var(--surface); border: 1px solid var(--line);
+            position: fixed; right: 18px; bottom: 72px; z-index: 9990;
+            width: min(350px, 92vw); background: var(--surface); border: 1px solid var(--line);
             border-radius: 16px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
             display: none; flex-direction: column; overflow: hidden;
         }
@@ -162,19 +195,29 @@
             background: var(--accent); color: #fff; padding: 0.85rem 1rem;
             display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.9rem;
         }
-        .chat-log { padding: 0.9rem; display: flex; flex-direction: column; gap: 0.55rem; max-height: 220px; overflow-y: auto; font-size: 0.85rem; }
-        .msg-bot { background: var(--alt); padding: 0.6rem 0.75rem; border-radius: 10px; align-self: flex-start; }
-        .msg-usr { background: var(--accent); color: #fff; padding: 0.6rem 0.75rem; border-radius: 10px; align-self: flex-end; }
-        .chat-quick { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 0.9rem 0.9rem; }
+        .chat-close { background: none; border: 0; color: #fff; font-size: 1.25rem; cursor: pointer; min-width: 36px; min-height: 36px; }
+        .chat-log { padding: 0.9rem; display: flex; flex-direction: column; gap: 0.55rem; max-height: 220px; overflow-y: auto; font-size: 0.86rem; }
+        .msg-bot { background: var(--alt); padding: 0.6rem 0.75rem; border-radius: 10px; align-self: flex-start; max-width: 90%; }
+        .msg-usr { background: var(--accent); color: #fff; padding: 0.6rem 0.75rem; border-radius: 10px; align-self: flex-end; max-width: 90%; }
+        .chat-quick { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 0.9rem 0.75rem; }
         .chat-quick button {
-            border: 1px solid var(--line); background: var(--bg); border-radius: 999px;
-            padding: 0.35rem 0.65rem; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+            border: 1px solid var(--line); background: var(--bg); border-radius: 999px; color: var(--ink);
+            padding: 0.36rem 0.72rem; font-size: 0.78rem; font-weight: 600; cursor: pointer;
         }
 
         footer { padding: 2rem 5vw; text-align: center; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--soft); }
 
         @media (max-width: 780px) {
             .hero, .contact-grid, .form-row { grid-template-columns: 1fr; }
+            .site-nav { padding: 0.75rem clamp(16px, 4vw, 24px); gap: 0.5rem; }
+            .nav-menu { gap: 0.5rem 0.85rem; font-size: 0.84rem; }
+            .hero { padding-block: 1.25rem 4.8rem; gap: 1.2rem; }
+            h1 { font-size: clamp(1.75rem, 7vw, 2.25rem); margin-bottom: 0.6rem; }
+            .sub { margin-bottom: 1rem; font-size: 0.94rem; }
+            .hero-actions .btn { min-height: 40px; padding: 0.55rem 0.95rem; font-size: 0.85rem; }
+            .hero-photo { aspect-ratio: 2 / 1; }
+            .hero-caption-bar { padding: 0.85rem 1rem; gap: 0.5rem; }
+            .chat-fab { right: 14px; bottom: 12px; min-height: 40px; padding: 0.55rem 0.95rem; font-size: 0.8rem; }
         }
     </style>
 </head>
@@ -182,12 +225,12 @@
 
     <aside class="cherry-demo-bar" data-demo-bar aria-label="Barra de demostración Cherry Digital">
         <div class="cherry-demo-meta">
-            <span class="cherry-demo-pill">Demo Next Level · $8,000 MXN</span>
-            <span class="cherry-demo-title">Demo con negocio ficticio: 6 secciones · Testimonios · Videos · 2 PDFs · 2 Mapas · Chatbot 24/7</span>
+            <span class="cherry-demo-pill">Demo Next Level · $8,000 MXN + IVA</span>
+            <span class="cherry-demo-title">Sitio de muestra (6 secciones · Testimonios · Videos · 2 PDFs · 2 Mapas · Chatbot)</span>
         </div>
         <div class="cherry-demo-actions">
-            <a href="../../index.htm#paquetes" class="cherry-demo-btn cherry-demo-btn--back">&larr; Volver<span class="cherry-demo-desktop-only"> a Cherry Digital</span></a>
-            <a href="../../index.htm?paquete=next-level#contacto" class="cherry-demo-btn cherry-demo-btn--hire">Contratar Next Level</a>
+            <a href="../../#paquetes" class="cherry-demo-btn cherry-demo-btn--back">&larr; Volver<span class="cherry-demo-desktop-only"> a Cherry Digital</span></a>
+            <a href="../../?paquete=next-level#contacto" class="cherry-demo-btn cherry-demo-btn--hire">Contratar Next Level</a>
         </div>
     </aside>
 
@@ -204,34 +247,40 @@
     </header>
 
     <main>
-        <!-- 1. Inicio -->
         <section id="inicio" class="wrap hero">
             <div>
-                <span class="tag">Sección 1 · Inicio · Odontología Digital</span>
+                <span class="tag">Odontología Digital · Querétaro</span>
                 <h1>Sonrisas saludables con diagnóstico digital 3D.</h1>
-                <p class="sub">Ortodoncia invisible, diseño de sonrisa y rehabilitación en dos ubicaciones con atención sin dolor.</p>
-                <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+                <p class="sub">Ortodoncia invisible, diseño de sonrisa y rehabilitación en dos ubicaciones con atención planificada.</p>
+                <div class="hero-actions">
                     <a href="#contacto" class="btn btn-primary">Agendar valoración</a>
                     <a href="#testimonios" class="btn btn-outline">Ver testimonios</a>
                 </div>
             </div>
-            <div class="hero-card">
-                <span class="tag" style="margin:0;">Atención integral</span>
-                <p style="font-size:1.15rem;font-weight:700;">Escaneo intraoral en 15 minutos y plan visual antes de iniciar.</p>
-                <div class="hero-badges">
-                    <span class="pill">2 sucursales</span>
-                    <span class="pill">Chatbot 24/7</span>
-                    <span class="pill">Financiamiento</span>
+            <div class="hero-visual">
+                <div class="hero-photo">
+                    <picture>
+                        <source type="image/avif" srcset="../img/nl-hero-480.avif 480w, ../img/nl-hero-880.avif 880w" sizes="(max-width: 780px) 92vw, 480px">
+                        <source type="image/webp" srcset="../img/nl-hero-480.webp 480w, ../img/nl-hero-880.webp 880w" sizes="(max-width: 780px) 92vw, 480px">
+                        <img src="../img/nl-hero-880.webp" alt="Consultorio odontológico moderno equipado con sillón clínico y pantalla de diagnóstico" width="880" height="588" fetchpriority="high" decoding="async">
+                    </picture>
+                </div>
+                <div class="hero-caption-bar">
+                    <p>Escaneo intraoral en 15 minutos y plan visual antes de iniciar.</p>
+                    <div class="hero-badges">
+                        <span class="pill">2 sucursales</span>
+                        <span class="pill">Chatbot 24/7</span>
+                        <span class="pill">Planes mensuales</span>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. Nosotros -->
         <section id="nosotros" class="band band-alt">
             <div class="wrap">
-                <span class="tag">Sección 2 · Nosotros</span>
-                <h2>Especialistas certificados en cada área</h2>
-                <p class="sub">Más de 10 años combinando odontología preventiva, estética y tecnología digital para cada paciente.</p>
+                <span class="tag">Especialistas</span>
+                <h2>Equipo clínico por especialidad</h2>
+                <p class="sub">Odontología preventiva, estética y rehabilitación apoyada en imagenología digital.</p>
                 <div class="grid-3">
                     <article class="card"><h3>Dra. Valeria Paredes</h3><p>Ortodoncia y ortopedia maxilar · Céd. Esp. 90124</p></article>
                     <article class="card"><h3>Dr. Mateo Ríos</h3><p>Implantología y rehabilitación oral · Céd. Esp. 88412</p></article>
@@ -240,12 +289,11 @@
             </div>
         </section>
 
-        <!-- 3. Servicios + 2 archivos PDF -->
         <section id="servicios" class="band">
             <div class="wrap">
-                <span class="tag">Sección 3 · Servicios · 2 archivos PDF</span>
-                <h2>Tratamientos principales</h2>
-                <p class="sub">Soluciones claras, tiempos definidos y documentación descargable para pacientes.</p>
+                <span class="tag">Tratamientos</span>
+                <h2>Servicios odontológicos principales</h2>
+                <p class="sub">Planes claros, tiempos definidos y documentación descargable para pacientes.</p>
                 <div class="grid-3">
                     <article class="card"><h3>Alineadores Invisibles</h3><p>Corrección discreta con seguimiento mensual digital.</p></article>
                     <article class="card"><h3>Diseño de Sonrisa</h3><p>Carillas de mínima invasión y blanqueamiento LED.</p></article>
@@ -253,22 +301,21 @@
                 </div>
                 <div class="pdf-bar">
                     <div>
-                        <strong>Descargas para pacientes (2 archivos PDF incluidos)</strong>
-                        <p data-pdf-status style="font-size:0.84rem;color:var(--accent-dark);margin-top:0.25rem;" aria-live="polite">Haz clic en cualquiera de los 2 documentos de muestra.</p>
+                        <strong>Descargas para pacientes (2 archivos PDF)</strong>
+                        <p data-pdf-status class="pdf-status" aria-live="polite">Haz clic en cualquiera de los 2 documentos informativos.</p>
                     </div>
                     <div class="pdf-btns">
-                        <button type="button" class="btn btn-primary" data-pdf-title="Guia de Cuidados Aura" data-pdf-sub="Recomendaciones post-tratamiento - Demo Next Level" data-pdf-file="guia-cuidados-aura.pdf">PDF 1: Guía de cuidados</button>
-                        <button type="button" class="btn btn-outline" data-pdf-title="Lista de Tratamientos Aura" data-pdf-sub="Planes y especialidades - Demo Next Level" data-pdf-file="tratamientos-aura.pdf">PDF 2: Tratamientos</button>
+                        <button type="button" class="btn btn-primary" data-pdf-title="Guia de Cuidados Aura" data-pdf-sub="Recomendaciones post-tratamiento - Demo Next Level" data-pdf-file="guia-cuidados-aura.pdf">Guía de cuidados (PDF)</button>
+                        <button type="button" class="btn btn-outline" data-pdf-title="Lista de Tratamientos Aura" data-pdf-sub="Planes y especialidades - Demo Next Level" data-pdf-file="tratamientos-aura.pdf">Tratamientos (PDF)</button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 4. Carrusel de testimonios -->
         <section id="testimonios" class="band band-alt">
             <div class="wrap">
-                <span class="tag">Sección 4 · Carrusel de testimonios</span>
-                <h2>Experiencias de nuestros pacientes</h2>
+                <span class="tag">Pacientes</span>
+                <h2>Experiencias en clínica</h2>
                 <div class="testi-box" aria-live="polite">
                     <p class="testi-quote" id="nlQuote">“Me mostraron cómo quedaría mi sonrisa desde la primera cita. Cero dolor y puntualidad impecable.”</p>
                     <p class="testi-author" id="nlAuthor">Andrea Morales · Alineadores invisibles</p>
@@ -281,41 +328,53 @@
             </div>
         </section>
 
-        <!-- 5. Videos con enlace -->
         <section id="videos" class="band">
             <div class="wrap">
-                <span class="tag">Sección 5 · Videos con enlace (YouTube / Drive)</span>
+                <span class="tag">Recorridos en video</span>
                 <h2>Conoce la clínica por dentro</h2>
-                <p class="sub">Los reproductores externos solo se activan cuando haces clic para mantener el sitio ultra rápido.</p>
+                <p class="sub">Los reproductores solo se cargan al pulsar para mantener la página ágil desde el primer segundo.</p>
                 <div class="video-grid">
                     <article class="video-card">
-                        <div class="video-thumb" data-video-slot="Recorrido 3D por Clínica Aura (YouTube)">
-                            <button type="button" class="play-btn" aria-label="Ver vista previa del video 1">&#9654;</button>
-                            <span style="font-size:0.85rem;font-weight:600;">Recorrido por consultorios y escáner 3D</span>
+                        <div class="video-thumb" data-video-title="Recorrido por consultorios y escáner 3D" data-video-detail="Capítulos: 00:00 Recepción · 00:35 Escáner intraoral · 01:10 Sala de ortodoncia.">
+                            <picture>
+                                <source type="image/avif" srcset="../img/nl-vid1-480.avif 480w, ../img/nl-vid1-880.avif 880w" sizes="(max-width: 780px) 92vw, 480px">
+                                <source type="image/webp" srcset="../img/nl-vid1-480.webp 480w, ../img/nl-vid1-880.webp 880w" sizes="(max-width: 780px) 92vw, 480px">
+                                <img src="../img/nl-vid1-480.webp" alt="Consultorio dental luminoso con unidad clínica" width="880" height="586" loading="lazy" decoding="async">
+                            </picture>
+                            <div class="video-overlay">
+                                <button type="button" class="play-btn" aria-label="Reproducir vista previa: Recorrido por consultorios">&#9654;</button>
+                                <span class="video-label">Recorrido por consultorios y escáner 3D</span>
+                            </div>
                         </div>
                         <div class="video-body">
                             <h3>Así es tu primera visita</h3>
-                            <p style="font-size:0.9rem;color:var(--soft);">Enlace compatible con YouTube o Google Drive.</p>
+                            <p>Enlace compatible con YouTube o Google Drive.</p>
                         </div>
                     </article>
                     <article class="video-card">
-                        <div class="video-thumb" data-video-slot="Explicación de alineadores transparentes (Drive)">
-                            <button type="button" class="play-btn" aria-label="Ver vista previa del video 2">&#9654;</button>
-                            <span style="font-size:0.85rem;font-weight:600;">¿Cómo funcionan los alineadores?</span>
+                        <div class="video-thumb" data-video-title="¿Cómo funcionan los alineadores?" data-video-detail="Capítulos: 00:00 Toma de molde 3D · 00:40 Uso diario · 01:15 Controles mensuales.">
+                            <picture>
+                                <source type="image/avif" srcset="../img/nl-vid2-480.avif 480w, ../img/nl-vid2-880.avif 880w" sizes="(max-width: 780px) 92vw, 480px">
+                                <source type="image/webp" srcset="../img/nl-vid2-480.webp 480w, ../img/nl-vid2-880.webp 880w" sizes="(max-width: 780px) 92vw, 480px">
+                                <img src="../img/nl-vid2-480.webp" alt="Paciente colocando alineador dental transparente" width="880" height="586" loading="lazy" decoding="async">
+                            </picture>
+                            <div class="video-overlay">
+                                <button type="button" class="play-btn" aria-label="Reproducir vista previa: Cómo funcionan los alineadores">&#9654;</button>
+                                <span class="video-label">¿Cómo funcionan los alineadores?</span>
+                            </div>
                         </div>
                         <div class="video-body">
                             <h3>Resultados paso a paso</h3>
-                            <p style="font-size:0.9rem;color:var(--soft);">Video explicativo de 90 segundos para pacientes nuevos.</p>
+                            <p>Video explicativo de 90 segundos para pacientes nuevos.</p>
                         </div>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- 6. Contacto avanzado + 2 direcciones + 3 redes + 1 correo -->
         <section id="contacto" class="band band-alt">
             <div class="wrap">
-                <span class="tag">Sección 6 · Formulario avanzado · 2 Direcciones</span>
+                <span class="tag">Citas y sucursales</span>
                 <h2>Agenda tu cita en línea</h2>
                 <div class="contact-grid">
                     <form class="form-card" id="advForm">
@@ -364,8 +423,8 @@
                             <label for="nl-notes">Notas adicionales</label>
                             <textarea id="nl-notes" rows="2" placeholder="Cuéntanos si tienes alguna molestia o duda"></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Solicitar cita</button>
-                        <p id="nlOk" style="display:none;margin-top:0.8rem;padding:0.75rem;border-radius:9px;background:#e4f7ec;color:#115730;font-size:0.88rem;font-weight:600;"></p>
+                        <button type="submit" class="btn btn-primary form-submit">Solicitar cita</button>
+                        <p id="nlOk" class="form-ok" role="status"></p>
                     </form>
 
                     <div class="info-card">
@@ -374,16 +433,16 @@
                             <button type="button" class="branch-tab" data-branch="1">Sucursal Juriquilla</button>
                         </div>
                         <div class="map-box" id="nlMapBox">
-                            <p style="font-weight:700;color:var(--accent-dark);">Dirección 1 · Centro</p>
-                            <p style="font-size:0.92rem;">Av. Constituyentes 210, Col. Centro, Qro.</p>
-                            <p style="font-size:0.85rem;color:var(--soft);margin-top:0.35rem;"><strong>Horarios:</strong> Lun–Sáb · 9:00 a 19:30 h</p>
+                            <p class="map-title">Sucursal Centro</p>
+                            <p class="map-addr">Av. Constituyentes, Col. Centro, Querétaro.</p>
+                            <p class="map-hours"><strong>Horarios:</strong> Lun–Sáb · 9:00 a 19:30 h</p>
                         </div>
-                        <p style="font-size:0.86rem;color:var(--soft);">Canales Next Level (WhatsApp, 3 redes sociales y 1 correo):</p>
+                        <p class="channels-note">Canales Next Level (WhatsApp, 3 redes sociales y 1 correo):</p>
                         <div class="social-list">
-                            <a href="#contacto" class="chip-link chip-wa" onclick="return false;">WhatsApp</a>
-                            <a href="#contacto" class="chip-link" onclick="return false;">Instagram</a>
-                            <a href="#contacto" class="chip-link" onclick="return false;">Facebook</a>
-                            <a href="#contacto" class="chip-link" onclick="return false;">YouTube</a>
+                            <a href="#contacto" class="chip-link chip-wa" data-demo-chip>WhatsApp</a>
+                            <a href="#contacto" class="chip-link" data-demo-chip>Instagram</a>
+                            <a href="#contacto" class="chip-link" data-demo-chip>Facebook</a>
+                            <a href="#contacto" class="chip-link" data-demo-chip>YouTube</a>
                             <a href="mailto:citas@clinicaaura.ejemplo" class="chip-link">citas@clinicaaura.ejemplo</a>
                         </div>
                     </div>
@@ -392,110 +451,34 @@
         </section>
     </main>
 
-    <!-- Chatbot 24/7 incluido en Next Level -->
     <button type="button" class="chat-fab" id="nlChatBtn" aria-expanded="false">Chatbot 24/7</button>
     <div class="chat-panel" id="nlChatPanel" role="dialog" aria-label="Asistente virtual 24/7">
         <div class="chat-head">
             <span>Asistente Aura 24/7</span>
-            <button type="button" id="nlChatClose" style="background:none;border:0;color:#fff;font-size:1.1rem;cursor:pointer;" aria-label="Cerrar chat">&times;</button>
+            <button type="button" id="nlChatClose" class="chat-close" aria-label="Cerrar chat">&times;</button>
         </div>
         <div class="chat-log" id="nlChatLog">
-            <div class="msg-bot">¡Hola! Soy el asistente automático de Clínica Aura. ¿En qué te ayudo hoy?</div>
+            <div class="msg-bot">¡Hola! Soy el asistente automático de Clínica Aura. Elige un tema o escribe tu pregunta.</div>
         </div>
         <div class="chat-quick">
-            <button type="button" data-q="Horarios y sucursales">Horarios</button>
-            <button type="button" data-q="Costo de valoración">Valoración</button>
-            <button type="button" data-q="Alineadores invisibles">Alineadores</button>
+            <button type="button" data-chat-q="Horarios y sucursales">Horarios</button>
+            <button type="button" data-chat-q="Costo de valoración">Valoración</button>
+            <button type="button" data-chat-q="Alineadores invisibles">Alineadores</button>
+            <button type="button" data-chat-q="Opciones de pago">Pagos</button>
+            <button type="button" data-chat-q="Agendar cita">Citas</button>
         </div>
+        <form class="chat-form" id="nlChatForm">
+            <label for="nlChatInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Escribe tu pregunta</label>
+            <input id="nlChatInput" type="text" placeholder="Escribe tu duda (ej. horarios, precio)...">
+            <button type="submit">Enviar</button>
+        </form>
     </div>
 
     <footer>
-        <p>Sitio ficticio de muestra para el paquete <strong>Next Level ($8,000 MXN)</strong> · Desarrollado por Cherry Digital.</p>
+        <p>Sitio ficticio de muestra para el paquete <strong>Next Level ($8,000 MXN + IVA)</strong> · Desarrollado por Cherry Digital.</p>
     </footer>
 
-    <script src="../demo-shared.js"></script>
-    <script>
-        // Testimonios
-        const quotes = [
-            ['“Me mostraron cómo quedaría mi sonrisa desde la primera cita. Cero dolor y puntualidad impecable.”', 'Andrea Morales · Alineadores invisibles'],
-            ['“Fui por un implante a Juriquilla y el seguimiento por WhatsApp fue rapidísimo.”', 'Carlos Mendoza · Implantología'],
-            ['“Excelente trato con mis hijos y explicaciones súper claras desde el diagnóstico.”', 'Fernanda Ruiz · Odontología preventiva']
-        ];
-        let qi = 0;
-        const qEl = document.getElementById('nlQuote');
-        const aEl = document.getElementById('nlAuthor');
-        const dotsWrap = document.getElementById('nlDots');
-        const dots = quotes.map((_, i) => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.setAttribute('aria-label', 'Testimonio ' + (i + 1));
-            b.addEventListener('click', () => showQ(i));
-            dotsWrap.appendChild(b);
-            return b;
-        });
-        function showQ(i) {
-            qi = (i + quotes.length) % quotes.length;
-            qEl.textContent = quotes[qi][0];
-            aEl.textContent = quotes[qi][1];
-            dots.forEach((d, idx) => d.classList.toggle('active', idx === qi));
-        }
-        showQ(0);
-        document.getElementById('nlPrev').addEventListener('click', () => showQ(qi - 1));
-        document.getElementById('nlNext').addEventListener('click', () => showQ(qi + 1));
-
-        // Videos bajo demanda (sin iframes pesados al cargar)
-        document.querySelectorAll('[data-video-slot]').forEach((slot) => {
-            slot.querySelector('button')?.addEventListener('click', () => {
-                slot.innerHTML = `<div style="padding:1rem;font-size:0.9rem;"><strong>Vista previa cargada bajo demanda:</strong><br>${slot.dataset.videoSlot}<br><span style="opacity:0.8;font-size:0.8rem;">En tu sitio real aquí se abre el reproductor de YouTube/Drive al instante.</span></div>`;
-            });
-        });
-
-        // 2 sucursales en mapa
-        const branches = [
-            { title: 'Dirección 1 · Centro', addr: 'Av. Constituyentes 210, Col. Centro, Qro.', hours: 'Lun–Sáb · 9:00 a 19:30 h' },
-            { title: 'Dirección 2 · Juriquilla', addr: 'Blvd. Villas del Mesón 84, Juriquilla, Qro.', hours: 'Lun–Vie · 10:00 a 20:00 h · Sáb 9:00 a 15:00 h' }
-        ];
-        const mapBox = document.getElementById('nlMapBox');
-        document.querySelectorAll('[data-branch]').forEach((tab) => {
-            tab.addEventListener('click', () => {
-                document.querySelectorAll('[data-branch]').forEach((t) => t.classList.remove('active'));
-                tab.classList.add('active');
-                const b = branches[Number(tab.dataset.branch)];
-                mapBox.innerHTML = `<p style="font-weight:700;color:var(--accent-dark);">${b.title}</p><p style="font-size:0.92rem;">${b.addr}</p><p style="font-size:0.85rem;color:var(--soft);margin-top:0.35rem;"><strong>Horarios:</strong> ${b.hours}</p>`;
-            });
-        });
-
-        // Formulario avanzado
-        document.getElementById('advForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const ok = document.getElementById('nlOk');
-            ok.textContent = `Cita solicitada para ${document.getElementById('nl-service').value} en Sucursal ${document.getElementById('nl-branch').value}.`;
-            ok.style.display = 'block';
-        });
-
-        // Chatbot 24/7
-        const chatBtn = document.getElementById('nlChatBtn');
-        const chatPanel = document.getElementById('nlChatPanel');
-        const chatLog = document.getElementById('nlChatLog');
-        const answers = {
-            'Horarios y sucursales': 'Atendemos en Centro (Lun–Sáb 9:00–19:30) y Juriquilla (Lun–Vie 10:00–20:00).',
-            'Costo de valoración': 'La valoración diagnóstica con escaneo 3D tiene un costo de $450 MXN aplicables a tu tratamiento.',
-            'Alineadores invisibles': 'Los tratamientos con alineadores duran entre 6 y 14 meses con pagos mensuales sin intereses.'
-        };
-        const toggleChat = (force) => {
-            const open = typeof force === 'boolean' ? force : !chatPanel.classList.contains('open');
-            chatPanel.classList.toggle('open', open);
-            chatBtn.setAttribute('aria-expanded', String(open));
-        };
-        chatBtn.addEventListener('click', () => toggleChat());
-        document.getElementById('nlChatClose').addEventListener('click', () => toggleChat(false));
-        chatPanel.querySelectorAll('[data-q]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const q = btn.dataset.q;
-                chatLog.insertAdjacentHTML('beforeend', `<div class="msg-usr">${q}</div><div class="msg-bot">${answers[q]}</div>`);
-                chatLog.scrollTop = chatLog.scrollHeight;
-            });
-        });
-    </script>
+    <script src="../demo-shared.js" defer></script>
+    <script src="demo.js" defer></script>
 </body>
 </html>
