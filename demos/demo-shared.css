@@ -19,15 +19,24 @@
     display: none;
 }
 html.demo-embedded .site-nav {
-    padding-top: 1.65rem;
-    padding-left: 1.9rem;
-    padding-right: 1.9rem;
+    padding: 0.85rem 1.5rem;
 }
 html.demo-embedded .wrap {
-    padding-inline: 1.9rem;
+    padding-inline: 1.5rem;
 }
 html.demo-embedded .hero {
-    padding-top: 1.8rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2.25rem;
+}
+html.demo-embedded .chat-fab {
+    right: 14px;
+    bottom: 14px;
+    padding: 0.55rem 0.95rem;
+    font-size: 0.78rem;
+}
+html.demo-embedded .chat-panel {
+    right: 14px;
+    bottom: 64px;
 }
 .cherry-demo-meta {
     display: flex;
@@ -39,11 +48,11 @@ html.demo-embedded .hero {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.25rem 0.65rem;
+    padding: 0.28rem 0.7rem;
     border-radius: 999px;
     background: #c42438;
     color: #fff;
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -89,6 +98,38 @@ html.demo-embedded .hero {
     border-color: #fbecec;
     transform: translateY(-1px);
 }
+
+/* Chatbot interactivo compartido (sin servicios externos) */
+.chat-form {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.6rem 0.85rem 0.85rem;
+    border-top: 1px solid var(--line, #e2e2e2);
+    background: var(--surface, #fff);
+}
+.chat-form input {
+    flex: 1 1 auto;
+    min-width: 0;
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.5rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid var(--line, #d6d6d6);
+    background: var(--bg, #f9f9f9);
+    color: var(--ink, #141414);
+}
+.chat-form button {
+    flex: 0 0 auto;
+    padding: 0.5rem 0.85rem;
+    border-radius: 8px;
+    border: 0;
+    background: var(--accent, #141414);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
 @media (max-width: 760px) {
     .cherry-demo-bar {
         padding: 0.45rem 16px;

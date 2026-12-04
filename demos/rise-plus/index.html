@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vértice Arquitectura — Demo Paquete Rise Plus | Cherry Digital</title>
-    <meta name="description" content="Demo navegable del paquete Rise Plus ($10,000 MXN) de Cherry Digital: sitio de 8 secciones con certificaciones, promociones, simulador interactivo, videos, PDFs y sedes ilimitadas.">
+    <meta name="description" content="Demo navegable del paquete Rise Plus ($10,000 MXN) de Cherry Digital: sitio de 8 secciones con certificaciones, promociones, simulador interactivo, video real bajo demanda, PDFs y sedes ilimitadas.">
     <link rel="icon" type="image/png" href="../../logo/LOGO.png">
     <link rel="stylesheet" href="../demo-shared.css">
     <style>
@@ -33,20 +33,20 @@
         }
         .brand { font-family: Georgia, serif; font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
         .brand span { color: var(--accent-2); }
-        .nav-menu { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; font-weight: 600; color: var(--soft); }
+        .nav-menu { display: flex; flex-wrap: wrap; gap: 1rem; font-size: 0.88rem; font-weight: 600; color: var(--soft); }
         .nav-menu a:hover { color: var(--accent); }
 
         .tag {
-            display: inline-block; font-size: 0.72rem; font-weight: 700;
-            letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.65rem;
+            display: inline-block; font-size: 0.75rem; font-weight: 700;
+            letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.65rem;
         }
-        h1 { font-family: Georgia, serif; font-size: clamp(2.1rem, 4.8vw, 3.5rem); line-height: 1.06; letter-spacing: -0.02em; margin-bottom: 1rem; }
+        h1 { font-family: Georgia, serif; font-size: clamp(2.05rem, 4.6vw, 3.45rem); line-height: 1.06; letter-spacing: -0.02em; margin-bottom: 1rem; }
         h2 { font-family: Georgia, serif; font-size: clamp(1.6rem, 3vw, 2.3rem); letter-spacing: -0.02em; margin-bottom: 0.65rem; }
         .sub { color: var(--soft); max-width: 60ch; margin-bottom: 1.8rem; }
 
         .btn {
             display: inline-flex; align-items: center; gap: 0.5rem;
-            padding: 0.78rem 1.3rem; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+            min-height: 44px; padding: 0.75rem 1.3rem; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
             cursor: pointer; border: 1px solid transparent; transition: transform 0.2s ease, background-color 0.2s ease;
         }
         .btn:hover { transform: translateY(-2px); }
@@ -58,25 +58,36 @@
 
         /* 1. Hero */
         .hero {
-            padding-block: clamp(2.5rem, 6vw, 5rem);
-            display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2rem; align-items: center;
+            padding-block: clamp(2.2rem, 5.5vw, 4.6rem);
+            display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2rem; align-items: center;
         }
+        .hero-actions { display: flex; gap: 0.8rem; flex-wrap: wrap; }
         .hero-box {
-            background: var(--ink); color: #fff; border-radius: 20px; padding: 2rem;
-            display: flex; flex-direction: column; gap: 1rem;
+            background: var(--ink); color: #fff; border-radius: 20px; overflow: hidden;
+            display: flex; flex-direction: column;
         }
-        .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; border-top: 1px solid rgba(255,255,255,0.16); padding-top: 1rem; }
-        .kpi-row strong { display: block; font-size: 1.4rem; color: #e8c391; }
-        .kpi-row span { font-size: 0.76rem; color: rgba(255,255,255,0.75); }
+        .hero-photo { aspect-ratio: 16 / 9; overflow: hidden; background: #222622; }
+        .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero-box-body { padding: 1.35rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
+        .hero-box-lead { font-size: 1rem; color: rgba(255, 255, 255, 0.9); }
+        .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.16); padding-top: 0.9rem; }
+        .kpi-row strong { display: block; font-size: 1.35rem; color: #f1cfa0; }
+        .kpi-row span { font-size: 0.78rem; color: rgba(255, 255, 255, 0.78); }
 
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; }
         .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
         .card { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: 1.4rem; }
+        .card-photo { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+        .card-photo-media { aspect-ratio: 3 / 2; overflow: hidden; background: var(--alt); }
+        .card-photo-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.35s ease; }
+        .card-photo:hover .card-photo-media img { transform: scale(1.03); }
+        .card-photo-body { padding: 1.25rem 1.35rem; }
         .card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
         .card p { color: var(--soft); font-size: 0.9rem; }
 
         /* PDF ilimitados */
-        .pdf-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-top: 1.5rem; }
+        .pdf-status { margin-top: 1.15rem; font-size: 0.88rem; font-weight: 700; color: var(--accent); }
+        .pdf-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-top: 0.85rem; }
         .pdf-item {
             background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
             padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;
@@ -84,8 +95,8 @@
 
         /* Certificaciones */
         .cert-badge {
-            display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-            padding: 0.25rem 0.6rem; border-radius: 6px; background: #e3ece7; color: var(--accent); margin-bottom: 0.6rem;
+            display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+            padding: 0.25rem 0.65rem; border-radius: 6px; background: #e3ece7; color: var(--accent); margin-bottom: 0.6rem;
         }
 
         /* Promociones */
@@ -93,77 +104,128 @@
             background: linear-gradient(135deg, #2c4a3e, #1b2f27); color: #fff;
             border-radius: 18px; padding: 2rem; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1.5rem; align-items: center;
         }
+        .promo-banner h2 { color: #fff; }
+        .promo-banner p { color: rgba(255, 255, 255, 0.85); margin-bottom: 1rem; }
+        .promo-btn { background: #f1cfa0; color: #161816; }
         .promo-code {
-            background: rgba(255,255,255,0.1); border: 1px dashed rgba(255,255,255,0.4);
+            background: rgba(255, 255, 255, 0.1); border: 1px dashed rgba(255, 255, 255, 0.4);
             border-radius: 12px; padding: 1.1rem; text-align: center;
         }
+        .promo-kicker { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; }
         .promo-code strong { display: block; font-size: 1.45rem; letter-spacing: 0.08em; color: #f1cfa0; }
+        .promo-note { font-size: 0.82rem; opacity: 0.85; }
 
         /* Testimonios */
         .testi-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.8rem; max-width: 760px; }
+        .testi-quote { font-size: 1.12rem; font-weight: 500; margin-bottom: 0.8rem; }
+        .testi-author { font-weight: 700; color: var(--accent); font-size: 0.9rem; }
         .testi-nav { display: flex; gap: 0.5rem; margin-top: 1rem; }
+        .testi-nav .btn { padding: 0.45rem 0.9rem; }
 
-        /* Simulador + Videos */
+        /* Simulador + Video real bajo demanda */
         .sim-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.6rem; align-items: start; }
         .sim-panel { background: var(--ink); color: #fff; border-radius: 18px; padding: 1.8rem; }
+        .sim-lbl { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.75); }
+        .sim-range { width: 100%; margin: 0.6rem 0 1rem; }
         .seg { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.45rem 0 1rem; }
         .seg button {
-            flex: 1 1 auto; padding: 0.55rem 0.75rem; border-radius: 8px;
-            border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
-            color: #fff; font-weight: 600; font-size: 0.84rem; cursor: pointer;
+            flex: 1 1 auto; min-height: 44px; padding: 0.55rem 0.75rem; border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.08);
+            color: #fff; font-weight: 600; font-size: 0.85rem; cursor: pointer;
         }
         .seg button.active { background: var(--accent-2); border-color: var(--accent-2); color: #161816; }
-        .sim-total { font-family: Georgia, serif; font-size: 2.1rem; color: #f1cfa0; font-weight: 700; }
+        .sim-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.16); padding-top: 1rem;
+            display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.65rem;
+        }
+        .sim-est-lbl { display: block; font-size: 0.76rem; color: rgba(255, 255, 255, 0.72); }
+        .sim-total { font-family: Georgia, serif; font-size: 2rem; color: #f1cfa0; font-weight: 700; }
+
         .video-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem; }
         .video-trigger {
-            aspect-ratio: 16 / 9; border-radius: 12px; background: #1d2622; color: #fff;
-            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
-            padding: 1rem; text-align: center; margin-bottom: 0.9rem;
+            position: relative; aspect-ratio: 16 / 9; border-radius: 12px; background: #1d2622; overflow: hidden;
+            margin-bottom: 0.9rem;
         }
+        .video-trigger img,
+        .video-trigger video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .video-trigger-overlay {
+            position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+            justify-content: center; gap: 0.55rem; padding: 1rem; text-align: center;
+            background: rgba(22, 24, 22, 0.46); color: #fff;
+        }
+        .video-hint { font-size: 0.84rem; color: rgba(255, 255, 255, 0.92); font-weight: 500; }
+        .video-desc { font-size: 0.9rem; color: var(--soft); margin-top: 0.25rem; }
 
         /* Contacto + sedes ilimitadas */
         .contact-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.6rem; align-items: start; }
         .field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.85rem; }
-        .field label { font-size: 0.82rem; font-weight: 600; }
+        .field label { font-size: 0.84rem; font-weight: 600; }
         .field input, .field select, .field textarea {
-            font: inherit; padding: 0.65rem 0.8rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg);
+            font: inherit; padding: 0.65rem 0.8rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
         }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+        .form-submit { width: 100%; justify-content: center; }
+        .form-ok {
+            display: none; margin-top: 0.8rem; padding: 0.7rem; border-radius: 8px;
+            background: #e3ece7; color: #1b362b; font-size: 0.86rem; font-weight: 600;
+        }
+        .form-ok.is-visible { display: block; }
+        .loc-heading { font-size: 0.86rem; font-weight: 700; margin-bottom: 0.5rem; }
         .loc-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem; }
         .loc-tab {
-            padding: 0.45rem 0.75rem; border-radius: 8px; border: 1px solid var(--line);
-            background: var(--bg); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+            min-height: 40px; padding: 0.45rem 0.75rem; border-radius: 8px; border: 1px solid var(--line);
+            background: var(--bg); font-size: 0.82rem; font-weight: 600; cursor: pointer;
         }
         .loc-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .loc-box { background: var(--alt); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; }
+        .loc-box p { font-size: 0.88rem; color: var(--soft); }
+        .channels-note { font-size: 0.84rem; color: var(--soft); }
         .chip-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.75rem; }
-        .chip { padding: 0.4rem 0.75rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); font-size: 0.8rem; font-weight: 600; }
+        .chip {
+            display: inline-flex; align-items: center; min-height: 38px;
+            padding: 0.4rem 0.75rem; border-radius: 8px; border: 1px solid var(--line);
+            background: var(--bg); font-size: 0.82rem; font-weight: 600;
+        }
         .chip-wa { background: #25d366; border-color: #25d366; color: #053318; }
+        .extras-note { margin-top: 1rem; font-size: 0.82rem; color: var(--soft); border-top: 1px solid var(--line); padding-top: 0.75rem; }
 
         /* Chatbot */
         .chat-fab {
-            position: fixed; right: 20px; bottom: 20px; z-index: 9990;
+            position: fixed; right: 16px; bottom: 16px; z-index: 9990;
             background: var(--accent); color: #fff; border: 0; border-radius: 999px;
-            padding: 0.8rem 1.2rem; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+            min-height: 44px; padding: 0.72rem 1.15rem; font-weight: 700; font-size: 0.88rem; cursor: pointer;
             box-shadow: 0 10px 26px rgba(44, 74, 62, 0.35);
         }
         .chat-panel {
-            position: fixed; right: 20px; bottom: 76px; z-index: 9990;
-            width: min(330px, 90vw); background: var(--surface); border: 1px solid var(--line);
-            border-radius: 16px; box-shadow: 0 18px 48px rgba(0,0,0,0.16);
+            position: fixed; right: 16px; bottom: 70px; z-index: 9990;
+            width: min(350px, 92vw); background: var(--surface); border: 1px solid var(--line);
+            border-radius: 16px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
             display: none; flex-direction: column; overflow: hidden;
         }
         .chat-panel.open { display: flex; }
         .chat-head { background: var(--accent); color: #fff; padding: 0.85rem 1rem; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 0.9rem; }
-        .chat-log { padding: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; max-height: 210px; overflow-y: auto; font-size: 0.84rem; }
-        .msg-bot { background: var(--alt); padding: 0.55rem 0.75rem; border-radius: 10px; align-self: flex-start; }
-        .msg-usr { background: var(--accent); color: #fff; padding: 0.55rem 0.75rem; border-radius: 10px; align-self: flex-end; }
-        .chat-quick { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 0.9rem 0.9rem; }
-        .chat-quick button { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; padding: 0.32rem 0.65rem; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+        .chat-close { background: none; border: 0; color: #fff; font-size: 1.25rem; cursor: pointer; min-width: 36px; min-height: 36px; }
+        .chat-log { padding: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; max-height: 210px; overflow-y: auto; font-size: 0.86rem; }
+        .msg-bot { background: var(--alt); padding: 0.55rem 0.75rem; border-radius: 10px; align-self: flex-start; max-width: 90%; }
+        .msg-usr { background: var(--accent); color: #fff; padding: 0.55rem 0.75rem; border-radius: 10px; align-self: flex-end; max-width: 90%; }
+        .chat-quick { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0 0.9rem 0.75rem; }
+        .chat-quick button { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; color: var(--ink); padding: 0.35rem 0.72rem; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
 
         footer { padding: 2rem 5vw; text-align: center; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--soft); }
 
         @media (max-width: 820px) {
             .hero, .promo-banner, .sim-grid, .contact-grid, .form-row { grid-template-columns: 1fr; }
+            .site-nav { padding: 0.7rem clamp(16px, 4vw, 24px); gap: 0.5rem; }
+            .nav-menu { gap: 0.5rem 0.85rem; font-size: 0.82rem; }
+            .hero { padding-block: 1.15rem 5rem; gap: 1.15rem; }
+            h1 { font-size: clamp(1.75rem, 7vw, 2.25rem); margin-bottom: 0.6rem; }
+            .sub { margin-bottom: 1rem; font-size: 0.94rem; }
+            .hero-actions .btn { min-height: 40px; padding: 0.55rem 0.95rem; font-size: 0.84rem; }
+            .hero-photo { aspect-ratio: 2 / 1; }
+            .hero-box-body { padding: 1rem 1.15rem 1.1rem; gap: 0.65rem; }
+            .hero-box-lead { font-size: 0.88rem; }
+            .kpi-row strong { font-size: 1.15rem; }
+            .chat-fab { right: 14px; bottom: 12px; min-height: 40px; padding: 0.55rem 0.95rem; font-size: 0.8rem; }
         }
     </style>
 </head>
@@ -171,12 +233,12 @@
 
     <aside class="cherry-demo-bar" data-demo-bar aria-label="Barra de demostración Cherry Digital">
         <div class="cherry-demo-meta">
-            <span class="cherry-demo-pill">Demo Rise Plus · $10,000 MXN</span>
-            <span class="cherry-demo-title">Demo con negocio ficticio: 8 secciones · Certificaciones · Promos · Simulador · PDFs y sedes ilimitadas</span>
+            <span class="cherry-demo-pill">Demo Rise Plus · $10,000 MXN + IVA</span>
+            <span class="cherry-demo-title">Sitio de muestra (8 secciones · Certificaciones · Promos · Simulador · PDFs y sedes ilimitadas)</span>
         </div>
         <div class="cherry-demo-actions">
-            <a href="../../index.htm#paquetes" class="cherry-demo-btn cherry-demo-btn--back">&larr; Volver<span class="cherry-demo-desktop-only"> a Cherry Digital</span></a>
-            <a href="../../index.htm?paquete=rise-plus#contacto" class="cherry-demo-btn cherry-demo-btn--hire">Contratar Rise Plus</a>
+            <a href="../../#paquetes" class="cherry-demo-btn cherry-demo-btn--back">&larr; Volver<span class="cherry-demo-desktop-only"> a Cherry Digital</span></a>
+            <a href="../../?paquete=rise-plus#contacto" class="cherry-demo-btn cherry-demo-btn--hire">Contratar Rise Plus</a>
         </div>
     </aside>
 
@@ -195,33 +257,39 @@
     </header>
 
     <main>
-        <!-- 1. Inicio -->
         <section id="inicio" class="wrap hero">
             <div>
-                <span class="tag">Sección 1 · Inicio · Arquitectura &amp; Obra</span>
+                <span class="tag">Arquitectura &amp; Obra · Bajío y CDMX</span>
                 <h1>Espacios residenciales y comerciales hechos para durar.</h1>
                 <p class="sub">Proyecto ejecutivo, diseño interior y construcción llave en mano en el Bajío y CDMX.</p>
-                <div style="display:flex;gap:0.8rem;flex-wrap:wrap;">
+                <div class="hero-actions">
                     <a href="#simulador" class="btn btn-primary">Simular inversión</a>
                     <a href="#promociones" class="btn btn-outline">Ver promoción vigente</a>
                 </div>
             </div>
             <div class="hero-box">
-                <span class="tag" style="color:#f1cfa0;margin:0;">Vitrina corporativa Rise Plus</span>
-                <p style="font-size:1.1rem;color:rgba(255,255,255,0.9);">Incluye 8 secciones completas, simulador interactivo, certificaciones, promociones, PDFs y sedes ilimitadas.</p>
-                <div class="kpi-row">
-                    <div><strong>+140</strong><span>Obras entregadas</span></div>
-                    <div><strong>3 sedes</strong><span>Showrooms activos</span></div>
-                    <div><strong>5 años</strong><span>Garantía escrita</span></div>
+                <div class="hero-photo">
+                    <picture>
+                        <source type="image/avif" srcset="../img/rp-hero-480.avif 480w, ../img/rp-hero-880.avif 880w" sizes="(max-width: 820px) 92vw, 480px">
+                        <source type="image/webp" srcset="../img/rp-hero-480.webp 480w, ../img/rp-hero-880.webp 880w" sizes="(max-width: 820px) 92vw, 480px">
+                        <img src="../img/rp-hero-880.webp" alt="Residencia contemporánea de madera, piedra natural y volúmenes amplios" width="880" height="496" fetchpriority="high" decoding="async">
+                    </picture>
+                </div>
+                <div class="hero-box-body">
+                    <p class="hero-box-lead">Diseño ejecutivo, obra civil y supervisión residente con presupuesto cerrado por partida.</p>
+                    <div class="kpi-row">
+                        <div><strong>+140</strong><span>Obras entregadas</span></div>
+                        <div><strong>3 sedes</strong><span>Showrooms activos</span></div>
+                        <div><strong>5 años</strong><span>Garantía escrita</span></div>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- 2. Nosotros -->
         <section id="nosotros" class="band band-alt">
             <div class="wrap">
-                <span class="tag">Sección 2 · Nosotros</span>
-                <h2>Metodología de ingeniería y diseño</h2>
+                <span class="tag">Metodología</span>
+                <h2>Ingeniería y diseño en tres etapas</h2>
                 <p class="sub">Control de obra semanal, presupuestos cerrados y materiales certificados desde el anteproyecto.</p>
                 <div class="grid-3">
                     <article class="card"><h3>01 · Levantamiento y 3D</h3><p>Modelo BIM y recorridos fotorrealistas previos a construir.</p></article>
@@ -231,17 +299,52 @@
             </div>
         </section>
 
-        <!-- 3. Servicios + PDFs ilimitados -->
         <section id="servicios" class="band">
             <div class="wrap">
-                <span class="tag">Sección 3 · Servicios · Archivos PDF ilimitados</span>
+                <span class="tag">Especialidades</span>
                 <h2>Áreas de especialidad y documentación</h2>
                 <div class="grid-3">
-                    <article class="card"><h3>Arquitectura Residencial</h3><p>Casas de autor, ampliaciones y casas de descanso.</p></article>
-                    <article class="card"><h3>Locales y Oficinas</h3><p>Adecuación comercial con identidad de marca y normativa.</p></article>
-                    <article class="card"><h3>Interiorismo Integral</h3><p>Iluminación arquitectónica, carpintería y mobiliario.</p></article>
+                    <article class="card card-photo">
+                        <div class="card-photo-media">
+                            <picture>
+                                <source type="image/avif" srcset="../img/rp-res-480.avif 480w, ../img/rp-res-880.avif 880w" sizes="(max-width: 820px) 92vw, 350px">
+                                <source type="image/webp" srcset="../img/rp-res-480.webp 480w, ../img/rp-res-880.webp 880w" sizes="(max-width: 820px) 92vw, 350px">
+                                <img src="../img/rp-res-480.webp" alt="Detalle arquitectónico en concreto aparente y celosía de madera" width="880" height="586" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <div class="card-photo-body">
+                            <h3>Arquitectura Residencial</h3>
+                            <p>Casas de autor, ampliaciones y casas de descanso.</p>
+                        </div>
+                    </article>
+                    <article class="card card-photo">
+                        <div class="card-photo-media">
+                            <picture>
+                                <source type="image/avif" srcset="../img/rp-oficina-480.avif 480w, ../img/rp-oficina-880.avif 880w" sizes="(max-width: 820px) 92vw, 350px">
+                                <source type="image/webp" srcset="../img/rp-oficina-480.webp 480w, ../img/rp-oficina-880.webp 880w" sizes="(max-width: 820px) 92vw, 350px">
+                                <img src="../img/rp-oficina-480.webp" alt="Sala de juntas corporativa con ventanales amplios y cancelería negra" width="880" height="588" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <div class="card-photo-body">
+                            <h3>Locales y Oficinas</h3>
+                            <p>Adecuación comercial con identidad de marca y normativa.</p>
+                        </div>
+                    </article>
+                    <article class="card card-photo">
+                        <div class="card-photo-media">
+                            <picture>
+                                <source type="image/avif" srcset="../img/rp-interior-480.avif 480w, ../img/rp-interior-880.avif 880w" sizes="(max-width: 820px) 92vw, 350px">
+                                <source type="image/webp" srcset="../img/rp-interior-480.webp 480w, ../img/rp-interior-880.webp 880w" sizes="(max-width: 820px) 92vw, 350px">
+                                <img src="../img/rp-interior-480.webp" alt="Pasillo interior contemporáneo con carpintería e iluminación lineal" width="880" height="588" loading="lazy" decoding="async">
+                            </picture>
+                        </div>
+                        <div class="card-photo-body">
+                            <h3>Interiorismo Integral</h3>
+                            <p>Iluminación arquitectónica, carpintería y mobiliario.</p>
+                        </div>
+                    </article>
                 </div>
-                <p data-pdf-status style="margin-top:1.1rem;font-size:0.86rem;font-weight:700;color:var(--accent);" aria-live="polite">Catálogos descargables (archivos PDF ilimitados incluidos):</p>
+                <p data-pdf-status class="pdf-status" aria-live="polite">Catálogos descargables (documentación técnica PDF):</p>
                 <div class="pdf-list">
                     <div class="pdf-item">
                         <strong>Dossier Corporativo 2026</strong>
@@ -263,11 +366,10 @@
             </div>
         </section>
 
-        <!-- 4. Certificaciones -->
         <section id="certificaciones" class="band band-alt">
             <div class="wrap">
-                <span class="tag">Sección 4 · Certificaciones (Exclusivo Rise Plus)</span>
-                <h2>Respaldo técnico y normativo</h2>
+                <span class="tag">Respaldo técnico</span>
+                <h2>Normativa y control de calidad</h2>
                 <div class="grid-4">
                     <article class="card"><span class="cert-badge">ISO 9001</span><h3>Gestión de Calidad</h3><p>Procesos auditados en control de obra y entregas.</p></article>
                     <article class="card"><span class="cert-badge">EDGE</span><h3>Diseño Sustentable</h3><p>Eficiencia energética e hídrica en vivienda nueva.</p></article>
@@ -277,91 +379,94 @@
             </div>
         </section>
 
-        <!-- 5. Promociones -->
         <section id="promociones" class="band">
             <div class="wrap">
-                <span class="tag">Sección 5 · Promociones vigentes (Exclusivo Rise Plus)</span>
+                <span class="tag">Promoción vigente</span>
                 <div class="promo-banner">
                     <div>
-                        <h2 style="color:#fff;">Anteproyecto 3D sin costo al contratar obra integral</h2>
-                        <p style="color:rgba(255,255,255,0.82);margin-bottom:1rem;">Incluye 3 renders fotorrealistas y recorrido virtual antes de iniciar construcción durante este mes.</p>
-                        <a href="#contacto" class="btn" style="background:#f1cfa0;color:#161816;">Aplicar promoción en cita</a>
+                        <h2>Anteproyecto 3D sin costo al contratar obra integral</h2>
+                        <p>Incluye 3 renders fotorrealistas y recorrido virtual antes de iniciar construcción durante este mes.</p>
+                        <a href="#contacto" class="btn promo-btn">Aplicar promoción en cita</a>
                     </div>
                     <div class="promo-code">
-                        <span style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;">Código promocional</span>
+                        <span class="promo-kicker">Código promocional</span>
                         <strong>VERTICE26</strong>
-                        <span style="font-size:0.8rem;opacity:0.8;">Válido en proyectos desde 80 m²</span>
+                        <span class="promo-note">Válido en proyectos desde 80 m²</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 6. Testimonios -->
         <section id="testimonios" class="band band-alt">
             <div class="wrap">
-                <span class="tag">Sección 6 · Carrusel de Testimonios</span>
-                <h2>Clientes que construyeron con Vértice</h2>
+                <span class="tag">Clientes</span>
+                <h2>Proyectos entregados con Vértice</h2>
                 <div class="testi-card" aria-live="polite">
-                    <p id="rpQuote" style="font-size:1.12rem;font-weight:500;margin-bottom:0.8rem;">“Entregaron nuestra clínica en tiempo exacto y con el presupuesto acordado desde el día uno.”</p>
-                    <p id="rpAuthor" style="font-weight:700;color:var(--accent);font-size:0.9rem;">Arq. Daniela Soto · Corporativo Jurica</p>
+                    <p id="rpQuote" class="testi-quote">“Entregaron nuestra clínica en tiempo exacto y con el presupuesto acordado desde el día uno.”</p>
+                    <p id="rpAuthor" class="testi-author">Arq. Daniela Soto · Corporativo Jurica</p>
                     <div class="testi-nav">
-                        <button type="button" class="btn btn-outline" id="rpPrev" style="padding:0.45rem 0.85rem;">&larr;</button>
-                        <button type="button" class="btn btn-outline" id="rpNext" style="padding:0.45rem 0.85rem;">&rarr;</button>
+                        <button type="button" class="btn btn-outline" id="rpPrev" aria-label="Testimonio anterior">&larr;</button>
+                        <button type="button" class="btn btn-outline" id="rpNext" aria-label="Siguiente testimonio">&rarr;</button>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 7. Simulador interactivo + Videos con enlace -->
         <section id="simulador" class="band">
             <div class="wrap">
-                <span class="tag">Sección 7 · Simulador interactivo + Videos</span>
+                <span class="tag">Estimador de proyecto</span>
                 <h2>Calcula un estimado de tu proyecto</h2>
-                <p class="sub">Estimación orientativa inmediata para captar prospectos calificados (no sustituye valoración formal).</p>
+                <p class="sub">Estimación orientativa inmediata para proyectar superficie y acabados (no sustituye valoración formal).</p>
                 <div class="sim-grid">
                     <div class="sim-panel">
-                        <label style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.65);">Tipo de proyecto</label>
+                        <span class="sim-lbl">Tipo de proyecto</span>
                         <div class="seg" id="rpType">
                             <button type="button" data-rate="18500" class="active">Residencial</button>
                             <button type="button" data-rate="14500">Comercial</button>
                             <button type="button" data-rate="9800">Remodelación</button>
                         </div>
 
-                        <label for="rpArea" style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.65);">Superficie: <strong id="rpAreaVal" style="color:#f1cfa0;">120 m²</strong></label>
-                        <input id="rpArea" type="range" min="40" max="400" step="10" value="120" style="width:100%;margin:0.6rem 0 1rem;">
+                        <label for="rpArea" class="sim-lbl">Superficie: <strong id="rpAreaVal" style="color:#f1cfa0;">120 m²</strong></label>
+                        <input id="rpArea" class="sim-range" type="range" min="40" max="400" step="10" value="120">
 
-                        <label style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.65);">Nivel de acabados</label>
+                        <span class="sim-lbl">Nivel de acabados</span>
                         <div class="seg" id="rpFinish">
                             <button type="button" data-mult="1" class="active">Estándar</button>
                             <button type="button" data-mult="1.22">Premium</button>
                             <button type="button" data-mult="1.45">Autor</button>
                         </div>
 
-                        <div style="border-top:1px solid rgba(255,255,255,0.16);padding-top:1rem;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;">
+                        <div class="sim-footer">
                             <div>
-                                <span style="display:block;font-size:0.75rem;color:rgba(255,255,255,0.65);">Inversión estimada</span>
+                                <span class="sim-est-lbl">Inversión estimada</span>
                                 <span class="sim-total" id="rpTotal">$2,220,000 MXN</span>
                             </div>
-                            <a href="#contacto" class="btn" style="background:#f1cfa0;color:#161816;">Solicitar cotización</a>
+                            <a href="#contacto" class="btn promo-btn">Solicitar cotización</a>
                         </div>
                     </div>
 
                     <div class="video-box">
                         <div class="video-trigger" id="rpVideoBox">
-                            <button type="button" id="rpPlayBtn" class="btn" style="background:#f1cfa0;color:#161816;">&#9654; Cargar recorrido de obra (YouTube)</button>
-                            <span style="font-size:0.82rem;color:rgba(255,255,255,0.78);">Video optimizado: solo se carga al hacer clic</span>
+                            <picture id="rpVideoPoster">
+                                <source type="image/avif" srcset="../img/rp-vid-poster-480.avif 480w, ../img/rp-vid-poster-880.avif 880w" sizes="(max-width: 820px) 92vw, 480px">
+                                <source type="image/webp" srcset="../img/rp-vid-poster-480.webp 480w, ../img/rp-vid-poster-880.webp 880w" sizes="(max-width: 820px) 92vw, 480px">
+                                <img src="../img/rp-vid-poster-480.webp" alt="Maqueta arquitectónica de proyecto residencial moderno" width="880" height="496" loading="lazy" decoding="async">
+                            </picture>
+                            <div class="video-trigger-overlay" id="rpVideoOverlay">
+                                <button type="button" id="rpPlayBtn" class="btn promo-btn">&#9654; Ver recorrido de maqueta</button>
+                                <span class="video-hint">Video optimizado: se descarga solo al pulsar</span>
+                            </div>
                         </div>
-                        <h3>Recorrido Casa Lomas (240 m²)</h3>
-                        <p style="font-size:0.9rem;color:var(--soft);">Enlace directo a video en YouTube o Google Drive para mostrar entregas reales.</p>
+                        <h3>Recorrido de maqueta y obra</h3>
+                        <p class="video-desc">Reproducción directa bajo demanda para mostrar avances y detalle constructivo sin frenar la carga inicial.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 8. Contacto avanzado + direcciones/redes/correos ilimitados + nota de extras opcionales -->
         <section id="contacto" class="band band-alt">
             <div class="wrap">
-                <span class="tag">Sección 8 · Contacto Avanzado · Sedes, Redes y Correos Ilimitados</span>
+                <span class="tag">Reunión técnica</span>
                 <h2>Agenda una reunión técnica</h2>
                 <div class="contact-grid">
                     <form class="card" id="rpForm">
@@ -376,34 +481,34 @@
                             </div>
                         </div>
                         <div class="field"><label for="rp-m">Detalles del proyecto</label><textarea id="rp-m" rows="3" placeholder="Metros aproximados, ubicación o código promocional"></textarea></div>
-                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Enviar solicitud</button>
-                        <p id="rpOk" style="display:none;margin-top:0.8rem;padding:0.7rem;border-radius:8px;background:#e3ece7;color:#1b362b;font-size:0.86rem;font-weight:600;">Solicitud registrada. Un arquitecto se comunicará contigo.</p>
+                        <button type="submit" class="btn btn-primary form-submit">Enviar solicitud</button>
+                        <p id="rpOk" class="form-ok" role="status">Solicitud registrada. Un arquitecto se comunicará contigo.</p>
                     </form>
 
                     <div class="card">
-                        <p style="font-size:0.84rem;font-weight:700;margin-bottom:0.5rem;">Direcciones ilimitadas en Google Maps:</p>
+                        <p class="loc-heading">Sedes de atención:</p>
                         <div class="loc-tabs">
                             <button type="button" class="loc-tab active" data-loc="0">Estudio Centro</button>
                             <button type="button" class="loc-tab" data-loc="1">Showroom Norte</button>
                             <button type="button" class="loc-tab" data-loc="2">Oficina Bajío</button>
                         </div>
-                        <div id="rpLocBox" style="background:var(--alt);border:1px solid var(--line);border-radius:10px;padding:1rem;margin-bottom:1rem;">
+                        <div id="rpLocBox" class="loc-box">
                             <strong>Estudio Centro</strong>
-                            <p style="font-size:0.88rem;color:var(--soft);">Corregidora Sur 88, Querétaro · Lun–Vie 9:00–18:30</p>
+                            <p>Corregidora Sur, Querétaro · Lun–Vie 9:00–18:30</p>
                         </div>
 
-                        <p style="font-size:0.82rem;color:var(--soft);">Redes sociales y correos ilimitados:</p>
+                        <p class="channels-note">Redes sociales y correos:</p>
                         <div class="chip-row">
-                            <a href="#contacto" class="chip chip-wa" onclick="return false;">WhatsApp</a>
-                            <a href="#contacto" class="chip" onclick="return false;">Instagram</a>
-                            <a href="#contacto" class="chip" onclick="return false;">Facebook</a>
-                            <a href="#contacto" class="chip" onclick="return false;">LinkedIn</a>
-                            <a href="#contacto" class="chip" onclick="return false;">YouTube</a>
-                            <a href="#contacto" class="chip" onclick="return false;">Pinterest</a>
+                            <a href="#contacto" class="chip chip-wa" data-demo-chip>WhatsApp</a>
+                            <a href="#contacto" class="chip" data-demo-chip>Instagram</a>
+                            <a href="#contacto" class="chip" data-demo-chip>Facebook</a>
+                            <a href="#contacto" class="chip" data-demo-chip>LinkedIn</a>
+                            <a href="#contacto" class="chip" data-demo-chip>YouTube</a>
+                            <a href="#contacto" class="chip" data-demo-chip>Pinterest</a>
                             <a href="mailto:proyectos@verticearq.ejemplo" class="chip">proyectos@verticearq.ejemplo</a>
                             <a href="mailto:comercial@verticearq.ejemplo" class="chip">comercial@verticearq.ejemplo</a>
                         </div>
-                        <p style="margin-top:1rem;font-size:0.78rem;color:var(--soft);border-top:1px solid var(--line);padding-top:0.75rem;">
+                        <p class="extras-note">
                             Extras disponibles bajo cotización adicional en Rise Plus: tienda en línea y pasarela de pagos.
                         </p>
                     </div>
@@ -416,112 +521,30 @@
     <div class="chat-panel" id="rpChatPanel" role="dialog" aria-label="Asistente virtual Rise Plus">
         <div class="chat-head">
             <span>Asistente Vértice 24/7</span>
-            <button type="button" id="rpChatClose" style="background:none;border:0;color:#fff;font-size:1.1rem;cursor:pointer;" aria-label="Cerrar chat">&times;</button>
+            <button type="button" id="rpChatClose" class="chat-close" aria-label="Cerrar chat">&times;</button>
         </div>
         <div class="chat-log" id="rpChatLog">
-            <div class="msg-bot">Hola, te ayudo con cotizaciones, certificaciones o el código VERTICE26.</div>
+            <div class="msg-bot">Hola, te ayudo con estimaciones de obra, sedes, certificaciones o el código VERTICE26.</div>
         </div>
         <div class="chat-quick">
-            <button type="button" data-rq="Promoción VERTICE26">Promo VERTICE26</button>
-            <button type="button" data-rq="Sedes y horarios">Sedes</button>
-            <button type="button" data-rq="Garantía escrita">Garantía</button>
+            <button type="button" data-chat-q="Promoción VERTICE26">Promo VERTICE26</button>
+            <button type="button" data-chat-q="Sedes y horarios">Sedes</button>
+            <button type="button" data-chat-q="Garantía escrita">Garantía</button>
+            <button type="button" data-chat-q="Certificaciones">Normativa</button>
+            <button type="button" data-chat-q="Simulador de costos">Costos m²</button>
         </div>
+        <form class="chat-form" id="rpChatForm">
+            <label for="rpChatInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Escribe tu pregunta</label>
+            <input id="rpChatInput" type="text" placeholder="Pregunta por m², sedes, garantía...">
+            <button type="submit">Enviar</button>
+        </form>
     </div>
 
     <footer>
-        <p>Sitio ficticio de muestra para el paquete <strong>Rise Plus ($10,000 MXN)</strong> · Desarrollado por Cherry Digital.</p>
+        <p>Sitio ficticio de muestra para el paquete <strong>Rise Plus ($10,000 MXN + IVA)</strong> · Desarrollado por Cherry Digital.</p>
     </footer>
 
-    <script src="../demo-shared.js"></script>
-    <script>
-        // Testimonios
-        const rpQuotes = [
-            ['“Entregaron nuestra clínica en tiempo exacto y con el presupuesto acordado desde el día uno.”', 'Arq. Daniela Soto · Corporativo Jurica'],
-            ['“El simulador y los renders previos nos dieron toda la confianza para aprobar la remodelación.”', 'Ing. Rodrigo Vega · Casa Campanario']
-        ];
-        let rpi = 0;
-        const setRpQ = (i) => {
-            rpi = (i + rpQuotes.length) % rpQuotes.length;
-            document.getElementById('rpQuote').textContent = rpQuotes[rpi][0];
-            document.getElementById('rpAuthor').textContent = rpQuotes[rpi][1];
-        };
-        document.getElementById('rpPrev').addEventListener('click', () => setRpQ(rpi - 1));
-        document.getElementById('rpNext').addEventListener('click', () => setRpQ(rpi + 1));
-
-        // Simulador
-        let rate = 18500, mult = 1, area = 120;
-        const areaInput = document.getElementById('rpArea');
-        const areaVal = document.getElementById('rpAreaVal');
-        const totalEl = document.getElementById('rpTotal');
-        const updateSim = () => {
-            areaVal.textContent = area + ' m²';
-            const total = Math.round(area * rate * mult);
-            totalEl.textContent = '$' + total.toLocaleString('es-MX') + ' MXN';
-        };
-        document.querySelectorAll('#rpType button').forEach((b) => {
-            b.addEventListener('click', () => {
-                document.querySelectorAll('#rpType button').forEach((x) => x.classList.remove('active'));
-                b.classList.add('active');
-                rate = Number(b.dataset.rate);
-                updateSim();
-            });
-        });
-        document.querySelectorAll('#rpFinish button').forEach((b) => {
-            b.addEventListener('click', () => {
-                document.querySelectorAll('#rpFinish button').forEach((x) => x.classList.remove('active'));
-                b.classList.add('active');
-                mult = Number(b.dataset.mult);
-                updateSim();
-            });
-        });
-        areaInput.addEventListener('input', () => { area = Number(areaInput.value); updateSim(); });
-
-        // Video bajo demanda
-        document.getElementById('rpPlayBtn').addEventListener('click', () => {
-            document.getElementById('rpVideoBox').innerHTML = '<div style="padding:1rem;font-size:0.88rem;"><strong>Recorrido Casa Lomas cargado bajo demanda</strong><br><span style="opacity:0.8;">En producción aquí se inserta el reproductor oficial de YouTube/Drive sin frenar la carga inicial.</span></div>';
-        });
-
-        // Sedes ilimitadas
-        const locs = [
-            ['Estudio Centro', 'Corregidora Sur 88, Querétaro · Lun–Vie 9:00–18:30'],
-            ['Showroom Norte', 'Av. Antea 1020, Piso 4, Querétaro · Lun–Sáb 10:00–19:00'],
-            ['Oficina Bajío', 'Blvd. Campestre 415, León, Gto. · Lun–Vie 9:00–18:00']
-        ];
-        const locBox = document.getElementById('rpLocBox');
-        document.querySelectorAll('[data-loc]').forEach((t) => {
-            t.addEventListener('click', () => {
-                document.querySelectorAll('[data-loc]').forEach((x) => x.classList.remove('active'));
-                t.classList.add('active');
-                const l = locs[Number(t.dataset.loc)];
-                locBox.innerHTML = `<strong>${l[0]}</strong><p style="font-size:0.88rem;color:var(--soft);">${l[1]}</p>`;
-            });
-        });
-
-        // Form & Chat
-        document.getElementById('rpForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            document.getElementById('rpOk').style.display = 'block';
-        });
-        const rBtn = document.getElementById('rpChatBtn'), rPanel = document.getElementById('rpChatPanel'), rLog = document.getElementById('rpChatLog');
-        const rAns = {
-            'Promoción VERTICE26': 'Con el código VERTICE26 recibes el anteproyecto 3D sin costo en obra integral desde 80 m².',
-            'Sedes y horarios': 'Contamos con Estudio Centro, Showroom Norte y Oficina Bajío.',
-            'Garantía escrita': 'Todas nuestras obras incluyen póliza de garantía estructural de 5 años.'
-        };
-        const toggleRp = (f) => {
-            const open = typeof f === 'boolean' ? f : !rPanel.classList.contains('open');
-            rPanel.classList.toggle('open', open);
-            rBtn.setAttribute('aria-expanded', String(open));
-        };
-        rBtn.addEventListener('click', () => toggleRp());
-        document.getElementById('rpChatClose').addEventListener('click', () => toggleRp(false));
-        rPanel.querySelectorAll('[data-rq]').forEach((b) => {
-            b.addEventListener('click', () => {
-                const q = b.dataset.rq;
-                rLog.insertAdjacentHTML('beforeend', `<div class="msg-usr">${q}</div><div class="msg-bot">${rAns[q]}</div>`);
-                rLog.scrollTop = rLog.scrollHeight;
-            });
-        });
-    </script>
+    <script src="../demo-shared.js" defer></script>
+    <script src="demo.js" defer></script>
 </body>
 </html>

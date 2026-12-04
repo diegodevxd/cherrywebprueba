@@ -9,9 +9,9 @@
       <stop offset="1" stop-color="#161618"/>
     </linearGradient>
   </defs>
-  <!-- Tapa con bisel delgado (pantalla transparente) -->
+  <!-- Tapa con bisel delgado (pantalla transparente con esquinas convexas correctas) -->
   <path fill-rule="evenodd" clip-rule="evenodd"
-    d="M174 14H646A14 14 0 0 1 660 28V354A14 14 0 0 1 646 368H174A14 14 0 0 1 160 354V28A14 14 0 0 1 174 14ZM178 26H642A6 6 0 0 0 648 32V350A6 6 0 0 0 642 356H178A6 6 0 0 0 172 350V32A6 6 0 0 0 178 26Z"
+    d="M174 14H646A14 14 0 0 1 660 28V354A14 14 0 0 1 646 368H174A14 14 0 0 1 160 354V28A14 14 0 0 1 174 14ZM178 26H642A6 6 0 0 1 648 32V350A6 6 0 0 1 642 356H178A6 6 0 0 1 172 350V32A6 6 0 0 1 178 26Z"
     fill="url(#lbody)"/>
   <!-- Cámara -->
   <circle cx="410" cy="20" r="2.6" fill="#3a3a3d"/>

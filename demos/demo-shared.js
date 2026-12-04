@@ -6,6 +6,11 @@
         document.documentElement.classList.add('demo-embedded');
     }
 
+    // Evita saltos en chips demostrativos sin usar atributos onclick en HTML
+    document.querySelectorAll('[data-demo-chip]').forEach((el) => {
+        el.addEventListener('click', (e) => e.preventDefault());
+    });
+
     // Descarga real de PDF ligero generado en memoria (para demostrar botones de descarga PDF)
     document.querySelectorAll('[data-pdf-title]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
@@ -49,4 +54,60 @@
             }
         });
     });
+
+    // Helper común para chatbot de demos (preguntas rápidas + campo de texto con palabras clave)
+    window.initDemoChat = ({ btnId, panelId, closeId, logId, formId, inputId, presets, keywords, fallback }) => {
+        const btn = document.getElementById(btnId);
+        const panel = document.getElementById(panelId);
+        const close = document.getElementById(closeId);
+        const log = document.getElementById(logId);
+        const form = document.getElementById(formId);
+        const input = document.getElementById(inputId);
+        if (!btn || !panel || !log) return;
+
+        const norm = (txt) => txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const appendMsg = (text, cls) => {
+            const div = document.createElement('div');
+            div.className = cls;
+            div.textContent = text;
+            log.appendChild(div);
+            log.scrollTop = log.scrollHeight;
+        };
+        const toggle = (force) => {
+            const open = typeof force === 'boolean' ? force : !panel.classList.contains('open');
+            panel.classList.toggle('open', open);
+            btn.setAttribute('aria-expanded', String(open));
+            if (open && input) input.focus();
+        };
+        btn.addEventListener('click', () => toggle());
+        if (close) close.addEventListener('click', () => toggle(false));
+
+        panel.querySelectorAll('[data-chat-q]').forEach((qBtn) => {
+            qBtn.addEventListener('click', () => {
+                const key = qBtn.dataset.chatQ;
+                if (!presets[key]) return;
+                appendMsg(key, 'msg-usr');
+                appendMsg(presets[key], 'msg-bot');
+            });
+        });
+
+        if (form && input) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const raw = input.value.trim();
+                if (!raw) return;
+                appendMsg(raw, 'msg-usr');
+                input.value = '';
+                const clean = norm(raw);
+                let reply = fallback;
+                for (const rule of keywords) {
+                    if (rule.terms.some((t) => clean.includes(t))) {
+                        reply = rule.answer;
+                        break;
+                    }
+                }
+                appendMsg(reply, 'msg-bot');
+            });
+        }
+    };
 })();

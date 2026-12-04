@@ -5,9 +5,9 @@
       <stop offset="1" stop-color="#0a0a0b"/>
     </linearGradient>
   </defs>
-  <!-- Cuerpo con bisel delgado (pantalla transparente) -->
+  <!-- Cuerpo con bisel delgado (pantalla transparente con esquinas convexas correctas) -->
   <path fill-rule="evenodd" clip-rule="evenodd"
-    d="M50 4H290A46 46 0 0 1 336 50V640A46 46 0 0 1 290 686H50A46 46 0 0 1 4 640V50A46 46 0 0 1 50 4ZM50 16H290A34 34 0 0 0 324 50V640A34 34 0 0 0 290 674H50A34 34 0 0 0 16 640V50A34 34 0 0 0 50 16Z"
+    d="M50 4H290A46 46 0 0 1 336 50V640A46 46 0 0 1 290 686H50A46 46 0 0 1 4 640V50A46 46 0 0 1 50 4ZM50 16H290A34 34 0 0 1 324 50V640A34 34 0 0 1 290 674H50A34 34 0 0 1 16 640V50A34 34 0 0 1 50 16Z"
     fill="url(#pbody)"/>
   <!-- Cámara frontal en el bisel superior -->
   <circle cx="170" cy="10" r="2.5" fill="#3a3a3d"/>
