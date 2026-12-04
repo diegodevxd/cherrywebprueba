@@ -1,5 +1,6 @@
 # Herramientas de diseño (taste-skill) — no forman parte del sitio
 .agents/
+.taste-skill/
 skills-lock.json
 
 # Archivos 3D (por ahora sin usar en el sitio; se conservan en local para más adelante)
