@@ -292,7 +292,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const amountEl = sim.querySelector('[data-sim-amount]');
         const curEl = sim.querySelector('[data-sim-cur]');
         const pkgEl = sim.querySelector('[data-sim-pkg]');
-        const ivaEl = sim.querySelector('[data-sim-iva]');
         const corpLink = sim.querySelector('[data-sim-corp]');
         let sections = '4';
         const extras = { chatbot: false, tienda: false };
@@ -313,9 +312,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     tiendaBtn.setAttribute('aria-pressed', 'false');
                 }
                 if (amountEl) amountEl.textContent = 'Por alcance';
-                if (curEl) curEl.textContent = 'Cotización formal';
-                if (pkgEl) pkgEl.textContent = 'Solución Corporativa';
-                if (ivaEl) ivaEl.hidden = true;
+                if (curEl) curEl.textContent = 'Entregas por etapas';
+                if (pkgEl) pkgEl.textContent = 'Proyecto a la medida';
                 if (corpLink) corpLink.hidden = false;
                 return;
             }
@@ -345,7 +343,6 @@ document.addEventListener('DOMContentLoaded', () => {
             if (amountEl) amountEl.textContent = fmt(total);
             if (curEl) curEl.textContent = 'MXN aprox.';
             if (pkgEl) pkgEl.textContent = 'Paquete ' + pkg;
-            if (ivaEl) ivaEl.hidden = false;
             if (corpLink) corpLink.hidden = true;
         };
 
@@ -450,8 +447,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const getVal = (id) => document.getElementById(id)?.value.trim() || 'No especificado';
             const lines = [
-                'Solicitud de cotización corporativa — Cherry Digital',
-                `Empresa: ${getVal('corp-empresa')}`,
+                'Solicitud de cotización a la medida — Cherry Digital',
+                `Empresa o negocio: ${getVal('corp-empresa')}`,
                 `Contacto: ${getVal('corp-nombre')} (${getVal('corp-puesto')})`,
                 `Correo: ${getVal('corp-correo')}`,
                 `Teléfono: ${getVal('corp-telefono')}`,
@@ -462,7 +459,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 'Aviso de privacidad aceptado.'
             ];
             const fullMsg = lines.join('\n');
-            const subject = `Cotización corporativa: ${getVal('corp-empresa')}`;
+            const subject = `Cotización a la medida: ${getVal('corp-empresa')}`;
 
             if (previewEl) previewEl.textContent = fullMsg;
             if (mailBtn) {
