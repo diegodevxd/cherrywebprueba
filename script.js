@@ -18,28 +18,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    /* ---------- Split text (animación palabra / letra) ---------- */
-    if (!reduceMotion) {
-        const splitInto = (el, unit) => {
-            if (el.dataset.split) return;
-            const text = el.textContent;
-            el.textContent = '';
-            let i = 0;
-            const parts = unit === 'chars' ? Array.from(text) : text.split(/(\s+)/);
-            parts.forEach((part) => {
-                if (/^\s+$/.test(part)) { el.appendChild(document.createTextNode(part)); return; }
-                if (part === '') return;
-                const span = document.createElement('span');
-                span.className = unit === 'chars' ? 'c' : 'w';
-                span.textContent = part;
-                span.style.setProperty('--wi', i++);
-                el.appendChild(span);
-            });
-            el.dataset.split = '1';
-        };
-        document.querySelectorAll('.anim-words').forEach((el) => { if (!el.querySelector('*')) splitInto(el, 'words'); });
-        document.querySelectorAll('.anim-chars').forEach((el) => splitInto(el, 'chars'));
-    }
+    /* ---------- Split text (animación por palabra, diferida al entrar en pantalla) ---------- */
+    const splitInto = (el, unit) => {
+        if (el.dataset.split) return;
+        const text = el.textContent;
+        el.textContent = '';
+        let i = 0;
+        const parts = unit === 'chars' ? Array.from(text) : text.split(/(\s+)/);
+        parts.forEach((part) => {
+            if (/^\s+$/.test(part)) { el.appendChild(document.createTextNode(part)); return; }
+            if (part === '') return;
+            const span = document.createElement('span');
+            span.className = unit === 'chars' ? 'c' : 'w';
+            span.textContent = part;
+            span.style.setProperty('--wi', i++);
+            el.appendChild(span);
+        });
+        el.dataset.split = '1';
+    };
 
     /* ---------- Scroll-entry reveal (IntersectionObserver) ---------- */
     const animated = document.querySelectorAll('.reveal, .anim-words, .anim-chars');
@@ -47,45 +43,125 @@ document.addEventListener('DOMContentLoaded', () => {
         const io = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('in');
-                    io.unobserve(entry.target);
+                    const el = entry.target;
+                    if (!reduceMotion && el.classList.contains('anim-words') && !el.querySelector('*')) {
+                        splitInto(el, 'words');
+                    } else if (!reduceMotion && el.classList.contains('anim-chars')) {
+                        splitInto(el, 'chars');
+                    }
+                    requestAnimationFrame(() => el.classList.add('in'));
+                    io.unobserve(el);
                 }
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
         animated.forEach((el) => io.observe(el));
     } else {
         animated.forEach((el) => el.classList.add('in'));
     }
 
-    /* ---------- Tilt 3D + spotlight (dispositivos y equipo) ---------- */
+    /* ---------- Tilt 3D ligero sin layout thrashing (dispositivos) ---------- */
     if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
+        let scrollDirty = true;
+        window.addEventListener('scroll', () => { scrollDirty = true; }, { passive: true });
+        window.addEventListener('resize', () => { scrollDirty = true; }, { passive: true });
+
         document.querySelectorAll('[data-tilt]').forEach((el) => {
-            const max = el.classList.contains('member') ? 7 : 9;
+            const max = el.classList.contains('member') ? 6 : 8;
             let raf = null;
-            const onMove = (e) => {
-                const r = el.getBoundingClientRect();
-                const px = (e.clientX - r.left) / r.width;
-                const py = (e.clientY - r.top) / r.height;
-                el.style.setProperty('--mx', (px * 100) + '%');
-                el.style.setProperty('--my', (py * 100) + '%');
+            let cachedRect = null;
+            let lastX = 0;
+            let lastY = 0;
+
+            el.addEventListener('mouseenter', () => {
+                cachedRect = el.getBoundingClientRect();
+                scrollDirty = false;
+                el.classList.add('is-tilting');
+            });
+
+            el.addEventListener('mousemove', (e) => {
+                lastX = e.clientX;
+                lastY = e.clientY;
                 if (raf) return;
                 raf = requestAnimationFrame(() => {
+                    if (scrollDirty || !cachedRect) {
+                        cachedRect = el.getBoundingClientRect();
+                        scrollDirty = false;
+                    }
+                    const px = (lastX - cachedRect.left) / cachedRect.width;
+                    const py = (lastY - cachedRect.top) / cachedRect.height;
                     const rx = (0.5 - py) * max;
                     const ry = (px - 0.5) * max;
-                    el.style.transform = 'perspective(900px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
+                    el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
                     raf = null;
                 });
-            };
-            const reset = () => { if (raf) cancelAnimationFrame(raf), raf = null; el.style.transform = ''; };
-            el.addEventListener('mousemove', onMove);
-            el.addEventListener('mouseleave', reset);
+            }, { passive: true });
+
+            el.addEventListener('mouseleave', () => {
+                if (raf) { cancelAnimationFrame(raf); raf = null; }
+                el.classList.remove('is-tilting');
+                el.style.transform = '';
+                cachedRect = null;
+            });
         });
     }
+
+    /* ---------- Dispositivos: pestañas + carga de iframe bajo demanda ---------- */
+    const deviceTabs = Array.from(document.querySelectorAll('[data-device-tab]'));
+    const svcRows = Array.from(document.querySelectorAll('.svc-row[data-device-key]'));
+    const devicesTrack = document.querySelector('.devices');
+    if (deviceTabs.length && svcRows.length) {
+        const activateDevice = (key, scrollToIt = true) => {
+            deviceTabs.forEach((btn) => {
+                const active = btn.dataset.deviceTab === key;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-pressed', String(active));
+            });
+            svcRows.forEach((row) => {
+                const match = row.dataset.deviceKey === key;
+                row.classList.toggle('is-active', match);
+                row.classList.toggle('is-dimmed', !match);
+                if (match && scrollToIt && devicesTrack && devicesTrack.scrollWidth > devicesTrack.clientWidth + 4) {
+                    const left = row.offsetLeft - (devicesTrack.clientWidth - row.clientWidth) / 2;
+                    devicesTrack.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? 'auto' : 'smooth' });
+                }
+            });
+        };
+        deviceTabs.forEach((btn) => {
+            btn.addEventListener('click', () => activateDevice(btn.dataset.deviceTab, true));
+        });
+    }
+
+    document.querySelectorAll('[data-live-demo]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const row = btn.closest('.svc-row');
+            const screen = row?.querySelector('.device-screen');
+            if (!screen) return;
+            const existing = screen.querySelector('iframe');
+            const shot = screen.querySelector('picture');
+            if (existing) {
+                existing.remove();
+                if (shot) shot.style.display = '';
+                btn.textContent = 'Probar en vivo';
+                btn.classList.remove('is-live');
+                btn.setAttribute('aria-pressed', 'false');
+                return;
+            }
+            const iframe = document.createElement('iframe');
+            iframe.src = btn.dataset.liveDemo;
+            iframe.title = btn.dataset.liveTitle || 'Vista interactiva de demo';
+            iframe.loading = 'eager';
+            if (shot) shot.style.display = 'none';
+            screen.appendChild(iframe);
+            btn.textContent = 'Cerrar vista en vivo';
+            btn.classList.add('is-live');
+            btn.setAttribute('aria-pressed', 'true');
+        });
+    });
 
     /* ---------- Navbar border on scroll ---------- */
     const navbar = document.getElementById('nav');
     const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 24);
-    onScroll();
+    requestAnimationFrame(onScroll);
     window.addEventListener('scroll', onScroll, { passive: true });
 
     /* ---------- Mobile menu ---------- */
@@ -216,9 +292,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const deckNext = () => { active = (active + 1) % n; layout(); };
         const deckPrev = () => { active = (active - 1 + n) % n; layout(); };
 
-        function setHeights() {
-            cards.forEach((c) => { c.style.height = 'auto'; });
-            const h = Math.max(...cards.map((c) => c.offsetHeight));
+        function setHeights(resetFirst = false) {
+            requestAnimationFrame(() => {
+                if (resetFirst) {
+                    cards.forEach((c) => { c.style.height = 'auto'; });
+                    requestAnimationFrame(() => applyHeights());
+                } else {
+                    applyHeights();
+                }
+            });
+        }
+        function applyHeights() {
+            const heights = cards.map((c) => c.offsetHeight);
+            const h = Math.max(...heights);
             cards.forEach((c) => { c.style.height = h + 'px'; });
             deck.style.setProperty('--deck-h', (h + 30) + 'px');
         }
@@ -246,10 +332,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { passive: true });
 
         layout();
-        setHeights();
-        window.addEventListener('load', setHeights);
+        setHeights(false);
+        window.addEventListener('load', () => setHeights(true));
         let rz = null;
-        window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(setHeights, 150); });
+        window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => setHeights(true), 150); });
     }
 
     /* ---------- Carrusel de conceptos (flechas) ---------- */
@@ -399,122 +485,32 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* ---------- WebGL Mesh Gradient Shader (animated color blobs) ---------- */
-    const grainCanvas = document.getElementById('grainCanvas');
-    if (grainCanvas && !reduceMotion) {
-        const gl = grainCanvas.getContext('webgl', { alpha: true, premultipliedAlpha: false });
-        if (gl) {
-            const vertSrc = `
-                attribute vec2 a_pos;
-                void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
-            `;
-            const fragSrc = `
-                precision mediump float;
-                uniform float u_time;
-                uniform vec2 u_res;
-
-                vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
-                vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
-                vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
-
-                float snoise(vec2 v) {
-                    const vec4 C = vec4(0.211324865405187, 0.366025403784439,
-                                       -0.577350269189626, 0.024390243902439);
-                    vec2 i  = floor(v + dot(v, C.yy));
-                    vec2 x0 = v - i + dot(i, C.xx);
-                    vec2 i1;
-                    i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
-                    vec4 x12 = x0.xyxy + C.xxzz;
-                    x12.xy -= i1;
-                    i = mod289(i);
-                    vec3 p = permute(permute(i.y + vec3(0.0, i1.y, 1.0))
-                        + i.x + vec3(0.0, i1.x, 1.0));
-                    vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy),
-                        dot(x12.zw,x12.zw)), 0.0);
-                    m = m*m;
-                    m = m*m;
-                    vec3 x = 2.0 * fract(p * C.www) - 1.0;
-                    vec3 h = abs(x) - 0.5;
-                    vec3 ox = floor(x + 0.5);
-                    vec3 a0 = x - ox;
-                    m *= 1.79284291400159 - 0.85373472095314 * (a0*a0 + h*h);
-                    vec3 g;
-                    g.x  = a0.x  * x0.x  + h.x  * x0.y;
-                    g.yz = a0.yz * x12.xz + h.yz * x12.yw;
-                    return 130.0 * dot(m, g);
-                }
-
-                void main() {
-                    vec2 uv = gl_FragCoord.xy / u_res;
-                    float t = u_time * 0.05;
-                    
-                    float n1 = snoise(uv * 1.8 + vec2(t * 0.6, t * 0.4));
-                    float n2 = snoise(uv * 2.5 + vec2(-t * 0.5, t * 0.7));
-                    float n3 = snoise(uv * 3.2 + vec2(t * 0.3, -t * 0.6));
-                    
-                    vec3 cherryPale = vec3(0.98, 0.92, 0.93);
-                    vec3 warmBeige = vec3(0.96, 0.94, 0.90);
-                    vec3 softGray = vec3(0.94, 0.93, 0.92);
-                    vec3 paleRose = vec3(0.97, 0.90, 0.91);
-                    
-                    vec3 col = softGray;
-                    col = mix(col, cherryPale, smoothstep(-0.3, 0.5, n1) * 0.6);
-                    col = mix(col, warmBeige, smoothstep(-0.2, 0.6, n2) * 0.5);
-                    col = mix(col, paleRose, smoothstep(-0.1, 0.7, n3) * 0.4);
-                    
-                    float alpha = 0.35 + (n1 + n2) * 0.15;
-                    gl_FragColor = vec4(col, alpha);
-                }
-            `;
-
-            function createShader(type, src) {
-                const s = gl.createShader(type);
-                gl.shaderSource(s, src);
-                gl.compileShader(s);
-                return s;
-            }
-
-            const vs = createShader(gl.VERTEX_SHADER, vertSrc);
-            const fs = createShader(gl.FRAGMENT_SHADER, fragSrc);
-            const prog = gl.createProgram();
-            gl.attachShader(prog, vs);
-            gl.attachShader(prog, fs);
-            gl.linkProgram(prog);
-            gl.useProgram(prog);
-
-            const buf = gl.createBuffer();
-            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
-            const aPos = gl.getAttribLocation(prog, 'a_pos');
-            gl.enableVertexAttribArray(aPos);
-            gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-            const uTime = gl.getUniformLocation(prog, 'u_time');
-            const uRes = gl.getUniformLocation(prog, 'u_res');
-
-            function resize() {
-                const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-                grainCanvas.width = window.innerWidth * dpr * 0.5;
-                grainCanvas.height = window.innerHeight * dpr * 0.5;
-                gl.viewport(0, 0, grainCanvas.width, grainCanvas.height);
-            }
-            resize();
-            let grainRz = null;
-            window.addEventListener('resize', () => { clearTimeout(grainRz); grainRz = setTimeout(resize, 200); });
-
-            gl.enable(gl.BLEND);
-            gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-
-            const start = performance.now();
-            function render() {
-                const t = (performance.now() - start) / 1000;
-                gl.uniform1f(uTime, t);
-                gl.uniform2f(uRes, grainCanvas.width, grainCanvas.height);
-                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-                requestAnimationFrame(render);
-            }
-            render();
+    /* ---------- Selección de paquete -> Flujo existente de Contacto / WhatsApp ---------- */
+    const pkgMap = {
+        'launch-kit': 'Launch Kit ($5,000 MXN)',
+        'next-level': 'Next Level ($8,000 MXN)',
+        'rise-plus': 'Rise Plus ($10,000 MXN)',
+        'mantenimiento': 'Mantenimiento ($1,000 MXN / mes)'
+    };
+    const pkgNotice = document.getElementById('selectedPkgNotice');
+    const waCta = document.getElementById('waCtaLink');
+    const selectPackage = (label) => {
+        if (!label) return;
+        if (pkgNotice) {
+            pkgNotice.textContent = 'Paquete seleccionado: ' + label;
+            pkgNotice.hidden = false;
         }
+        if (waCta) {
+            const msg = 'Hola Cherry Digital, me interesa contratar el paquete ' + label + '.';
+            waCta.href = 'https://wa.me/5214423248171?text=' + encodeURIComponent(msg);
+        }
+    };
+    const urlPkg = new URLSearchParams(window.location.search).get('paquete');
+    if (urlPkg && pkgMap[urlPkg]) {
+        selectPackage(pkgMap[urlPkg]);
     }
+    document.querySelectorAll('[data-select-pkg]').forEach((btn) => {
+        btn.addEventListener('click', () => selectPackage(btn.dataset.selectPkg));
+    });
 
 });

@@ -10,20 +10,25 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" type="image/avif" imagesrcset="img/hero/hero-1-480.avif 480w, img/hero/hero-1-800.avif 800w" imagesizes="(max-width: 720px) 100vw, 330px" href="img/hero/hero-1-480.avif">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
 
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
-    <!-- Textura ambiental fija -->
+    <!-- Textura ambiental fija (ligera, sin repintado continuo) -->
     <div class="ambient" aria-hidden="true"></div>
-    <canvas class="grain" id="grainCanvas" aria-hidden="true"></canvas>
 
     <!-- Navegación -->
     <header class="navbar" id="nav">
         <a href="#inicio" class="logo-chip" aria-label="Cherry Digital — inicio">
-            <img src="logo/LOGO.png" alt="Cherry Digital">
+            <picture>
+                <source type="image/avif" srcset="logo/logo-144.avif">
+                <source type="image/webp" srcset="logo/logo-144.webp">
+                <img src="logo/LOGO.png" alt="Cherry Digital" width="144" height="104" decoding="async">
+            </picture>
         </a>
         <nav class="nav-links" id="navLinks">
             <a href="#servicios">Servicios</a>
@@ -37,10 +42,11 @@
         </button>
     </header>
 
+    <main>
     <!-- Hero -->
     <section id="inicio" class="hero">
         <div class="hero-grid">
-            <div class="hero-inner reveal">
+            <div class="hero-inner">
                 <span class="eyebrow">Agencia de Desarrollo Web · México</span>
                 <h1 class="hero-title">
                     Tu negocio digital,<br>
@@ -67,7 +73,7 @@
                 </ul>
             </div>
 
-            <div class="hero-media reveal" style="--i:1">
+            <div class="hero-media">
                 <!-- Tallos y hoja del par de cerezas -->
                 <svg class="cherry-art" viewBox="0 0 100 95" fill="none" aria-hidden="true">
                     <defs>
@@ -89,13 +95,25 @@
                         <div class="carousel-viewport">
                             <div class="carousel-track" data-track>
                                 <figure class="slide">
-                                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=900&auto=format&fit=crop" alt="Equipo colaborando en una oficina" loading="lazy" decoding="async">
+                                    <picture>
+                                        <source type="image/avif" srcset="img/hero/hero-5-480.avif 480w, img/hero/hero-5-800.avif 800w" sizes="254px">
+                                        <source type="image/webp" srcset="img/hero/hero-5-480.webp 480w, img/hero/hero-5-800.webp 800w" sizes="254px">
+                                        <img src="img/hero/hero-5-480.webp" alt="Equipo colaborando en una oficina" loading="lazy" decoding="async" width="480" height="320">
+                                    </picture>
                                 </figure>
                                 <figure class="slide">
-                                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=900&auto=format&fit=crop" alt="Pago en línea con tarjeta" loading="lazy" decoding="async">
+                                    <picture>
+                                        <source type="image/avif" srcset="img/hero/hero-3-480.avif 480w, img/hero/hero-3-800.avif 800w" sizes="254px">
+                                        <source type="image/webp" srcset="img/hero/hero-3-480.webp 480w, img/hero/hero-3-800.webp 800w" sizes="254px">
+                                        <img src="img/hero/hero-3-480.webp" alt="Pago en línea con tarjeta" loading="lazy" decoding="async" width="480" height="320">
+                                    </picture>
                                 </figure>
                                 <figure class="slide">
-                                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=900&auto=format&fit=crop" alt="Panel de métricas y analíticas" loading="lazy" decoding="async">
+                                    <picture>
+                                        <source type="image/avif" srcset="img/hero/hero-4-480.avif 480w, img/hero/hero-4-800.avif 800w" sizes="254px">
+                                        <source type="image/webp" srcset="img/hero/hero-4-480.webp 480w, img/hero/hero-4-800.webp 800w" sizes="254px">
+                                        <img src="img/hero/hero-4-480.webp" alt="Panel de métricas y analíticas" loading="lazy" decoding="async" width="480" height="342">
+                                    </picture>
                                 </figure>
                             </div>
                         </div>
@@ -109,28 +127,44 @@
                     <div class="carousel-viewport">
                         <div class="carousel-track" data-track>
                             <figure class="slide">
-                                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Editor de código durante el desarrollo de una landing page" loading="eager" decoding="async" width="1200" height="1500">
+                                <picture>
+                                    <source type="image/avif" srcset="img/hero/hero-1-480.avif 480w, img/hero/hero-1-800.avif 800w" sizes="(max-width: 720px) 100vw, 335px">
+                                    <source type="image/webp" srcset="img/hero/hero-1-480.webp 480w, img/hero/hero-1-800.webp 800w" sizes="(max-width: 720px) 100vw, 335px">
+                                    <img src="img/hero/hero-1-480.webp" alt="Editor de código durante el desarrollo de una landing page" loading="eager" fetchpriority="high" decoding="async" width="480" height="320">
+                                </picture>
                                 <figcaption>
                                     <span class="slide-kicker">Arranque digital</span>
                                     <span class="slide-cap">Landing pages de alto rendimiento</span>
                                 </figcaption>
                             </figure>
                             <figure class="slide">
-                                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop" alt="Equipo colaborando frente a laptops" loading="lazy" decoding="async" width="1200" height="1500">
+                                <picture>
+                                    <source type="image/avif" srcset="img/hero/hero-2-480.avif 480w, img/hero/hero-2-800.avif 800w" sizes="(max-width: 720px) 100vw, 335px">
+                                    <source type="image/webp" srcset="img/hero/hero-2-480.webp 480w, img/hero/hero-2-800.webp 800w" sizes="(max-width: 720px) 100vw, 335px">
+                                    <img src="img/hero/hero-2-480.webp" alt="Equipo colaborando frente a laptops" loading="lazy" decoding="async" width="480" height="320">
+                                </picture>
                                 <figcaption>
                                     <span class="slide-kicker">Identidad corporativa</span>
                                     <span class="slide-cap">Sitios multipágina a tu marca</span>
                                 </figcaption>
                             </figure>
                             <figure class="slide">
-                                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1200&auto=format&fit=crop" alt="Compra en línea con laptop y tarjeta" loading="lazy" decoding="async" width="1200" height="1500">
+                                <picture>
+                                    <source type="image/avif" srcset="img/hero/hero-3-480.avif 480w, img/hero/hero-3-800.avif 800w" sizes="(max-width: 720px) 100vw, 335px">
+                                    <source type="image/webp" srcset="img/hero/hero-3-480.webp 480w, img/hero/hero-3-800.webp 800w" sizes="(max-width: 720px) 100vw, 335px">
+                                    <img src="img/hero/hero-3-480.webp" alt="Compra en línea con laptop y tarjeta" loading="lazy" decoding="async" width="480" height="320">
+                                </picture>
                                 <figcaption>
                                     <span class="slide-kicker">Tiendas en línea</span>
                                     <span class="slide-cap">E-commerce y pasarela de pagos</span>
                                 </figcaption>
                             </figure>
                             <figure class="slide">
-                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop" alt="Panel de métricas y analíticas" loading="lazy" decoding="async" width="1200" height="1500">
+                                <picture>
+                                    <source type="image/avif" srcset="img/hero/hero-4-480.avif 480w, img/hero/hero-4-800.avif 800w" sizes="(max-width: 720px) 100vw, 335px">
+                                    <source type="image/webp" srcset="img/hero/hero-4-480.webp 480w, img/hero/hero-4-800.webp 800w" sizes="(max-width: 720px) 100vw, 335px">
+                                    <img src="img/hero/hero-4-480.webp" alt="Panel de métricas y analíticas" loading="lazy" decoding="async" width="480" height="342">
+                                </picture>
                                 <figcaption>
                                     <span class="slide-kicker">Sistemas inteligentes</span>
                                     <span class="slide-cap">Paneles y chatbots 24/7</span>
@@ -152,74 +186,86 @@
             <div class="section-head reveal">
                 <span class="eyebrow">Lo que hacemos</span>
                 <h2 class="section-title anim-words">El diseño atrae. La estrategia convierte.</h2>
+                <p class="section-sub">Vista rápida en celular, laptop y tableta. Carga el sitio interactivo en vivo solo cuando quieras probarlo.</p>
+            </div>
+
+            <div class="device-tabs" role="group" aria-label="Cambiar de dispositivo">
+                <button type="button" class="device-tab active" data-device-tab="phone" aria-pressed="true">Celular · Launch Kit</button>
+                <button type="button" class="device-tab" data-device-tab="laptop" aria-pressed="false">Laptop · Next Level</button>
+                <button type="button" class="device-tab" data-device-tab="tablet" aria-pressed="false">Tableta · Rise Plus</button>
             </div>
 
             <div class="devices">
 
-                <!-- Teléfono · Arranque digital -->
-                <article class="svc-row reveal">
-                    <div class="svc-word"><span class="svc-index">01</span></div>
+                <!-- Teléfono · Arranque digital (Launch Kit) -->
+                <article class="svc-row is-active reveal" data-device-key="phone">
+                    <div class="svc-word"><span class="svc-index">01</span><span class="svc-label">Arranque digital</span></div>
                     <div class="device-wrap">
                         <div class="device device--phone tilt" data-tilt>
                             <div class="device-frame">
                                 <div class="device-screen">
-                                    <div class="screen-page">
-                                        <span class="scr-kicker">Arranque digital</span>
-                                        <h3>Tu presencia digital, lista para vender</h3>
-                                        <p>Impulsa tu negocio con una página web profesional, moderna y adaptada a tus necesidades. Diseño responsivo, fácil de usar y optimizado para atraer clientes. Ideal para emprendedores y pequeñas empresas.</p>
-                                        <p class="scr-cta">¡Empieza tu presencia digital hoy mismo!</p>
-                                    </div>
+                                    <picture>
+                                        <source type="image/avif" srcset="img/demos/launch-kit-phone-320.avif 320w, img/demos/launch-kit-phone-640.avif 640w" sizes="210px">
+                                        <source type="image/webp" srcset="img/demos/launch-kit-phone-320.webp 320w, img/demos/launch-kit-phone-640.webp 640w" sizes="210px">
+                                        <img class="preview-shot" src="img/demos/launch-kit-phone-320.webp" alt="Vista previa en celular de la demo Launch Kit" loading="lazy" decoding="async" width="320" height="640">
+                                    </picture>
                                 </div>
-                                <img src="img/devices/phone.svg" alt="Teléfono con un sitio web de Cherry Digital" width="360" height="740">
+                                <img src="img/devices/phone.svg" alt="Marco de teléfono mostrando Launch Kit" loading="lazy" decoding="async" width="340" height="690">
                                 <span class="device-glare" aria-hidden="true"></span>
                             </div>
                         </div>
                     </div>
+                    <div class="device-actions">
+                        <button type="button" class="btn-device-live" data-live-demo="demos/launch-kit/index.html?embed=1" data-live-title="Demo Launch Kit en celular" aria-pressed="false">Probar en vivo</button>
+                        <a href="demos/launch-kit/index.html" class="link-device-open">Abrir demo &#8599;</a>
+                    </div>
                 </article>
 
-                <!-- Laptop · Identidad corporativa -->
-                <article class="svc-row reveal">
-                    <div class="svc-word"><span class="svc-index">02</span></div>
+                <!-- Laptop · Identidad corporativa (Next Level) -->
+                <article class="svc-row reveal" data-device-key="laptop">
+                    <div class="svc-word"><span class="svc-index">02</span><span class="svc-label">Identidad corporativa</span></div>
                     <div class="device-wrap">
                         <div class="device device--laptop tilt" data-tilt>
                             <div class="device-frame">
                                 <div class="device-screen">
-                                    <div class="screen-page">
-                                        <span class="scr-kicker">Identidad corporativa</span>
-                                        <h3>Una marca coherente y memorable</h3>
-                                        <p>Crea una imagen única y coherente para tu marca. Diseñamos logos, paletas de colores y elementos visuales que reflejan la esencia de tu negocio y conectan con tu público.</p>
-                                        <p class="scr-cta">Presencia profesional desde el primer vistazo.</p>
-                                    </div>
+                                    <picture>
+                                        <source type="image/avif" srcset="img/demos/next-level-laptop-480.avif 480w, img/demos/next-level-laptop-880.avif 880w" sizes="(max-width: 900px) 250px, 310px">
+                                        <source type="image/webp" srcset="img/demos/next-level-laptop-480.webp 480w, img/demos/next-level-laptop-880.webp 880w" sizes="(max-width: 900px) 250px, 310px">
+                                        <img class="preview-shot" src="img/demos/next-level-laptop-480.webp" alt="Vista previa en laptop de la demo Next Level" loading="lazy" decoding="async" width="480" height="319">
+                                    </picture>
                                 </div>
-                                <img src="img/devices/laptop.svg" alt="Laptop mostrando la identidad de una marca" width="800" height="520">
+                                <img src="img/devices/laptop.svg" alt="Marco de laptop mostrando Next Level" loading="lazy" decoding="async" width="820" height="520">
                                 <span class="device-glare" aria-hidden="true"></span>
                             </div>
                         </div>
                     </div>
+                    <div class="device-actions">
+                        <button type="button" class="btn-device-live" data-live-demo="demos/next-level/index.html?embed=1" data-live-title="Demo Next Level en laptop" aria-pressed="false">Probar en vivo</button>
+                        <a href="demos/next-level/index.html" class="link-device-open">Abrir demo &#8599;</a>
+                    </div>
                 </article>
 
-                <!-- Tableta · Sistemas inteligentes -->
-                <article class="svc-row reveal">
-                    <div class="svc-word"><span class="svc-index">03</span></div>
+                <!-- Tableta · Sistemas inteligentes (Rise Plus) -->
+                <article class="svc-row reveal" data-device-key="tablet">
+                    <div class="svc-word"><span class="svc-index">03</span><span class="svc-label">Sistemas inteligentes</span></div>
                     <div class="device-wrap">
                         <div class="device device--tablet tilt" data-tilt>
                             <div class="device-frame">
                                 <div class="device-screen">
-                                    <div class="screen-page">
-                                        <span class="scr-kicker">Sistemas inteligentes</span>
-                                        <h3>Atención automatizada con IA</h3>
-                                        <p>Automatiza tu atención al cliente con Inteligencia Artificial de manera eficiente y sin interrupciones.</p>
-                                        <ul class="feature-list">
-                                            <li>Chatbots 24/7</li>
-                                            <li>Simuladores interactivos</li>
-                                            <li>Formularios con base de datos</li>
-                                        </ul>
-                                    </div>
+                                    <picture>
+                                        <source type="image/avif" srcset="img/demos/rise-plus-tablet-360.avif 360w, img/demos/rise-plus-tablet-720.avif 720w" sizes="(max-width: 900px) 270px, 296px">
+                                        <source type="image/webp" srcset="img/demos/rise-plus-tablet-360.webp 360w, img/demos/rise-plus-tablet-720.webp 720w" sizes="(max-width: 900px) 270px, 296px">
+                                        <img class="preview-shot" src="img/demos/rise-plus-tablet-360.webp" alt="Vista previa en tableta de la demo Rise Plus" loading="lazy" decoding="async" width="360" height="480">
+                                    </picture>
                                 </div>
-                                <img src="img/devices/tablet.svg" alt="Tableta ejecutando un asistente con IA" width="600" height="760">
+                                <img src="img/devices/tablet.svg" alt="Marco de tableta mostrando Rise Plus" loading="lazy" decoding="async" width="480" height="640">
                                 <span class="device-glare" aria-hidden="true"></span>
                             </div>
                         </div>
+                    </div>
+                    <div class="device-actions">
+                        <button type="button" class="btn-device-live" data-live-demo="demos/rise-plus/index.html?embed=1" data-live-title="Demo Rise Plus en tableta" aria-pressed="false">Probar en vivo</button>
+                        <a href="demos/rise-plus/index.html" class="link-device-open">Abrir demo &#8599;</a>
                     </div>
                 </article>
 
@@ -256,7 +302,10 @@
                         <li>Capacitación básica al finalizar</li>
                     </ul>
                     <p class="plan-delivery"><span>Entrega</span> 5–7 días hábiles</p>
-                    <a href="#contacto" class="btn-outline">Me interesa</a>
+                    <div class="plan-actions">
+                        <a href="demos/launch-kit/index.html" class="btn-outline">Ver demo</a>
+                        <a href="#contacto" class="btn-solid" data-select-pkg="Launch Kit ($5,000 MXN)">Me interesa</a>
+                    </div>
                 </article>
 
                 <!-- Next Level -->
@@ -280,7 +329,10 @@
                         <li>Capacitación básica al finalizar</li>
                     </ul>
                     <p class="plan-delivery"><span>Entrega</span> 10–14 días hábiles</p>
-                    <a href="#contacto" class="btn-solid btn-block">Me interesa</a>
+                    <div class="plan-actions">
+                        <a href="demos/next-level/index.html" class="btn-outline">Ver demo</a>
+                        <a href="#contacto" class="btn-solid" data-select-pkg="Next Level ($8,000 MXN)">Me interesa</a>
+                    </div>
                 </article>
 
                 <!-- Rise Plus -->
@@ -304,7 +356,10 @@
                     </ul>
                     <p class="plan-delivery"><span>Entrega</span> 3–4 semanas</p>
                     <p class="plan-extra">Extras opcionales: tienda en línea · pasarela de pagos</p>
-                    <a href="#contacto" class="btn-outline">Me interesa</a>
+                    <div class="plan-actions">
+                        <a href="demos/rise-plus/index.html" class="btn-outline">Ver demo</a>
+                        <a href="#contacto" class="btn-solid" data-select-pkg="Rise Plus ($10,000 MXN)">Me interesa</a>
+                    </div>
                 </article>
 
                 <!-- Mantenimiento (mensual) -->
@@ -327,7 +382,10 @@
                     </ul>
                     <p class="plan-delivery"><span>Modalidad</span> Pago mensual · cancela cuando quieras</p>
                     <p class="plan-extra">Complemento ideal para cualquier paquete</p>
-                    <a href="#contacto" class="btn-outline">Me interesa</a>
+                    <div class="plan-actions">
+                        <a href="demos/mantenimiento/index.html" class="btn-outline">Ver demo</a>
+                        <a href="#contacto" class="btn-solid" data-select-pkg="Mantenimiento ($1,000 MXN / mes)">Me interesa</a>
+                    </div>
                 </article>
 
                 <!-- Flechas a los lados del deck -->
@@ -399,7 +457,7 @@
                         <span class="concept-icon" aria-hidden="true">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><line x1="7" y1="7.5" x2="7" y2="7.5"/><line x1="7" y1="16.5" x2="7" y2="16.5"/></svg>
                         </span>
-                        <h4>¿Qué es el hosting?</h4>
+                        <h3>¿Qué es el hosting?</h3>
                         <p>Es el espacio donde vive tu sitio en internet, encendido las 24 horas. Sin él, tu página no está disponible. Se contrata aparte (~$1,000/año).</p>
                     </article>
 
@@ -407,7 +465,7 @@
                         <span class="concept-icon" aria-hidden="true">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>
                         </span>
-                        <h4>¿Qué es el dominio?</h4>
+                        <h3>¿Qué es el dominio?</h3>
                         <p>Tu dirección en internet, como <strong>tunegocio.com</strong>. Es lo que tus clientes escriben para encontrarte.</p>
                     </article>
 
@@ -415,7 +473,7 @@
                         <span class="concept-icon" aria-hidden="true">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M2 18h14"/><rect x="17.5" y="9" width="4.5" height="11" rx="1.5"/></svg>
                         </span>
-                        <h4>¿Responsive?</h4>
+                        <h3>¿Responsive?</h3>
                         <p>Que tu web se vea y funcione perfecto en celular, tablet y computadora. Hoy la mayoría te visita desde el teléfono.</p>
                     </article>
 
@@ -423,13 +481,13 @@
                         <span class="concept-icon" aria-hidden="true">
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><circle cx="9" cy="10.5" r="0.6" fill="currentColor"/><circle cx="12" cy="10.5" r="0.6" fill="currentColor"/><circle cx="15" cy="10.5" r="0.6" fill="currentColor"/></svg>
                         </span>
-                        <h4>¿Chatbot?</h4>
+                        <h3>¿Chatbot?</h3>
                         <p>Un asistente que responde a tus clientes automáticamente, al instante y las 24 horas, incluso mientras duermes.</p>
                     </article>
 
                     <article class="concept-card concept-sim">
                         <span class="concept-kicker">Simulador · pruébalo</span>
-                        <h4>¿Cuánto costaría tu sitio?</h4>
+                        <h3>¿Cuánto costaría tu sitio?</h3>
                         <div class="sim" data-sim>
                             <div class="sim-field">
                                 <span class="sim-label">Secciones</span>
@@ -540,7 +598,8 @@
                 <span class="eyebrow eyebrow-invert">¿Listo para empezar?</span>
                 <h2 class="anim-words">Hablemos de tu próximo proyecto.</h2>
                 <p>Cuéntanos qué necesitas y te ayudamos a elegir el paquete ideal.</p>
-                <a href="https://wa.me/5214423248171" class="btn-whatsapp" target="_blank" rel="noopener">
+                <p class="selected-pkg-pill" id="selectedPkgNotice" hidden></p>
+                <a href="https://wa.me/5214423248171" id="waCtaLink" class="btn-whatsapp" target="_blank" rel="noopener">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43l-.48-.01c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
                     Escríbenos por WhatsApp
                 </a>
@@ -565,6 +624,7 @@
             </div>
         </div>
     </section>
+    </main>
 
     <a href="https://wa.me/5214423248171" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43l-.48-.01c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
@@ -595,6 +655,6 @@
         </div>
     </footer>
 
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4" defer></script>
 </body>
 </html>
