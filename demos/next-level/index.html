@@ -25,11 +25,11 @@
             background: var(--bg); color: var(--ink); line-height: 1.6;
         }
         a { color: inherit; text-decoration: none; }
-        .wrap { max-width: 1120px; margin: 0 auto; padding: 0 5vw; }
+        .wrap { max-width: 1120px; margin: 0 auto; padding-inline: clamp(18px, 5vw, 32px); }
 
         .site-nav {
             display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-            padding: 1rem 5vw; background: var(--surface); border-bottom: 1px solid var(--line);
+            padding: 1rem clamp(18px, 5vw, 32px); background: var(--surface); border-bottom: 1px solid var(--line);
         }
         .brand { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; }
         .brand span { color: var(--accent); }
@@ -56,7 +56,7 @@
 
         /* 1. Hero */
         .hero {
-            padding: clamp(3rem, 7vw, 5rem) 0;
+            padding-block: clamp(2.5rem, 6vw, 5rem);
             display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.2rem; align-items: center;
         }
         .hero-card {
@@ -183,10 +183,10 @@
     <aside class="cherry-demo-bar" data-demo-bar aria-label="Barra de demostración Cherry Digital">
         <div class="cherry-demo-meta">
             <span class="cherry-demo-pill">Demo Next Level · $8,000 MXN</span>
-            <span class="cherry-demo-title">Ejemplo real: 6 secciones · Testimonios · Videos · 2 PDFs · 2 Mapas · Chatbot 24/7</span>
+            <span class="cherry-demo-title">Demo con negocio ficticio: 6 secciones · Testimonios · Videos · 2 PDFs · 2 Mapas · Chatbot 24/7</span>
         </div>
         <div class="cherry-demo-actions">
-            <a href="../../index.htm#paquetes" class="cherry-demo-btn cherry-demo-btn--back">&larr; Volver a Cherry Digital</a>
+            <a href="../../index.htm#paquetes" class="cherry-demo-btn cherry-demo-btn--back">&larr; Volver<span class="cherry-demo-desktop-only"> a Cherry Digital</span></a>
             <a href="../../index.htm?paquete=next-level#contacto" class="cherry-demo-btn cherry-demo-btn--hire">Contratar Next Level</a>
         </div>
     </aside>

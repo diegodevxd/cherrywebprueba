@@ -86,15 +86,30 @@ html.demo-embedded .hero {
     border-color: #fbecec;
     transform: translateY(-1px);
 }
-@media (max-width: 640px) {
+@media (max-width: 760px) {
     .cherry-demo-bar {
-        padding: 0.55rem 4vw;
+        padding: 0.45rem 16px;
+        min-height: 48px;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
+    }
+    .cherry-demo-meta {
+        display: none;
+    }
+    .cherry-demo-desktop-only {
+        display: none;
     }
     .cherry-demo-actions {
         width: 100%;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 0.5rem;
     }
     .cherry-demo-btn {
-        flex: 1 1 auto;
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 0.42rem 0.8rem;
+        font-size: 0.78rem;
         justify-content: center;
     }
 }
