@@ -927,9 +927,9 @@ details[open] .acc-icon::after { transform: rotate(90deg); opacity: 0; }
         margin-inline: -5vw; padding: 0.5rem 5vw 1.25rem;
         scroll-padding-inline: 5vw;
     }
-    .device--phone  { --dw: 250px; }
-    .device--laptop { --dw: 420px; }
-    .device--tablet { --dw: 290px; }
+    .device--phone  { --dw: min(250px, 76vw); }
+    .device--laptop { --dw: min(420px, 88vw); }
+    .device--tablet { --dw: min(290px, 84vw); }
 
     .hero { padding-top: 6rem; min-height: auto; }
     .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
