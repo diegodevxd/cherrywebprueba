@@ -14,7 +14,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ---------- Hero: selector manual de vista dentro de la cereza principal ---------- */
+    const heroAvifMob = document.getElementById('heroSrcAvifMob');
     const heroAvif = document.getElementById('heroSrcAvif');
+    const heroWebpMob = document.getElementById('heroSrcWebpMob');
     const heroWebp = document.getElementById('heroSrcWebp');
     const heroImg = document.getElementById('heroMainImg');
     const lensMeta = {
@@ -33,8 +35,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     b.classList.toggle('active', active);
                     b.setAttribute('aria-pressed', String(active));
                 });
-                heroAvif.srcset = `img/hero/hero-${id}-480.avif 480w, img/hero/hero-${id}-800.avif 800w`;
-                heroWebp.srcset = `img/hero/hero-${id}-480.webp 480w, img/hero/hero-${id}-800.webp 800w`;
+                if (heroAvifMob) heroAvifMob.srcset = `img/hero/hero-${id}-480.avif`;
+                if (heroWebpMob) heroWebpMob.srcset = `img/hero/hero-${id}-480.webp`;
+                heroAvif.srcset = `img/hero/hero-${id}-800.avif`;
+                heroWebp.srcset = `img/hero/hero-${id}-800.webp`;
                 heroImg.src = `img/hero/hero-${id}-800.webp`;
                 heroImg.alt = lensMeta[id].alt;
             });

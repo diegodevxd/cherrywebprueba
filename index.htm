@@ -25,12 +25,11 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="image" type="image/avif" href="img/hero/hero-1-800.avif">
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+    <link rel="preload" as="image" type="image/avif" media="(max-width: 640px)" href="img/hero/hero-1-480.avif">
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 641px)" href="img/hero/hero-1-800.avif">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
 
-    <link rel="stylesheet" href="style.css?v=6">
-    <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);</script>
+    <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -91,41 +90,84 @@
             </div>
 
             <div class="hero-media">
-                <!-- Tallos y hoja del par de cerezas -->
-                <svg class="cherry-art" viewBox="0 0 120 100" fill="none" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#6DA338"/>
-                            <stop offset="1" stop-color="#3E6E27"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M38 40 C41 24 50 13 62 10" stroke="#47732C" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M90 32 C84 18 74 12 62 10" stroke="#47732C" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M62 10 C49 0 29 0 19 9 C30 18 52 19 62 10 Z" fill="url(#leafGrad)"/>
-                    <path d="M24 9.2 C36 8 49 8.6 59 9.8" stroke="#ffffff" stroke-opacity="0.4" stroke-width="0.9" stroke-linecap="round"/>
-                    <circle cx="62" cy="9.8" r="2.2" fill="#4E3822"/>
-                </svg>
+                <div class="cherry-stage">
+                    <!-- Sombras de contacto suaves sobre el plano -->
+                    <span class="cherry-floor cherry-floor-b" aria-hidden="true"></span>
+                    <span class="cherry-floor cherry-floor-a" aria-hidden="true"></span>
 
-                <!-- Cereza secundaria (detrás, derecha) -->
-                <div class="cherry cherry-b" aria-hidden="true">
-                    <picture>
-                        <source type="image/avif" srcset="img/hero/hero-5-800.avif">
-                        <source type="image/webp" srcset="img/hero/hero-5-800.webp">
-                        <img src="img/hero/hero-5-800.webp" alt="" loading="lazy" decoding="async" width="800" height="533">
-                    </picture>
-                    <span class="cherry-gloss"></span>
-                </div>
-
-                <!-- Cereza principal (enfoque nítido + selector de vista) -->
-                <div class="cherry cherry-a">
-                    <div class="cherry-frame">
-                        <picture id="heroMainPicture">
-                            <source id="heroSrcAvif" type="image/avif" srcset="img/hero/hero-1-800.avif">
-                            <source id="heroSrcWebp" type="image/webp" srcset="img/hero/hero-1-800.webp">
-                            <img id="heroMainImg" src="img/hero/hero-1-800.webp" alt="Desarrollo web a medida en código para negocios" loading="eager" fetchpriority="high" decoding="async" width="800" height="533">
-                        </picture>
-                        <span class="cherry-gloss" aria-hidden="true"></span>
+                    <!-- Cereza secundaria (atrás, derecha, ligeramente menor) -->
+                    <div class="cherry cherry-b" aria-hidden="true">
+                        <div class="cherry-ring cherry-ring-b">
+                            <div class="cherry-photo">
+                                <picture>
+                                    <source type="image/avif" media="(max-width: 640px)" srcset="img/hero/hero-5-480.avif">
+                                    <source type="image/avif" srcset="img/hero/hero-5-800.avif">
+                                    <source type="image/webp" media="(max-width: 640px)" srcset="img/hero/hero-5-480.webp">
+                                    <source type="image/webp" srcset="img/hero/hero-5-800.webp">
+                                    <img src="img/hero/hero-5-800.webp" alt="" loading="lazy" decoding="async" width="800" height="533">
+                                </picture>
+                                <span class="cherry-gloss cherry-gloss-b"></span>
+                            </div>
+                        </div>
                     </div>
+
+                    <!-- Cereza principal (al frente, izquierda, aro cereza + brillo + enfoque nítido) -->
+                    <div class="cherry cherry-a">
+                        <div class="cherry-ring cherry-ring-a">
+                            <div class="cherry-photo">
+                                <picture id="heroMainPicture">
+                                    <source id="heroSrcAvifMob" type="image/avif" media="(max-width: 640px)" srcset="img/hero/hero-1-480.avif">
+                                    <source id="heroSrcAvif" type="image/avif" srcset="img/hero/hero-1-800.avif">
+                                    <source id="heroSrcWebpMob" type="image/webp" media="(max-width: 640px)" srcset="img/hero/hero-1-480.webp">
+                                    <source id="heroSrcWebp" type="image/webp" srcset="img/hero/hero-1-800.webp">
+                                    <img id="heroMainImg" src="img/hero/hero-1-800.webp" alt="Desarrollo web a medida en código para negocios" loading="eager" fetchpriority="high" decoding="async" width="800" height="533">
+                                </picture>
+                                <span class="cherry-gloss" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tallos botánicos naciendo del centro superior de cada cereza hacia la hoja -->
+                    <svg class="cherry-art" viewBox="0 0 500 490" fill="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="stemGradA" x1="165" y1="148" x2="264" y2="42" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" stop-color="#355D20"/>
+                                <stop offset="0.55" stop-color="#538231"/>
+                                <stop offset="1" stop-color="#6A9840"/>
+                            </linearGradient>
+                            <linearGradient id="stemGradB" x1="385" y1="178" x2="264" y2="42" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" stop-color="#2F531C"/>
+                                <stop offset="0.6" stop-color="#4A762B"/>
+                                <stop offset="1" stop-color="#6A9840"/>
+                            </linearGradient>
+                            <linearGradient id="leafGrad" x1="112" y1="12" x2="264" y2="62" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" stop-color="#79B142"/>
+                                <stop offset="0.55" stop-color="#4F832E"/>
+                                <stop offset="1" stop-color="#355E20"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Concavidad / cáliz superior donde entra cada tallo -->
+                        <path d="M153 144 Q165 151 177 144" stroke="#5A0B17" stroke-opacity="0.38" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M376 174 Q385 180 394 174" stroke="#4D0913" stroke-opacity="0.38" stroke-width="3.2" stroke-linecap="round"/>
+
+                        <!-- Tallos desde el centro superior de cada cereza -->
+                        <path d="M165 148 C166 96, 206 58, 264 42" stroke="url(#stemGradA)" stroke-width="7.5" stroke-linecap="round"/>
+                        <path d="M166 144 C168 96, 207 60, 262 44" stroke="#B4DE82" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+
+                        <path d="M385 178 C380 116, 330 66, 264 42" stroke="url(#stemGradB)" stroke-width="6.2" stroke-linecap="round"/>
+                        <path d="M383 174 C378 115, 329 68, 266 44" stroke="#A6D474" stroke-opacity="0.38" stroke-width="1.4" stroke-linecap="round"/>
+
+                        <!-- Hoja principal con nervaduras -->
+                        <path d="M264 42 C226 6, 146 10, 112 44 C156 76, 224 68, 264 42 Z" fill="url(#leafGrad)"/>
+                        <path d="M118 44 C168 41, 218 42, 261 42" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M164 43 L144 30 M198 42 L176 26 M230 42 L212 28" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M166 44 L148 56 M200 43 L184 59" stroke="#244214" stroke-opacity="0.28" stroke-width="1.1" stroke-linecap="round"/>
+
+                        <!-- Nudo leñoso superior de unión -->
+                        <ellipse cx="264" cy="42" rx="7" ry="5.5" transform="rotate(-14 264 42)" fill="#4D3620"/>
+                        <circle cx="262.5" cy="40.5" r="2.2" fill="#7D5C3C" fill-opacity="0.7"/>
+                    </svg>
                 </div>
 
                 <div class="hero-lens-tabs" role="group" aria-label="Cambiar vista del proyecto">
