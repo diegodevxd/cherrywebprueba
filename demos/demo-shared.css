@@ -23,6 +23,9 @@ html.demo-embedded .site-nav {
     padding-left: 1.9rem;
     padding-right: 1.9rem;
 }
+html.demo-embedded .wrap {
+    padding-inline: 1.9rem;
+}
 html.demo-embedded .hero {
     padding-top: 1.8rem;
 }
