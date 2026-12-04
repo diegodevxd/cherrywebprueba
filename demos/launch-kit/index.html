@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brasa &amp; Trigo — Demo Paquete Launch Kit | Cherry Digital</title>
+    <meta name="description" content="Demo navegable del paquete Launch Kit ($5,000 MXN) de Cherry Digital: landing page de 4 secciones para Panadería Brasa & Trigo.">
+    <link rel="icon" type="image/png" href="../../logo/LOGO.png">
+    <link rel="stylesheet" href="../demo-shared.css">
+    <style>
+        :root {
+            --bg: #fdfaf5;
+            --surface: #ffffff;
+            --alt: #f4ede2;
+            --ink: #241c15;
+            --soft: #5c4e41;
+            --accent: #a64b2a;
+            --accent-dark: #7f361b;
+            --line: #e5dccf;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            line-height: 1.6;
+        }
+        a { color: inherit; text-decoration: none; }
+        .wrap { max-width: 1080px; margin: 0 auto; padding-inline: clamp(18px, 5vw, 32px); }
+
+        /* Navbar del negocio */
+        .site-nav {
+            display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+            padding: 1rem clamp(18px, 5vw, 32px); background: var(--bg); border-bottom: 1px solid var(--line);
+        }
+        .brand {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em;
+        }
+        .brand span { color: var(--accent); }
+        .nav-menu { display: flex; gap: 1.5rem; font-size: 0.92rem; font-weight: 500; color: var(--soft); }
+        .nav-menu a:hover { color: var(--accent); }
+
+        /* Sección 1: Inicio */
+        .hero {
+            padding-block: clamp(2.5rem, 6vw, 5.5rem);
+            display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; align-items: center;
+        }
+        .tag {
+            display: inline-block; font-size: 0.78rem; font-weight: 700;
+            letter-spacing: 0.12em; text-transform: uppercase;
+            color: var(--accent); margin-bottom: 0.9rem;
+        }
+        h1 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: clamp(2.1rem, 4.8vw, 3.4rem); line-height: 1.08;
+            letter-spacing: -0.02em; margin-bottom: 1rem;
+        }
+        .lead { color: var(--soft); font-size: 1.05rem; max-width: 48ch; margin-bottom: 1.8rem; }
+        .btn-row { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.8rem 1.35rem; border-radius: 10px; font-weight: 600; font-size: 0.94rem;
+            cursor: pointer; border: 1px solid transparent; transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-primary:hover { background: var(--accent-dark); }
+        .btn-secondary { background: var(--surface); border-color: var(--line); color: var(--ink); }
+        .hero-art {
+            background: linear-gradient(135deg, #efe2d0, #dfc8aa);
+            border-radius: 22px; padding: 2rem; border: 1px solid var(--line);
+            display: grid; place-items: center; aspect-ratio: 4 / 3;
+        }
+
+        /* Secciones */
+        section.band { padding: clamp(3rem, 6vw, 4.5rem) 0; }
+        section.band-alt { background: var(--alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        h2 {
+            font-family: Georgia, 'Times New Roman', serif;
+            font-size: clamp(1.65rem, 3.2vw, 2.35rem); margin-bottom: 0.8rem;
+        }
+        .sub { color: var(--soft); max-width: 58ch; margin-bottom: 2rem; }
+
+        /* Sección 2: Nosotros */
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+        .stat-card {
+            background: var(--surface); border: 1px solid var(--line);
+            border-radius: 14px; padding: 1.4rem;
+        }
+        .stat-card strong {
+            display: block; font-family: Georgia, serif; font-size: 1.8rem; color: var(--accent);
+        }
+
+        /* Sección 3: Productos + 1 PDF */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+        .prod-card {
+            background: var(--surface); border: 1px solid var(--line);
+            border-radius: 14px; padding: 1.4rem;
+        }
+        .prod-card h3 { font-size: 1.1rem; margin-bottom: 0.35rem; }
+        .prod-price { color: var(--accent); font-weight: 700; margin-top: 0.7rem; }
+        .pdf-box {
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+            background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem 1.5rem;
+        }
+        .pdf-status { font-size: 0.82rem; color: var(--accent-dark); font-weight: 600; margin-top: 0.35rem; }
+
+        /* Sección 4: Contacto Simple + 1 mapa + WhatsApp + 2 redes + 1 correo */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+        .form-card, .info-card {
+            background: var(--surface); border: 1px solid var(--line);
+            border-radius: 16px; padding: 1.6rem;
+        }
+        .field { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1rem; }
+        .field label { font-size: 0.86rem; font-weight: 600; }
+        .field input, .field textarea {
+            font: inherit; padding: 0.7rem 0.85rem; border-radius: 9px;
+            border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+        }
+        .form-ok {
+            display: none; margin-top: 0.9rem; padding: 0.75rem 1rem;
+            border-radius: 9px; background: #eaf7ef; color: #165c33; font-size: 0.88rem; font-weight: 600;
+        }
+        .map-box {
+            background: #e9e1d5; border-radius: 12px; padding: 1.25rem;
+            border: 1px solid var(--line); margin-bottom: 1.2rem;
+        }
+        .map-pin { font-weight: 700; color: var(--accent-dark); margin-bottom: 0.35rem; }
+        .social-list { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+        .chip-link {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.5rem 0.9rem; border-radius: 9px; border: 1px solid var(--line);
+            background: var(--bg); font-size: 0.86rem; font-weight: 600;
+        }
+        .chip-wa { background: #25d366; color: #053318; border-color: #25d366; }
+
+        footer {
+            padding: 2rem 5vw; text-align: center; border-top: 1px solid var(--line);
+            font-size: 0.85rem; color: var(--soft);
+        }
+
+        @media (max-width: 760px) {
+            .hero, .contact-grid { grid-template-columns: 1fr; }
+            .nav-menu { gap: 0.9rem; font-size: 0.84rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="cherry-demo-bar" data-demo-bar aria-label="Barra de demostración Cherry Digital">
+        <div class="cherry-demo-meta">
+            <span class="cherry-demo-pill">Demo Launch Kit · $5,000 MXN</span>
+            <span class="cherry-demo-title">Demo con negocio ficticio: Landing de 4 secciones · Formulario simple · 1 PDF · 1 Mapa</span>
+        </div>
+        <div class="cherry-demo-actions">
+            <a href="../../index.htm#paquetes" class="cherry-demo-btn cherry-demo-btn--back">&larr; Volver<span class="cherry-demo-desktop-only"> a Cherry Digital</span></a>
+            <a href="../../index.htm?paquete=launch-kit#contacto" class="cherry-demo-btn cherry-demo-btn--hire">Contratar Launch Kit</a>
+        </div>
+    </aside>
+
+    <header class="site-nav">
+        <a href="#inicio" class="brand">Brasa &amp; <span>Trigo</span></a>
+        <nav class="nav-menu" aria-label="Menú principal">
+            <a href="#inicio">Inicio</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#productos">Productos</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Sección 1: Inicio -->
+        <section id="inicio" class="wrap hero">
+            <div>
+                <span class="tag">Sección 1 · Inicio · Panadería Artesanal</span>
+                <h1>Pan de masa madre horneado cada mañana.</h1>
+                <p class="lead">Fermentación lenta de 24 horas, harinas molidas en piedra y café de especialidad en el corazón de Querétaro.</p>
+                <div class="btn-row">
+                    <a href="#productos" class="btn btn-primary">Ver menú del día</a>
+                    <a href="#contacto" class="btn btn-secondary">Hacer pedido</a>
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <svg width="240" height="170" viewBox="0 0 240 170" fill="none">
+                    <ellipse cx="120" cy="138" rx="92" ry="14" fill="#c9ae8c"/>
+                    <path d="M40 122C40 72 76 42 120 42C164 42 200 72 200 122C200 132 190 138 178 138H62C50 138 40 132 40 122Z" fill="#b86b3a"/>
+                    <path d="M72 62C84 74 96 78 108 60M116 54C128 68 140 70 152 54M156 70C166 80 176 82 184 72" stroke="#f5dec0" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="182" cy="36" r="18" fill="#a64b2a" fill-opacity="0.2"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Sección 2: Nosotros -->
+        <section id="nosotros" class="band band-alt">
+            <div class="wrap">
+                <span class="tag">Sección 2 · Nosotros</span>
+                <h2>Tradición honesta y fermentación natural</h2>
+                <p class="sub">Nacimos en 2021 con un horno de piedra y tres recetas familiares. Hoy horneamos piezas frescas todos los días para vecinos, cafeterías y restaurantes locales.</p>
+                <div class="about-grid">
+                    <div class="stat-card"><strong>24 h</strong><span>Fermentación lenta en frío</span></div>
+                    <div class="stat-card"><strong>100%</strong><span>Masa madre natural sin aditivos</span></div>
+                    <div class="stat-card"><strong>07:00</strong><span>Primera hornada caliente diaria</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 3: Productos + 1 PDF -->
+        <section id="productos" class="band">
+            <div class="wrap">
+                <span class="tag">Sección 3 · Productos · 1 archivo PDF</span>
+                <h2>Favoritos del horno</h2>
+                <p class="sub">Selección diaria disponible en mostrador o bajo pedido anticipado.</p>
+                <div class="products-grid">
+                    <article class="prod-card">
+                        <h3>Hogaza Campesina</h3>
+                        <p>Corteza crujiente y miga alveolada de trigo orgánico.</p>
+                        <p class="prod-price">$95 MXN</p>
+                    </article>
+                    <article class="prod-card">
+                        <h3>Croissant de Mantequilla</h3>
+                        <p>Laminado artesanal con mantequilla fermentada.</p>
+                        <p class="prod-price">$55 MXN</p>
+                    </article>
+                    <article class="prod-card">
+                        <h3>Rol de Cardamomo</h3>
+                        <p>Brioche tierno con especias recién molidas.</p>
+                        <p class="prod-price">$62 MXN</p>
+                    </article>
+                </div>
+                <div class="pdf-box">
+                    <div>
+                        <strong>Menú completo y precios de temporada</strong>
+                        <p style="font-size:0.9rem;color:var(--soft);">Función incluida: botón de descarga directa (1 archivo PDF).</p>
+                        <p class="pdf-status" data-pdf-status aria-live="polite"></p>
+                    </div>
+                    <button type="button" class="btn btn-primary" data-pdf-title="Menu Brasa y Trigo" data-pdf-sub="Catalogo diario de panaderia artesanal - Demo Launch Kit" data-pdf-file="menu-brasa-y-trigo.pdf">Descargar Menú (PDF)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección 4: Contacto Simple + 1 Mapa + WhatsApp + 2 redes + 1 correo -->
+        <section id="contacto" class="band band-alt">
+            <div class="wrap">
+                <span class="tag">Sección 4 · Contacto Simple · 1 Ubicación</span>
+                <h2>Haz tu pedido o visítanos</h2>
+                <p class="sub">Formulario directo, 1 dirección con horario, WhatsApp, 2 redes sociales y 1 correo.</p>
+                <div class="contact-grid">
+                    <form class="form-card" id="simpleForm">
+                        <div class="field">
+                            <label for="lk-name">Nombre</label>
+                            <input id="lk-name" type="text" required placeholder="Tu nombre">
+                        </div>
+                        <div class="field">
+                            <label for="lk-contact">Correo o teléfono</label>
+                            <input id="lk-contact" type="text" required placeholder="ejemplo@correo.com">
+                        </div>
+                        <div class="field">
+                            <label for="lk-msg">Mensaje o pedido</label>
+                            <textarea id="lk-msg" rows="3" required placeholder="¿Qué piezas te gustaría apartar?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Enviar mensaje</button>
+                        <div class="form-ok" id="lkOk">Mensaje de prueba recibido. Así recibe tus prospectos el formulario simple.</div>
+                    </form>
+
+                    <div class="info-card">
+                        <div class="map-box">
+                            <p class="map-pin">Ubicación Google Maps (1 sucursal)</p>
+                            <p style="font-size:0.92rem;">Calle Madero 142, Centro Histórico, Querétaro, Qro.</p>
+                            <p style="font-size:0.86rem;color:var(--soft);margin-top:0.35rem;"><strong>Horarios:</strong> Mar–Dom · 7:30 a 20:00 h</p>
+                            <a href="https://maps.google.com/?q=Centro+Historico+Queretaro" target="_blank" rel="noopener" style="display:inline-block;margin-top:0.6rem;font-size:0.86rem;font-weight:700;color:var(--accent);">Ver en Google Maps &rarr;</a>
+                        </div>
+                        <p style="font-size:0.9rem;color:var(--soft);">Canales incluidos en Launch Kit (WhatsApp, 2 redes y 1 correo):</p>
+                        <div class="social-list">
+                            <a href="#contacto" class="chip-link chip-wa" onclick="return false;">WhatsApp</a>
+                            <a href="#contacto" class="chip-link" onclick="return false;">Instagram</a>
+                            <a href="#contacto" class="chip-link" onclick="return false;">Facebook</a>
+                            <a href="mailto:hola@brasaytrigo.ejemplo" class="chip-link">hola@brasaytrigo.ejemplo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Sitio ficticio de muestra para el paquete <strong>Launch Kit ($5,000 MXN)</strong> · Desarrollado por Cherry Digital.</p>
+    </footer>
+
+    <script src="../demo-shared.js"></script>
+    <script>
+        document.getElementById('simpleForm')?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById('lkOk').style.display = 'block';
+        });
+    </script>
+</body>
+</html>

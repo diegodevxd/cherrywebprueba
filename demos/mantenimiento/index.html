@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio Botánica MX — Demo Plan Mantenimiento | Cherry Digital</title>
+    <meta name="description" content="Demo navegable del plan Mantenimiento ($1,000 MXN/mes) de Cherry Digital: actualizaciones de contenido, respaldos, monitoreo de seguridad, ajustes menores, soporte WhatsApp y reporte mensual.">
+    <link rel="icon" type="image/png" href="../../logo/LOGO.png">
+    <link rel="stylesheet" href="../demo-shared.css">
+    <style>
+        :root {
+            --bg: #f6f7f5;
+            --surface: #ffffff;
+            --alt: #ecefe9;
+            --ink: #181c18;
+            --soft: #525952;
+            --accent: #2f6b48;
+            --accent-dark: #214e34;
+            --line: #d9dfd6;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg); color: var(--ink); line-height: 1.55;
+        }
+        a { color: inherit; text-decoration: none; }
+        .wrap { max-width: 1120px; margin: 0 auto; padding-inline: clamp(18px, 5vw, 32px); }
+
+        .site-nav {
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+            padding: 1rem clamp(18px, 5vw, 32px); background: var(--surface); border-bottom: 1px solid var(--line);
+        }
+        .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; }
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            padding: 0.32rem 0.75rem; border-radius: 999px; background: #e3f4ea; color: var(--accent-dark);
+            font-size: 0.8rem; font-weight: 700;
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #22a958; }
+
+        .hero { padding: clamp(2.2rem, 5vw, 3.6rem) 0 1.8rem; }
+        .tag {
+            display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em;
+            text-transform: uppercase; color: var(--accent); margin-bottom: 0.55rem;
+        }
+        h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -0.025em; margin-bottom: 0.65rem; }
+        .sub { color: var(--soft); max-width: 62ch; }
+
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+        .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem; }
+        .kpi span { font-size: 0.8rem; color: var(--soft); display: block; margin-bottom: 0.3rem; }
+        .kpi strong { font-size: 1.7rem; color: var(--accent-dark); letter-spacing: -0.02em; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-bottom: 2rem; }
+        .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem; }
+        .panel h2 { font-size: 1.2rem; margin-bottom: 0.45rem; }
+        .panel p.muted { color: var(--soft); font-size: 0.88rem; margin-bottom: 1rem; }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            padding: 0.7rem 1.15rem; border-radius: 9px; font-weight: 600; font-size: 0.88rem;
+            cursor: pointer; border: 1px solid transparent; transition: transform 0.2s ease;
+        }
+        .btn:hover { transform: translateY(-1px); }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn-outline { background: var(--bg); border-color: var(--line); color: var(--ink); }
+        .btn-wa { background: #25d366; color: #053318; }
+
+        .list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+        .list li {
+            display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+            padding: 0.75rem 0.9rem; border-radius: 10px; background: var(--bg); border: 1px solid var(--line);
+            font-size: 0.88rem;
+        }
+        .pill { padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e3f4ea; color: var(--accent-dark); }
+
+        /* Simulador de actualización de contenido */
+        .preview-banner {
+            border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: 1rem;
+            background: linear-gradient(135deg, #2f6b48, #1f4730); color: #fff;
+        }
+        .field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.8rem; }
+        .field label { font-size: 0.82rem; font-weight: 600; }
+        .field input { font: inherit; padding: 0.6rem 0.8rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); }
+
+        footer { padding: 2rem 5vw; text-align: center; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--soft); margin-top: 2rem; }
+
+        @media (max-width: 780px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="cherry-demo-bar" data-demo-bar aria-label="Barra de demostración Cherry Digital">
+        <div class="cherry-demo-meta">
+            <span class="cherry-demo-pill">Demo Mantenimiento · $1,000 MXN / mes</span>
+            <span class="cherry-demo-title">Demo con negocio ficticio: Portal mensual de respaldo, seguridad, cambios y reporte</span>
+        </div>
+        <div class="cherry-demo-actions">
+            <a href="../../index.htm#paquetes" class="cherry-demo-btn cherry-demo-btn--back">&larr; Volver<span class="cherry-demo-desktop-only"> a Cherry Digital</span></a>
+            <a href="../../index.htm?paquete=mantenimiento#contacto" class="cherry-demo-btn cherry-demo-btn--hire">Contratar Mantenimiento</a>
+        </div>
+    </aside>
+
+    <header class="site-nav">
+        <span class="brand">Estudio Botánica MX · Portal de Mantenimiento</span>
+        <span class="status-badge"><span class="dot"></span> Sitio en línea · SSL activo</span>
+    </header>
+
+    <main class="wrap">
+        <section class="hero">
+            <span class="tag">Resumen mensual de tu sitio · Cliente de muestra</span>
+            <h1>Tu web cuidada, actualizada y segura cada mes.</h1>
+            <p class="sub">Así se ve el seguimiento que recibes con el plan mensual de Mantenimiento ($1,000 MXN/mes, cancela cuando quieras).</p>
+
+            <div class="grid-4">
+                <div class="kpi"><span>Disponibilidad (Uptime)</span><strong>99.98%</strong></div>
+                <div class="kpi"><span>Respaldos verificados</span><strong>4 / mes</strong></div>
+                <div class="kpi"><span>Velocidad móvil</span><strong>98 / 100</strong></div>
+                <div class="kpi"><span>Clics a WhatsApp</span><strong>+34%</strong></div>
+            </div>
+        </section>
+
+        <section class="grid-2">
+            <!-- Actualizaciones de contenido + ajustes menores -->
+            <div class="panel">
+                <h2>1. Actualizaciones de contenido y diseño</h2>
+                <p class="muted">Prueba cómo actualizamos textos, fotos o promociones en tu sitio sin que tengas que tocar código:</p>
+                <div class="preview-banner">
+                    <span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;opacity:0.8;">Banner en vivo del cliente</span>
+                    <p id="mntBannerText" style="font-weight:700;font-size:1.05rem;margin-top:0.2rem;">20% de descuento en macetas de cerámica esta semana</p>
+                </div>
+                <form id="mntUpdateForm">
+                    <div class="field">
+                        <label for="mntPromoInput">Nueva promo o texto para publicar</label>
+                        <input id="mntPromoInput" type="text" value="Envío gratis en pedidos mayores a $899 MXN">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Simular solicitud de cambio</button>
+                    <p id="mntFormOk" style="display:none;margin-top:0.65rem;font-size:0.84rem;color:var(--accent-dark);font-weight:600;">Cambio aplicado al instante en la vista previa y registrado en bitácora.</p>
+                </form>
+            </div>
+
+            <!-- Respaldos periódicos y monitoreo de seguridad -->
+            <div class="panel">
+                <h2>2. Respaldos periódicos y seguridad</h2>
+                <p class="muted">Copias de seguridad automáticas listas para restaurar ante cualquier imprevisto.</p>
+                <ul class="list" id="mntBackups">
+                    <li><span><strong>Respaldo semanal completo</strong><br><small style="color:var(--soft);">Hace 2 días · HTML, CSS, JS e imágenes</small></span><span class="pill">Verificado</span></li>
+                    <li><span><strong>Escaneo de seguridad y SSL</strong><br><small style="color:var(--soft);">Hoy 06:00 h · Sin vulnerabilidades</small></span><span class="pill">Limpio</span></li>
+                    <li><span><strong>Ajuste menor de diseño aplicado</strong><br><small style="color:var(--soft);">Espaciado móvil en sección catálogo</small></span><span class="pill">Completado</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="grid-2">
+            <!-- Reporte mensual -->
+            <div class="panel">
+                <h2>3. Reporte mensual de tu sitio</h2>
+                <p class="muted">Cada fin de mes recibes un resumen claro con visitas, velocidad, respaldos y cambios aplicados.</p>
+                <p data-pdf-status style="font-size:0.84rem;color:var(--accent-dark);font-weight:600;margin-bottom:0.8rem;" aria-live="polite"></p>
+                <button type="button" class="btn btn-outline" data-pdf-title="Reporte Mensual Estudio Botanica MX" data-pdf-sub="Uptime 99.98% - 4 respaldos - Demo Plan Mantenimiento" data-pdf-file="reporte-mensual-demo.pdf">Descargar reporte mensual (PDF)</button>
+            </div>
+
+            <!-- Soporte prioritario WhatsApp -->
+            <div class="panel">
+                <h2>4. Soporte prioritario por WhatsApp</h2>
+                <p class="muted">Canal directo con nuestro equipo para solicitar textos nuevos, fotos, promociones o resolver dudas al momento.</p>
+                <a href="../../index.htm?paquete=mantenimiento#contacto" class="btn btn-wa">Solicitar plan Mantenimiento por WhatsApp</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Demo de seguimiento para el plan <strong>Mantenimiento ($1,000 MXN / mes)</strong> · Cherry Digital.</p>
+    </footer>
+
+    <script src="../demo-shared.js"></script>
+    <script>
+        document.getElementById('mntUpdateForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = document.getElementById('mntPromoInput').value.trim();
+            if (val) {
+                document.getElementById('mntBannerText').textContent = val;
+                document.getElementById('mntFormOk').style.display = 'block';
+                const li = document.createElement('li');
+                li.innerHTML = `<span><strong>Actualización de promo solicitada</strong><br><small style="color:var(--soft);">“${val.replace(/</g, '&lt;')}”</small></span><span class="pill">Aplicado</span>`;
+                document.getElementById('mntBackups').prepend(li);
+            }
+        });
+    </script>
+</body>
+</html>

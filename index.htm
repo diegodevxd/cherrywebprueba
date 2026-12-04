@@ -1,53 +1,75 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-type="service">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CHERRY Digital — Desarrollo Web</title>
+    <meta name="page-type" content="service">
+    <meta name="site-kind" content="other">
+    <meta name="theme-color" content="#FBFBFA">
+    <title>CHERRY Digital — Desarrollo Web para Negocios</title>
     <meta name="description" content="Cherry Digital. Desarrollo web fresco y funcional para negocios que arrancan, crecen y se consolidan. Paquetes desde $5,000 MXN.">
-    <link rel="icon" type="image/png" href="logo/LOGO.png">
+    <link rel="canonical" href="https://cherrycode.dev/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://cherrycode.dev/">
+    <meta property="og:title" content="Cherry Digital — Desarrollo Web para Negocios">
+    <meta property="og:description" content="Sitios web rápidos, elegantes y diseñados para convertir visitas en clientes. Paquetes desde $5,000 MXN.">
+    <meta property="og:image" content="https://cherrycode.dev/img/share-og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cherry Digital — Desarrollo Web para Negocios">
+    <meta name="twitter:description" content="Sitios web rápidos, elegantes y diseñados para convertir visitas en clientes. Paquetes desde $5,000 MXN.">
+    <meta name="twitter:image" content="https://cherrycode.dev/img/share-og.jpg">
+
+    <link rel="icon" type="image/png" href="logo/logo-mark.png">
     <link rel="apple-touch-icon" href="logo/LOGO.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" type="image/avif" media="(max-width: 640px)" href="img/hero/hero-1-480.avif">
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 641px)" href="img/hero/hero-1-800.avif">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
 
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
-    <!-- Textura ambiental fija -->
-    <div class="ambient" aria-hidden="true"></div>
-    <canvas class="grain" id="grainCanvas" aria-hidden="true"></canvas>
-
     <!-- Navegación -->
-    <header class="navbar" id="nav">
-        <a href="#inicio" class="logo-chip" aria-label="Cherry Digital — inicio">
-            <img src="logo/LOGO.png" alt="Cherry Digital">
-        </a>
-        <nav class="nav-links" id="navLinks">
-            <a href="#servicios">Servicios</a>
-            <a href="#paquetes">Paquetes</a>
-            <a href="#comparativa">Comparativa</a>
-            <a href="#equipo">Nosotros</a>
-            <a href="#contacto" class="btn-nav">Contacto</a>
-        </nav>
-        <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false">
-            <span></span><span></span>
-        </button>
+    <header class="nav navbar" id="nav">
+        <div class="wrap navbar-inner">
+            <a class="skip-link" href="#top">Ir al contenido</a>
+            <a href="#inicio" class="brand-link" aria-label="Cherry Digital — inicio">
+                <picture>
+                    <source type="image/avif" srcset="logo/logo-mark.avif">
+                    <source type="image/webp" srcset="logo/logo-mark.webp">
+                    <img src="logo/logo-mark.png" alt="Emblema Cherry Digital" width="35" height="40" decoding="async">
+                </picture>
+                <span class="brand-word">Cherry Digital<span class="dot">.</span></span>
+            </a>
+            <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+                <a href="#servicios">Servicios</a>
+                <a href="#paquetes">Paquetes</a>
+                <a href="#comparativa">Comparativa</a>
+                <a href="#equipo">Nosotros</a>
+                <a href="#contacto" class="btn-nav">Contacto</a>
+            </nav>
+            <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span>
+            </button>
+        </div>
     </header>
 
+    <main id="top">
     <!-- Hero -->
-    <section id="inicio" class="hero">
-        <div class="hero-grid">
-            <div class="hero-inner reveal">
+    <section id="inicio" class="hero" data-enter>
+        <div class="wrap hero-grid">
+            <div class="hero-inner hero-text">
                 <span class="eyebrow">Agencia de Desarrollo Web · México</span>
                 <h1 class="hero-title">
                     Tu negocio digital,<br>
                     <em>fresco &amp; funcional.</em>
                 </h1>
                 <p class="hero-lead">
-                    Ponemos la cereza en tu pastel digital.<br>
+                    Ponemos la cereza en tu pastel digital.
                     Sitios web rápidos, elegantes y diseñados para convertir visitas en clientes.
                     Desarrollados por ingenieros para impulsar el crecimiento de tu negocio.
                 </p>
@@ -58,7 +80,7 @@
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
                         </span>
                     </a>
-                    <a href="#contacto" class="btn-ghost">Agenda una consulta</a>
+                    <a href="#contacto" class="btn-outline">Agenda una consulta</a>
                 </div>
                 <ul class="hero-meta">
                     <li><strong>3</strong> paquetes a medida</li>
@@ -67,159 +89,179 @@
                 </ul>
             </div>
 
-            <div class="hero-media reveal" style="--i:1">
-                <!-- Tallos y hoja del par de cerezas -->
-                <svg class="cherry-art" viewBox="0 0 100 95" fill="none" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#7CB342"/>
-                            <stop offset="1" stop-color="#43752B"/>
-                        </linearGradient>
-                    </defs>
-                    <path d="M31 30 C34 18 42 10 52 8" stroke="#4E7B2F" stroke-width="1.7" stroke-linecap="round"/>
-                    <path d="M75 25 C71 14 62 9 52 8" stroke="#4E7B2F" stroke-width="1.7" stroke-linecap="round"/>
-                    <path d="M52 8 C42 -0.5 25 -1 17 7 C26 14 44 15 52 8 Z" fill="url(#leafGrad)"/>
-                    <path d="M21 7.2 C31 6.2 42 6.8 50 7.8" stroke="#ffffff" stroke-opacity="0.35" stroke-width="0.7" stroke-linecap="round"/>
-                    <circle cx="52" cy="7.6" r="1.7" fill="#5D4327"/>
-                </svg>
+            <div class="hero-media">
+                <div class="cherry-stage">
+                    <!-- Sombras de contacto suaves sobre el plano -->
+                    <span class="cherry-floor cherry-floor-b" aria-hidden="true"></span>
+                    <span class="cherry-floor cherry-floor-a" aria-hidden="true"></span>
 
-                <!-- Cereza secundaria (carrusel, detrás) -->
-                <div class="cherry cherry-b">
-                    <div class="carousel" data-carousel>
-                        <div class="carousel-viewport">
-                            <div class="carousel-track" data-track>
-                                <figure class="slide">
-                                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=900&auto=format&fit=crop" alt="Equipo colaborando en una oficina" loading="lazy" decoding="async">
-                                </figure>
-                                <figure class="slide">
-                                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=900&auto=format&fit=crop" alt="Pago en línea con tarjeta" loading="lazy" decoding="async">
-                                </figure>
-                                <figure class="slide">
-                                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=900&auto=format&fit=crop" alt="Panel de métricas y analíticas" loading="lazy" decoding="async">
-                                </figure>
+                    <!-- Cereza secundaria (atrás, derecha, ligeramente menor) -->
+                    <div class="cherry cherry-b" aria-hidden="true">
+                        <div class="cherry-ring cherry-ring-b">
+                            <div class="cherry-photo">
+                                <picture>
+                                    <source type="image/avif" media="(max-width: 640px)" srcset="img/hero/hero-5-480.avif">
+                                    <source type="image/avif" srcset="img/hero/hero-5-800.avif">
+                                    <source type="image/webp" media="(max-width: 640px)" srcset="img/hero/hero-5-480.webp">
+                                    <source type="image/webp" srcset="img/hero/hero-5-800.webp">
+                                    <img src="img/hero/hero-5-800.webp" alt="" loading="lazy" decoding="async" width="800" height="533">
+                                </picture>
+                                <span class="cherry-gloss cherry-gloss-b"></span>
                             </div>
                         </div>
                     </div>
-                    <span class="cherry-gloss" aria-hidden="true"></span>
-                </div>
 
-                <!-- Cereza principal: el carrusel -->
-                <div class="cherry cherry-a">
-                <div class="carousel" data-carousel>
-                    <div class="carousel-viewport">
-                        <div class="carousel-track" data-track>
-                            <figure class="slide">
-                                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Editor de código durante el desarrollo de una landing page" loading="eager" decoding="async" width="1200" height="1500">
-                                <figcaption>
-                                    <span class="slide-kicker">Arranque digital</span>
-                                    <span class="slide-cap">Landing pages de alto rendimiento</span>
-                                </figcaption>
-                            </figure>
-                            <figure class="slide">
-                                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop" alt="Equipo colaborando frente a laptops" loading="lazy" decoding="async" width="1200" height="1500">
-                                <figcaption>
-                                    <span class="slide-kicker">Identidad corporativa</span>
-                                    <span class="slide-cap">Sitios multipágina a tu marca</span>
-                                </figcaption>
-                            </figure>
-                            <figure class="slide">
-                                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1200&auto=format&fit=crop" alt="Compra en línea con laptop y tarjeta" loading="lazy" decoding="async" width="1200" height="1500">
-                                <figcaption>
-                                    <span class="slide-kicker">Tiendas en línea</span>
-                                    <span class="slide-cap">E-commerce y pasarela de pagos</span>
-                                </figcaption>
-                            </figure>
-                            <figure class="slide">
-                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1200&auto=format&fit=crop" alt="Panel de métricas y analíticas" loading="lazy" decoding="async" width="1200" height="1500">
-                                <figcaption>
-                                    <span class="slide-kicker">Sistemas inteligentes</span>
-                                    <span class="slide-cap">Paneles y chatbots 24/7</span>
-                                </figcaption>
-                            </figure>
+                    <!-- Cereza principal (al frente, izquierda, aro cereza + brillo + enfoque nítido) -->
+                    <div class="cherry cherry-a">
+                        <div class="cherry-ring cherry-ring-a">
+                            <div class="cherry-photo">
+                                <picture id="heroMainPicture">
+                                    <source id="heroSrcAvifMob" type="image/avif" media="(max-width: 640px)" srcset="img/hero/hero-1-480.avif">
+                                    <source id="heroSrcAvif" type="image/avif" srcset="img/hero/hero-1-800.avif">
+                                    <source id="heroSrcWebpMob" type="image/webp" media="(max-width: 640px)" srcset="img/hero/hero-1-480.webp">
+                                    <source id="heroSrcWebp" type="image/webp" srcset="img/hero/hero-1-800.webp">
+                                    <img id="heroMainImg" src="img/hero/hero-1-800.webp" alt="Desarrollo web a medida en código para negocios" loading="eager" fetchpriority="high" decoding="async" width="800" height="533">
+                                </picture>
+                                <span class="cherry-gloss" aria-hidden="true"></span>
+                            </div>
                         </div>
                     </div>
-                    <div class="carousel-dots" data-dots></div>
+
+                    <!-- Tallos botánicos naciendo del centro superior de cada cereza hacia la hoja -->
+                    <svg class="cherry-art" viewBox="0 0 500 490" fill="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="stemGradA" x1="165" y1="148" x2="264" y2="42" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" stop-color="#355D20"/>
+                                <stop offset="0.55" stop-color="#538231"/>
+                                <stop offset="1" stop-color="#6A9840"/>
+                            </linearGradient>
+                            <linearGradient id="stemGradB" x1="385" y1="178" x2="264" y2="42" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" stop-color="#2F531C"/>
+                                <stop offset="0.6" stop-color="#4A762B"/>
+                                <stop offset="1" stop-color="#6A9840"/>
+                            </linearGradient>
+                            <linearGradient id="leafGrad" x1="112" y1="12" x2="264" y2="62" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" stop-color="#79B142"/>
+                                <stop offset="0.55" stop-color="#4F832E"/>
+                                <stop offset="1" stop-color="#355E20"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Concavidad / cáliz superior donde entra cada tallo -->
+                        <path d="M153 144 Q165 151 177 144" stroke="#5A0B17" stroke-opacity="0.38" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M376 174 Q385 180 394 174" stroke="#4D0913" stroke-opacity="0.38" stroke-width="3.2" stroke-linecap="round"/>
+
+                        <!-- Tallos desde el centro superior de cada cereza -->
+                        <path d="M165 148 C166 96, 206 58, 264 42" stroke="url(#stemGradA)" stroke-width="7.5" stroke-linecap="round"/>
+                        <path d="M166 144 C168 96, 207 60, 262 44" stroke="#B4DE82" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+
+                        <path d="M385 178 C380 116, 330 66, 264 42" stroke="url(#stemGradB)" stroke-width="6.2" stroke-linecap="round"/>
+                        <path d="M383 174 C378 115, 329 68, 266 44" stroke="#A6D474" stroke-opacity="0.38" stroke-width="1.4" stroke-linecap="round"/>
+
+                        <!-- Hoja principal con nervaduras -->
+                        <path d="M264 42 C226 6, 146 10, 112 44 C156 76, 224 68, 264 42 Z" fill="url(#leafGrad)"/>
+                        <path d="M118 44 C168 41, 218 42, 261 42" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M164 43 L144 30 M198 42 L176 26 M230 42 L212 28" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.2" stroke-linecap="round"/>
+                        <path d="M166 44 L148 56 M200 43 L184 59" stroke="#244214" stroke-opacity="0.28" stroke-width="1.1" stroke-linecap="round"/>
+
+                        <!-- Nudo leñoso superior de unión -->
+                        <ellipse cx="264" cy="42" rx="7" ry="5.5" transform="rotate(-14 264 42)" fill="#4D3620"/>
+                        <circle cx="262.5" cy="40.5" r="2.2" fill="#7D5C3C" fill-opacity="0.7"/>
+                    </svg>
                 </div>
-                <span class="cherry-gloss" aria-hidden="true"></span>
+
+                <div class="hero-lens-tabs" role="group" aria-label="Cambiar vista del proyecto">
+                    <button type="button" class="hero-lens-btn active" data-hero-lens="1" aria-pressed="true">Arranque</button>
+                    <button type="button" class="hero-lens-btn" data-hero-lens="2" aria-pressed="false">Multipágina</button>
+                    <button type="button" class="hero-lens-btn" data-hero-lens="4" aria-pressed="false">Sistemas 24/7</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Servicios -->
+    <!-- Servicios: Dispositivos con vistas previas AVIF/WebP e iframe bajo demanda -->
     <section id="servicios" class="section">
-        <div class="container">
-            <div class="section-head reveal">
+        <div class="wrap">
+            <div class="section-head">
                 <span class="eyebrow">Lo que hacemos</span>
-                <h2 class="section-title anim-words">El diseño atrae. La estrategia convierte.</h2>
+                <h2 class="section-title">El diseño atrae. La estrategia convierte.</h2>
+                <p class="section-sub">Vista rápida en celular, laptop y tableta. Carga la demo interactiva en vivo solo cuando quieras probarla.</p>
+            </div>
+
+            <div class="device-tabs" role="group" aria-label="Cambiar de dispositivo">
+                <button type="button" class="device-tab active" data-device-tab="phone" aria-pressed="true">Celular · Launch Kit</button>
+                <button type="button" class="device-tab" data-device-tab="laptop" aria-pressed="false">Laptop · Next Level</button>
+                <button type="button" class="device-tab" data-device-tab="tablet" aria-pressed="false">Tableta · Rise Plus</button>
             </div>
 
             <div class="devices">
 
-                <!-- Teléfono · Arranque digital -->
-                <article class="svc-row reveal">
-                    <div class="svc-word"><span class="svc-index">01</span></div>
+                <!-- Teléfono · Arranque digital (Launch Kit) -->
+                <article class="svc-row is-active" data-device-key="phone">
+                    <div class="svc-word"><span class="svc-index">01</span><span class="svc-label">Arranque digital</span></div>
                     <div class="device-wrap">
-                        <div class="device device--phone tilt" data-tilt>
+                        <div class="device device--phone">
                             <div class="device-frame">
                                 <div class="device-screen">
-                                    <div class="screen-page">
-                                        <span class="scr-kicker">Arranque digital</span>
-                                        <h3>Tu presencia digital, lista para vender</h3>
-                                        <p>Impulsa tu negocio con una página web profesional, moderna y adaptada a tus necesidades. Diseño responsivo, fácil de usar y optimizado para atraer clientes. Ideal para emprendedores y pequeñas empresas.</p>
-                                        <p class="scr-cta">¡Empieza tu presencia digital hoy mismo!</p>
-                                    </div>
+                                    <picture>
+                                        <source type="image/avif" srcset="img/demos/launch-kit-phone-320.avif 320w, img/demos/launch-kit-phone-640.avif 640w" sizes="210px">
+                                        <source type="image/webp" srcset="img/demos/launch-kit-phone-320.webp 320w, img/demos/launch-kit-phone-640.webp 640w" sizes="210px">
+                                        <img class="preview-shot" src="img/demos/launch-kit-phone-320.webp" alt="Vista previa en celular de la demo Launch Kit" loading="lazy" decoding="async" width="320" height="684">
+                                    </picture>
                                 </div>
-                                <img src="img/devices/phone.svg" alt="Teléfono con un sitio web de Cherry Digital" width="360" height="740">
-                                <span class="device-glare" aria-hidden="true"></span>
+                                <img src="img/devices/phone.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="340" height="690">
                             </div>
                         </div>
                     </div>
-                </article>
-
-                <!-- Laptop · Identidad corporativa -->
-                <article class="svc-row reveal">
-                    <div class="svc-word"><span class="svc-index">02</span></div>
-                    <div class="device-wrap">
-                        <div class="device device--laptop tilt" data-tilt>
-                            <div class="device-frame">
-                                <div class="device-screen">
-                                    <div class="screen-page">
-                                        <span class="scr-kicker">Identidad corporativa</span>
-                                        <h3>Una marca coherente y memorable</h3>
-                                        <p>Crea una imagen única y coherente para tu marca. Diseñamos logos, paletas de colores y elementos visuales que reflejan la esencia de tu negocio y conectan con tu público.</p>
-                                        <p class="scr-cta">Presencia profesional desde el primer vistazo.</p>
-                                    </div>
-                                </div>
-                                <img src="img/devices/laptop.svg" alt="Laptop mostrando la identidad de una marca" width="800" height="520">
-                                <span class="device-glare" aria-hidden="true"></span>
-                            </div>
-                        </div>
+                    <div class="device-actions">
+                        <button type="button" class="btn-solid btn-device-live" data-live-demo="demos/launch-kit/index.html?embed=1" data-live-title="Demo Launch Kit en celular" aria-pressed="false">Probar en vivo</button>
+                        <a href="demos/launch-kit/index.html" class="btn-outline link-device-open">Abrir demo &#8599;</a>
                     </div>
                 </article>
 
-                <!-- Tableta · Sistemas inteligentes -->
-                <article class="svc-row reveal">
-                    <div class="svc-word"><span class="svc-index">03</span></div>
+                <!-- Laptop · Identidad corporativa (Next Level) -->
+                <article class="svc-row" data-device-key="laptop">
+                    <div class="svc-word"><span class="svc-index">02</span><span class="svc-label">Identidad corporativa</span></div>
                     <div class="device-wrap">
-                        <div class="device device--tablet tilt" data-tilt>
+                        <div class="device device--laptop">
                             <div class="device-frame">
                                 <div class="device-screen">
-                                    <div class="screen-page">
-                                        <span class="scr-kicker">Sistemas inteligentes</span>
-                                        <h3>Atención automatizada con IA</h3>
-                                        <p>Automatiza tu atención al cliente con Inteligencia Artificial de manera eficiente y sin interrupciones.</p>
-                                        <ul class="feature-list">
-                                            <li>Chatbots 24/7</li>
-                                            <li>Simuladores interactivos</li>
-                                            <li>Formularios con base de datos</li>
-                                        </ul>
-                                    </div>
+                                    <picture>
+                                        <source type="image/avif" srcset="img/demos/next-level-laptop-480.avif 480w, img/demos/next-level-laptop-880.avif 880w" sizes="(max-width: 900px) 250px, 310px">
+                                        <source type="image/webp" srcset="img/demos/next-level-laptop-480.webp 480w, img/demos/next-level-laptop-880.webp 880w" sizes="(max-width: 900px) 250px, 310px">
+                                        <img class="preview-shot" src="img/demos/next-level-laptop-480.webp" alt="Vista previa en laptop de la demo Next Level" loading="lazy" decoding="async" width="480" height="333">
+                                    </picture>
                                 </div>
-                                <img src="img/devices/tablet.svg" alt="Tableta ejecutando un asistente con IA" width="600" height="760">
-                                <span class="device-glare" aria-hidden="true"></span>
+                                <img src="img/devices/laptop.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="820" height="520">
                             </div>
                         </div>
+                    </div>
+                    <div class="device-actions">
+                        <button type="button" class="btn-solid btn-device-live" data-live-demo="demos/next-level/index.html?embed=1" data-live-title="Demo Next Level en laptop" aria-pressed="false">Probar en vivo</button>
+                        <a href="demos/next-level/index.html" class="btn-outline link-device-open">Abrir demo &#8599;</a>
+                    </div>
+                </article>
+
+                <!-- Tableta · Sistemas inteligentes (Rise Plus) -->
+                <article class="svc-row" data-device-key="tablet">
+                    <div class="svc-word"><span class="svc-index">03</span><span class="svc-label">Sistemas inteligentes</span></div>
+                    <div class="device-wrap">
+                        <div class="device device--tablet">
+                            <div class="device-frame">
+                                <div class="device-screen">
+                                    <picture>
+                                        <source type="image/avif" srcset="img/demos/rise-plus-tablet-360.avif 360w, img/demos/rise-plus-tablet-720.avif 720w" sizes="(max-width: 900px) 270px, 296px">
+                                        <source type="image/webp" srcset="img/demos/rise-plus-tablet-360.webp 360w, img/demos/rise-plus-tablet-720.webp 720w" sizes="(max-width: 900px) 270px, 296px">
+                                        <img class="preview-shot" src="img/demos/rise-plus-tablet-360.webp" alt="Vista previa en tableta de la demo Rise Plus" loading="lazy" decoding="async" width="360" height="490">
+                                    </picture>
+                                </div>
+                                <img src="img/devices/tablet.svg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="480" height="640">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="device-actions">
+                        <button type="button" class="btn-solid btn-device-live" data-live-demo="demos/rise-plus/index.html?embed=1" data-live-title="Demo Rise Plus en tableta" aria-pressed="false">Probar en vivo</button>
+                        <a href="demos/rise-plus/index.html" class="btn-outline link-device-open">Abrir demo &#8599;</a>
                     </div>
                 </article>
 
@@ -227,16 +269,16 @@
         </div>
     </section>
 
-    <!-- Paquetes -->
+    <!-- Paquetes (4 columnas limpias en escritorio: sin cartas apiladas ni solapamientos) -->
     <section id="paquetes" class="section section-alt">
-        <div class="container">
-            <div class="section-head reveal">
+        <div class="wrap">
+            <div class="section-head">
                 <span class="eyebrow">Inversión</span>
-                <h2 class="section-title anim-words">Elige el paquete a tu medida.</h2>
+                <h2 class="section-title">Elige el paquete a tu medida.</h2>
                 <p class="section-sub">Sabemos que cada cliente tiene necesidades diferentes. Por eso, ofrecemos paquetes diseñados para adaptarse a tu proyecto y presupuesto.</p>
             </div>
 
-            <div class="pricing reveal" data-deck>
+            <div class="pricing-grid">
 
                 <!-- Launch Kit -->
                 <article class="plan">
@@ -256,7 +298,10 @@
                         <li>Capacitación básica al finalizar</li>
                     </ul>
                     <p class="plan-delivery"><span>Entrega</span> 5–7 días hábiles</p>
-                    <a href="#contacto" class="btn-outline">Me interesa</a>
+                    <div class="plan-actions">
+                        <a href="demos/launch-kit/index.html" class="btn-outline">Ver demo</a>
+                        <a href="#contacto" class="btn-solid" data-select-pkg="Launch Kit ($5,000 MXN)">Me interesa</a>
+                    </div>
                 </article>
 
                 <!-- Next Level -->
@@ -280,7 +325,10 @@
                         <li>Capacitación básica al finalizar</li>
                     </ul>
                     <p class="plan-delivery"><span>Entrega</span> 10–14 días hábiles</p>
-                    <a href="#contacto" class="btn-solid btn-block">Me interesa</a>
+                    <div class="plan-actions">
+                        <a href="demos/next-level/index.html" class="btn-outline">Ver demo</a>
+                        <a href="#contacto" class="btn-solid" data-select-pkg="Next Level ($8,000 MXN)">Me interesa</a>
+                    </div>
                 </article>
 
                 <!-- Rise Plus -->
@@ -304,7 +352,10 @@
                     </ul>
                     <p class="plan-delivery"><span>Entrega</span> 3–4 semanas</p>
                     <p class="plan-extra">Extras opcionales: tienda en línea · pasarela de pagos</p>
-                    <a href="#contacto" class="btn-outline">Me interesa</a>
+                    <div class="plan-actions">
+                        <a href="demos/rise-plus/index.html" class="btn-outline">Ver demo</a>
+                        <a href="#contacto" class="btn-solid" data-select-pkg="Rise Plus ($10,000 MXN)">Me interesa</a>
+                    </div>
                 </article>
 
                 <!-- Mantenimiento (mensual) -->
@@ -327,32 +378,25 @@
                     </ul>
                     <p class="plan-delivery"><span>Modalidad</span> Pago mensual · cancela cuando quieras</p>
                     <p class="plan-extra">Complemento ideal para cualquier paquete</p>
-                    <a href="#contacto" class="btn-outline">Me interesa</a>
+                    <div class="plan-actions">
+                        <a href="demos/mantenimiento/index.html" class="btn-outline">Ver demo</a>
+                        <a href="#contacto" class="btn-solid" data-select-pkg="Mantenimiento ($1,000 MXN / mes)">Me interesa</a>
+                    </div>
                 </article>
 
-                <!-- Flechas a los lados del deck -->
-                <button type="button" class="concepts-btn deck-arrow deck-arrow-prev" data-deck-prev aria-label="Paquete anterior">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-                </button>
-                <button type="button" class="concepts-btn deck-arrow deck-arrow-next" data-deck-next aria-label="Siguiente paquete">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </button>
-            </div>
-
-            <div class="pricing-nav reveal">
-                <div class="carousel-dots deck-dots" data-deck-dots></div>
             </div>
         </div>
     </section>
 
     <!-- Comparativa -->
     <section id="comparativa" class="section">
-        <div class="container">
-            <div class="section-head reveal">
+        <div class="wrap">
+            <div class="section-head">
                 <span class="eyebrow">Comparativa</span>
-                <h2 class="section-title anim-words">¿Qué obtienes con nuestros paquetes?</h2>
+                <h2 class="section-title">¿Qué obtienes con nuestros paquetes?</h2>
             </div>
-            <div class="table-wrap reveal">
+            <p class="table-swipe-hint" aria-hidden="true">Desliza horizontalmente para comparar &rarr;</p>
+            <div class="table-wrap">
                 <table class="compare">
                     <thead>
                         <tr>
@@ -383,53 +427,65 @@
         </div>
     </section>
 
-    <!-- Conceptos (carrusel educativo) -->
+    <!-- Conceptos + Simulador exprés -->
     <section id="conceptos" class="section section-alt">
-        <div class="container">
-            <div class="section-head reveal">
+        <div class="wrap">
+            <div class="section-head">
                 <span class="eyebrow">Para que lo tengas claro</span>
-                <h2 class="section-title anim-words">¿Qué necesitas saber?</h2>
-                <p class="section-sub">Si es tu primer sitio web, aquí lo esencial sin tecnicismos. Desliza para ver más →</p>
+                <h2 class="section-title">¿Qué necesitas saber?</h2>
+                <p class="section-sub">Si es tu primer sitio web, aquí lo esencial sin tecnicismos.</p>
             </div>
 
-            <div class="concepts reveal" data-concepts>
-                <div class="concepts-track" data-concepts-track>
+            <div class="concepts" data-concepts>
+                <div class="concepts-nav">
+                    <button type="button" class="concepts-btn" data-concepts-prev aria-label="Tarjeta anterior">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    </button>
+                    <button type="button" class="concepts-btn" data-concepts-next aria-label="Siguiente tarjeta">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                </div>
 
-                    <article class="concept-card">
-                        <span class="concept-icon" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><line x1="7" y1="7.5" x2="7" y2="7.5"/><line x1="7" y1="16.5" x2="7" y2="16.5"/></svg>
-                        </span>
-                        <h4>¿Qué es el hosting?</h4>
-                        <p>Es el espacio donde vive tu sitio en internet, encendido las 24 horas. Sin él, tu página no está disponible. Se contrata aparte (~$1,000/año).</p>
-                    </article>
+                <div class="concepts-layout">
+                    <div class="concepts-track" data-concepts-track>
 
-                    <article class="concept-card">
-                        <span class="concept-icon" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>
-                        </span>
-                        <h4>¿Qué es el dominio?</h4>
-                        <p>Tu dirección en internet, como <strong>tunegocio.com</strong>. Es lo que tus clientes escriben para encontrarte.</p>
-                    </article>
+                        <article class="concept-card">
+                            <span class="concept-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><line x1="7" y1="7.5" x2="7" y2="7.5"/><line x1="7" y1="16.5" x2="7" y2="16.5"/></svg>
+                            </span>
+                            <h3>¿Qué es el hosting?</h3>
+                            <p>Es el espacio donde vive tu sitio en internet, encendido las 24 horas. Sin él, tu página no está disponible. Se contrata aparte (~$1,000/año).</p>
+                        </article>
 
-                    <article class="concept-card">
-                        <span class="concept-icon" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M2 18h14"/><rect x="17.5" y="9" width="4.5" height="11" rx="1.5"/></svg>
-                        </span>
-                        <h4>¿Responsive?</h4>
-                        <p>Que tu web se vea y funcione perfecto en celular, tablet y computadora. Hoy la mayoría te visita desde el teléfono.</p>
-                    </article>
+                        <article class="concept-card">
+                            <span class="concept-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>
+                            </span>
+                            <h3>¿Qué es el dominio?</h3>
+                            <p>Tu dirección en internet, como <strong>tunegocio.com</strong>. Es lo que tus clientes escriben para encontrarte.</p>
+                        </article>
 
-                    <article class="concept-card">
-                        <span class="concept-icon" aria-hidden="true">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><circle cx="9" cy="10.5" r="0.6" fill="currentColor"/><circle cx="12" cy="10.5" r="0.6" fill="currentColor"/><circle cx="15" cy="10.5" r="0.6" fill="currentColor"/></svg>
-                        </span>
-                        <h4>¿Chatbot?</h4>
-                        <p>Un asistente que responde a tus clientes automáticamente, al instante y las 24 horas, incluso mientras duermes.</p>
-                    </article>
+                        <article class="concept-card">
+                            <span class="concept-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M2 18h14"/><rect x="17.5" y="9" width="4.5" height="11" rx="1.5"/></svg>
+                            </span>
+                            <h3>¿Responsive?</h3>
+                            <p>Que tu web se vea y funcione perfecto en celular, tablet y computadora. Hoy la mayoría te visita desde el teléfono.</p>
+                        </article>
+
+                        <article class="concept-card">
+                            <span class="concept-icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><circle cx="9" cy="10.5" r="0.6" fill="currentColor"/><circle cx="12" cy="10.5" r="0.6" fill="currentColor"/><circle cx="15" cy="10.5" r="0.6" fill="currentColor"/></svg>
+                            </span>
+                            <h3>¿Chatbot?</h3>
+                            <p>Un asistente que responde a tus clientes automáticamente, al instante y las 24 horas, incluso mientras duermes.</p>
+                        </article>
+
+                    </div>
 
                     <article class="concept-card concept-sim">
                         <span class="concept-kicker">Simulador · pruébalo</span>
-                        <h4>¿Cuánto costaría tu sitio?</h4>
+                        <h3>¿Cuánto costaría tu sitio?</h3>
                         <div class="sim" data-sim>
                             <div class="sim-field">
                                 <span class="sim-label">Secciones</span>
@@ -456,16 +512,6 @@
                             <p class="sim-disclaimer">Estimación orientativa. No sustituye una cotización formal.</p>
                         </div>
                     </article>
-
-                </div>
-
-                <div class="concepts-nav">
-                    <button class="concepts-btn" data-concepts-prev aria-label="Anterior">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-                    </button>
-                    <button class="concepts-btn" data-concepts-next aria-label="Siguiente">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </button>
                 </div>
             </div>
         </div>
@@ -473,42 +519,39 @@
 
     <!-- Equipo -->
     <section id="equipo" class="section">
-        <div class="container">
-            <div class="section-head reveal">
+        <div class="wrap">
+            <div class="section-head">
                 <span class="eyebrow">Nosotros</span>
-                <h2 class="section-title anim-words">El equipo Cherry.</h2>
+                <h2 class="section-title">El equipo Cherry.</h2>
             </div>
-            <div class="team-carousel reveal" data-team-carousel>
-                <div class="team-stack" data-team-stack>
-                    <article class="team-card" data-team-card>
-                        <div class="team-card-avatar">M</div>
+            <div class="team-grid">
+                <article class="team-card">
+                    <div class="team-card-avatar" aria-hidden="true">M</div>
+                    <div class="team-card-info">
                         <h3>Marjo</h3>
                         <p class="team-card-role">Ing. en Sistemas &amp; Estrategia</p>
-                    </article>
-                    <article class="team-card" data-team-card>
-                        <div class="team-card-avatar">D</div>
+                    </div>
+                </article>
+                <article class="team-card">
+                    <div class="team-card-avatar" aria-hidden="true">D</div>
+                    <div class="team-card-info">
                         <h3>Diego</h3>
                         <p class="team-card-role">Programación Web</p>
-                    </article>
-                </div>
-                <div class="team-arrows">
-                    <button type="button" class="team-arrow" data-team-prev aria-label="Anterior">&larr;</button>
-                    <div class="team-dots" data-team-dots></div>
-                    <button type="button" class="team-arrow" data-team-next aria-label="Siguiente">&rarr;</button>
-                </div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- Términos y condiciones -->
     <section id="terminos" class="section section-alt">
-        <div class="container container-narrow">
-            <div class="section-head reveal">
+        <div class="wrap terms-grid">
+            <div class="section-head">
                 <span class="eyebrow">Acuerdos claros y humanos</span>
-                <h2 class="section-title anim-words">Términos y condiciones.</h2>
+                <h2 class="section-title">Términos y condiciones.</h2>
                 <p class="section-sub">Están pensados para proteger tu experiencia y nuestro compromiso.</p>
             </div>
-            <div class="accordion reveal">
+            <div class="accordion">
                 <details>
                     <summary>Validez de la cotización <span class="acc-icon" aria-hidden="true"></span></summary>
                     <p>Los precios y condiciones son válidos hasta diciembre de 2026. Después de esa fecha pueden estar sujetos a actualización.</p>
@@ -532,69 +575,57 @@
             </div>
         </div>
     </section>
+    </main>
 
-    <!-- Contacto -->
-    <section id="contacto" class="section">
-        <div class="container">
-            <div class="cta reveal">
-                <span class="eyebrow eyebrow-invert">¿Listo para empezar?</span>
-                <h2 class="anim-words">Hablemos de tu próximo proyecto.</h2>
-                <p>Cuéntanos qué necesitas y te ayudamos a elegir el paquete ideal.</p>
-                <a href="https://wa.me/5214423248171" class="btn-whatsapp" target="_blank" rel="noopener">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43l-.48-.01c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-                    Escríbenos por WhatsApp
-                </a>
-
-                <div class="social-row social-row--invert">
-                    <a href="https://www.facebook.com/share/14SLVMsYhkg/?mibextid=wwXIfr" class="social-icon" target="_blank" rel="noopener" aria-label="Facebook de Cherry Digital">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8.5V7c0-.55.45-1 1-1h1.5V3.5H14A3.5 3.5 0 0 0 10.5 7v1.5H8V11h2.5v10H14V11h2.4l.4-2.5H14Z"/></svg>
-                    </a>
-                    <a href="https://www.instagram.com/cherry.digital15/" class="social-icon" target="_blank" rel="noopener" aria-label="Instagram de Cherry Digital">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/cherry-digital-b37577422/" class="social-icon" target="_blank" rel="noopener" aria-label="LinkedIn de Cherry Digital">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.2" cy="8.6" r="1" fill="currentColor" stroke="none"/><path d="M8.2 11v6.3"/><path d="M12 17.3v-3.8c0-1.35 1-2.35 2.25-2.35S16.5 12.15 16.5 13.5v3.8"/><path d="M12 11v1"/></svg>
-                    </a>
-                    <a href="https://www.youtube.com/@CherryDigital15" class="social-icon" target="_blank" rel="noopener" aria-label="YouTube de Cherry Digital">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="11" rx="3.5"/><path d="M10.5 9.7v4.6l4-2.3-4-2.3Z" fill="currentColor" stroke="none"/></svg>
-                    </a>
-                    <a href="mailto:cherry.digital15@gmail.com?subject=Consulta%20desde%20la%20web" class="social-icon js-mail" data-mail-web="https://mail.google.com/mail/?view=cm&fs=1&to=cherry.digital15@gmail.com&su=Consulta%20desde%20la%20web" aria-label="Escribir a Cherry Digital por correo">
-                        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M4.5 7l7.5 6 7.5-6"/></svg>
+    <!-- Contacto + Footer unificado (closing) -->
+    <footer id="contacto" class="closing section">
+        <div class="wrap">
+            <div class="cta-split">
+                <div class="cta-copy">
+                    <span class="eyebrow eyebrow-invert">¿Listo para empezar?</span>
+                    <h2>Hablemos de tu próximo proyecto.</h2>
+                    <p>Cuéntanos qué necesitas y te ayudamos a elegir el paquete ideal.</p>
+                    <p class="selected-pkg-pill" id="selectedPkgNotice" hidden></p>
+                    <a href="https://wa.me/5214423248171" id="waCtaLink" class="btn-whatsapp" target="_blank" rel="noopener">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43l-.48-.01c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+                        Escríbenos por WhatsApp
                     </a>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <a href="https://wa.me/5214423248171" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43l-.48-.01c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-    </a>
-
-    <footer class="footer">
-        <div class="container footer-inner">
-            <span class="logo">Cherry<span class="dot">.</span></span>
-            <p>&copy; 2026 Cherry Digital · Agencia de Desarrollo Web</p>
-            <div class="social-row footer-social">
-                <a href="https://www.facebook.com/share/14SLVMsYhkg/?mibextid=wwXIfr" class="social-icon" target="_blank" rel="noopener" aria-label="Facebook de Cherry Digital">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8.5V7c0-.55.45-1 1-1h1.5V3.5H14A3.5 3.5 0 0 0 10.5 7v1.5H8V11h2.5v10H14V11h2.4l.4-2.5H14Z"/></svg>
-                </a>
-                <a href="https://www.instagram.com/cherry.digital15/" class="social-icon" target="_blank" rel="noopener" aria-label="Instagram de Cherry Digital">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
-                </a>
-                <a href="https://www.linkedin.com/in/cherry-digital-b37577422/" class="social-icon" target="_blank" rel="noopener" aria-label="LinkedIn de Cherry Digital">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.2" cy="8.6" r="1" fill="currentColor" stroke="none"/><path d="M8.2 11v6.3"/><path d="M12 17.3v-3.8c0-1.35 1-2.35 2.25-2.35S16.5 12.15 16.5 13.5v3.8"/><path d="M12 11v1"/></svg>
-                </a>
-                <a href="https://www.youtube.com/@CherryDigital15" class="social-icon" target="_blank" rel="noopener" aria-label="YouTube de Cherry Digital">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="11" rx="3.5"/><path d="M10.5 9.7v4.6l4-2.3-4-2.3Z" fill="currentColor" stroke="none"/></svg>
-                </a>
-                <a href="mailto:cherry.digital15@gmail.com?subject=Consulta%20desde%20la%20web" class="social-icon js-mail" data-mail-web="https://mail.google.com/mail/?view=cm&fs=1&to=cherry.digital15@gmail.com&su=Consulta%20desde%20la%20web" aria-label="Escribir a Cherry Digital por correo">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M4.5 7l7.5 6 7.5-6"/></svg>
-                </a>
+                <div class="cta-channels">
+                    <p class="channels-label">Canales directos</p>
+                    <div class="social-row social-row--invert">
+                        <a href="https://www.facebook.com/share/14SLVMsYhkg/?mibextid=wwXIfr" class="social-icon" target="_blank" rel="noopener" aria-label="Facebook de Cherry Digital">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8.5V7c0-.55.45-1 1-1h1.5V3.5H14A3.5 3.5 0 0 0 10.5 7v1.5H8V11h2.5v10H14V11h2.4l.4-2.5H14Z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/cherry.digital15/" class="social-icon" target="_blank" rel="noopener" aria-label="Instagram de Cherry Digital">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/cherry-digital-b37577422/" class="social-icon" target="_blank" rel="noopener" aria-label="LinkedIn de Cherry Digital">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.2" cy="8.6" r="1" fill="currentColor" stroke="none"/><path d="M8.2 11v6.3"/><path d="M12 17.3v-3.8c0-1.35 1-2.35 2.25-2.35S16.5 12.15 16.5 13.5v3.8"/><path d="M12 11v1"/></svg>
+                        </a>
+                        <a href="https://www.youtube.com/@CherryDigital15" class="social-icon" target="_blank" rel="noopener" aria-label="YouTube de Cherry Digital">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="11" rx="3.5"/><path d="M10.5 9.7v4.6l4-2.3-4-2.3Z" fill="currentColor" stroke="none"/></svg>
+                        </a>
+                        <a href="mailto:cherry.digital15@gmail.com?subject=Consulta%20desde%20la%20web" id="mailCtaLink" class="social-icon js-mail" data-mail-web="https://mail.google.com/mail/?view=cm&fs=1&to=cherry.digital15@gmail.com&su=Consulta%20desde%20la%20web" aria-label="Escribir a Cherry Digital por correo">
+                            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M4.5 7l7.5 6 7.5-6"/></svg>
+                        </a>
+                    </div>
+                </div>
             </div>
-            <a href="#inicio" class="footer-top">Volver arriba ↑</a>
+
+            <div class="footer-inner">
+                <span class="logo">Cherry<span class="dot">.</span></span>
+                <p>&copy; 2026 Cherry Digital · Agencia de Desarrollo Web</p>
+                <a href="#inicio" class="footer-top">Volver arriba ↑</a>
+            </div>
         </div>
     </footer>
 
-    <script src="script.js?v=3"></script>
+    <a href="https://wa.me/5214423248171" id="waFloatLink" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43l-.48-.01c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+    </a>
+
+    <script src="script.js?v=6" defer></script>
 </body>
 </html>

@@ -1,0 +1,52 @@
+(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('embed') === '1') {
+        const bar = document.querySelector('[data-demo-bar]');
+        if (bar) bar.classList.add('is-embedded');
+        document.documentElement.classList.add('demo-embedded');
+    }
+
+    // Descarga real de PDF ligero generado en memoria (para demostrar botones de descarga PDF)
+    document.querySelectorAll('[data-pdf-title]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const title = btn.dataset.pdfTitle || 'Documento';
+            const subtitle = btn.dataset.pdfSub || 'Archivo de ejemplo generado para la demo de Cherry Digital';
+            const filename = btn.dataset.pdfFile || 'documento-demo.pdf';
+            const clean = (s) => s.replace(/[()\\]/g, '').replace(/[^\x20-\x7E]/g, ' ');
+            const content = `BT /F1 18 Tf 50 740 Td (${clean(title)}) Tj /F1 12 Tf 0 -28 Td (${clean(subtitle)}) Tj 0 -24 Td (Demo funcional incluida en tu paquete Cherry Digital.) Tj ET`;
+            const objects = [
+                '1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj',
+                '2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj',
+                '3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >> endobj',
+                `4 0 obj << /Length ${content.length} >> stream\n${content}\nendstream endobj`,
+                '5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj'
+            ];
+            let pdf = '%PDF-1.4\n';
+            const offsets = [0];
+            for (const obj of objects) {
+                offsets.push(pdf.length);
+                pdf += obj + '\n';
+            }
+            const xrefStart = pdf.length;
+            pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+            for (let i = 1; i <= objects.length; i++) {
+                pdf += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+            }
+            pdf += `trailer << /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+            const blob = new Blob([pdf], { type: 'application/pdf' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            const feedback = btn.parentElement?.querySelector('[data-pdf-status]') || document.querySelector('[data-pdf-status]');
+            if (feedback) {
+                feedback.textContent = `Descargando ${filename}...`;
+            }
+        });
+    });
+})();
