@@ -37,11 +37,13 @@
             padding: 1rem clamp(18px, 5vw, 32px); background: var(--bg); border-bottom: 1px solid var(--line);
         }
         .brand {
+            display: inline-flex; align-items: center; min-height: 44px;
             font-family: Georgia, 'Times New Roman', serif;
             font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em;
         }
         .brand span { color: var(--accent); }
-        .nav-menu { display: flex; gap: 1.5rem; font-size: 0.92rem; font-weight: 500; color: var(--soft); }
+        .nav-menu { display: flex; flex-wrap: wrap; gap: 0.25rem 1.35rem; font-size: 0.92rem; font-weight: 500; color: var(--soft); }
+        .nav-menu a { display: inline-flex; align-items: center; min-height: 44px; }
         .nav-menu a:hover { color: var(--accent); }
 
         /* Inicio */
@@ -140,14 +142,15 @@
         .map-pin { font-weight: 700; color: var(--accent-dark); margin-bottom: 0.35rem; }
         .map-addr { font-size: 0.92rem; }
         .map-hours { font-size: 0.86rem; color: var(--soft); margin-top: 0.35rem; }
-        .map-link { display: inline-block; margin-top: 0.6rem; font-size: 0.88rem; font-weight: 700; color: var(--accent-dark); }
+        .map-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.25rem; font-size: 0.88rem; font-weight: 700; color: var(--accent-dark); }
         .channels-note { font-size: 0.9rem; color: var(--soft); }
         .social-list { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
         .chip-link {
             display: inline-flex; align-items: center; gap: 0.4rem;
-            min-height: 40px; padding: 0.5rem 0.9rem; border-radius: 9px; border: 1px solid var(--line);
+            min-height: 44px; padding: 0.5rem 0.9rem; border-radius: 9px; border: 1px solid var(--line);
             background: var(--bg); font-size: 0.86rem; font-weight: 600;
         }
+        a, button { cursor: pointer; touch-action: manipulation; }
         .chip-wa { background: #25d366; color: #053318; border-color: #25d366; }
 
         footer {

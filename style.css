@@ -54,6 +54,9 @@
 
     --ease:      cubic-bezier(0.2, 0.8, 0.2, 1);
     --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    --shadow-sm: 0 2px 8px rgba(26, 26, 26, 0.05);
+    --shadow-md: 0 10px 28px rgba(26, 26, 26, 0.07);
+    --shadow-lg: 0 22px 52px rgba(26, 26, 26, 0.14);
 
     --maxw: 1280px;
     --gut: 80px;
@@ -82,8 +85,19 @@ body {
 ::selection { background: var(--cherry); color: #fff; }
 a { color: inherit; text-decoration: none; }
 button { font-family: inherit; }
+a, button, summary, select, input[type="checkbox"] {
+    cursor: pointer;
+    touch-action: manipulation;
+}
+input, textarea { touch-action: manipulation; }
 
 a, button, summary, input, select, textarea { scroll-margin-top: 96px; }
+h1, h2, .section-title, .plan-name { text-wrap: balance; }
+.plan-price .amount,
+.compare .row-price td,
+.sim-amount,
+.direct-contact-v,
+.hero-meta strong { font-variant-numeric: tabular-nums; }
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
@@ -533,7 +547,7 @@ textarea:focus-visible {
     color: var(--ink-soft);
     font-size: 0.78rem;
     font-weight: 600;
-    min-height: 36px;
+    min-height: 40px;
     padding: 0 0.85rem;
     border-radius: 999px;
     cursor: pointer;
@@ -864,6 +878,16 @@ textarea:focus-visible {
     box-shadow: inset 0 0 0 1.5px var(--cherry);
 }
 
+.plan-chatbot-note {
+    font-size: 0.78rem;
+    line-height: 1.42;
+    color: var(--ink-soft);
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.55rem 0.7rem;
+    margin-bottom: 0.75rem;
+}
 .plan-delivery {
     font-size: 0.82rem;
     color: var(--ink);
@@ -949,6 +973,40 @@ textarea:focus-visible {
     font-size: 0.88rem;
     color: var(--ink-soft);
 }
+.compare-maint-callout {
+    margin-top: 1.25rem;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--cherry);
+    border-radius: 14px;
+    padding: 1.15rem 1.35rem;
+    box-shadow: var(--shadow-sm);
+}
+.compare-maint-callout h3 {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.18rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+.compare-maint-callout p {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+    line-height: 1.48;
+}
+.compare-maint-prices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding-left: 1.1rem;
+    border-left: 1px solid var(--line);
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+}
+.compare-maint-prices strong { color: var(--ink); }
 
 /* ---------- Sección Corporativo / A la medida ---------- */
 .corp-grid {
@@ -1019,6 +1077,31 @@ textarea:focus-visible {
     font-size: 0.9rem;
     color: var(--ink-soft);
     margin-bottom: 1.15rem;
+}
+.corp-error-summary {
+    margin-bottom: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 11px;
+    background: #FFF4F5;
+    border: 1px solid rgba(196, 36, 56, 0.35);
+    color: var(--cherry-ink);
+}
+.corp-error-summary strong {
+    display: block;
+    font-size: 0.86rem;
+    margin-bottom: 0.35rem;
+}
+.corp-error-summary ul {
+    margin-left: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    font-size: 0.82rem;
+}
+.corp-error-summary a {
+    color: var(--cherry-ink);
+    text-decoration: underline;
+    font-weight: 600;
 }
 .field-grid {
     display: grid;
@@ -1128,6 +1211,7 @@ textarea.field-input {
     font-size: 0.78rem;
     line-height: 1.45;
     white-space: pre-wrap;
+    overflow-wrap: anywhere;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 10px;
@@ -1278,6 +1362,7 @@ textarea.field-input {
 .sim-cur { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: rgba(255, 255, 255, 0.72); margin-left: 0.3rem; }
 .sim-pkg { font-size: 0.84rem; color: #F6C9CD; font-weight: 600; }
 .sim-iva { font-size: 0.78rem; color: rgba(255, 255, 255, 0.8); }
+.sim-hint { font-size: 0.78rem; color: #F6C9CD; margin-top: 0.25rem; }
 .sim-disclaimer { font-size: 0.78rem; color: rgba(255, 255, 255, 0.72); }
 .sim-corp-cta {
     display: inline-flex;
@@ -1550,7 +1635,7 @@ details[open] .acc-icon::after { transform: rotate(90deg); opacity: 0; }
     font-size: 0.92rem;
     font-weight: 600;
     color: #fff;
-    word-break: break-word;
+    overflow-wrap: anywhere;
 }
 .social-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
 .social-icon {
@@ -1678,7 +1763,9 @@ details[open] .acc-icon::after { transform: rotate(90deg); opacity: 0; }
     .concepts-track .concept-card { flex: 0 0 100%; scroll-snap-align: start; }
 
     .terms-grid,
-    .cta-split { grid-template-columns: 1fr; gap: 1.75rem; }
+    .cta-split,
+    .compare-maint-callout { grid-template-columns: 1fr; gap: 1.25rem; }
+    .compare-maint-prices { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); padding-top: 0.85rem; }
     .cta-channels { align-items: flex-start; }
 }
 

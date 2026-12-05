@@ -354,6 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const curEl = sim.querySelector('[data-sim-cur]');
         const pkgEl = sim.querySelector('[data-sim-pkg]');
         const corpLink = sim.querySelector('[data-sim-corp]');
+        const tiendaHintEl = sim.querySelector('[data-sim-tienda-hint]');
         let sections = '4';
         const extras = { chatbot: false, tienda: false };
         const fmt = (n) => '$' + n.toLocaleString('es-MX');
@@ -372,6 +373,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     tiendaBtn.textContent = 'Tienda / APIs · A cotizar';
                     tiendaBtn.setAttribute('aria-pressed', 'false');
                 }
+                if (tiendaHintEl) tiendaHintEl.textContent = 'Integraciones y tienda se cotizan según alcance.';
                 if (amountEl) amountEl.textContent = 'Por alcance';
                 if (curEl) curEl.textContent = 'Entregas por etapas';
                 if (pkgEl) pkgEl.textContent = 'Proyecto a la medida';
@@ -383,9 +385,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const base = nSec === 4 ? 5000 : nSec === 6 ? 8000 : 10000;
             const pkg = nSec === 4 ? 'Launch Kit' : nSec === 6 ? 'Next Level' : 'Rise Plus';
             const chatIncluded = nSec >= 6;
+            const tiendaAllowed = nSec >= 6;
+            if (!tiendaAllowed) extras.tienda = false;
+
             let total = base;
             if (extras.chatbot && nSec === 4) total += 1500;
-            if (extras.tienda) total += 3000;
+            if (extras.tienda && tiendaAllowed) total += 3000;
 
             if (chatbotBtn) {
                 chatbotBtn.disabled = false;
@@ -395,10 +400,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 chatbotBtn.setAttribute('aria-pressed', String(chatIncluded || extras.chatbot));
             }
             if (tiendaBtn) {
-                tiendaBtn.disabled = false;
-                tiendaBtn.textContent = 'Tienda en línea';
-                tiendaBtn.classList.toggle('active', extras.tienda);
-                tiendaBtn.setAttribute('aria-pressed', String(extras.tienda));
+                tiendaBtn.disabled = !tiendaAllowed;
+                tiendaBtn.textContent = tiendaAllowed ? 'Tienda en línea (+$3,000)' : 'Tienda · Desde Next Level';
+                tiendaBtn.classList.toggle('active', tiendaAllowed && extras.tienda);
+                tiendaBtn.setAttribute('aria-pressed', String(tiendaAllowed && extras.tienda));
+            }
+            if (tiendaHintEl) {
+                tiendaHintEl.textContent = tiendaAllowed
+                    ? 'Extra opcional en ' + pkg + ' (+$3,000 MXN).'
+                    : 'Tienda en línea disponible desde Next Level (6+ secciones).';
             }
 
             if (amountEl) amountEl.textContent = fmt(total);
@@ -406,6 +416,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (pkgEl) pkgEl.textContent = 'Paquete ' + pkg;
             if (corpLink) corpLink.hidden = true;
         };
+        recompute();
 
         segSections?.querySelectorAll('button').forEach((b) => {
             b.addEventListener('click', () => {
@@ -427,7 +438,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (tiendaBtn) {
             tiendaBtn.addEventListener('click', () => {
-                if (sections === 'custom') return;
+                if (sections === 'custom' || parseInt(sections, 10) < 6) return;
                 extras.tienda = !extras.tienda;
                 recompute();
             });
@@ -448,6 +459,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const corpForm = document.getElementById('corpForm');
     if (corpForm) {
         const statusEl = document.getElementById('corpFormStatus');
+        const errSummaryEl = document.getElementById('corpErrorSummary');
+        const errSummaryList = document.getElementById('corpErrorSummaryList');
         const outBox = document.getElementById('corpResultBox');
         const previewEl = document.getElementById('corpMessagePreview');
         const truncNoteEl = document.getElementById('corpTruncNote');
@@ -488,31 +501,60 @@ document.addEventListener('DOMContentLoaded', () => {
             return '';
         };
 
+        const formFields = Array.from(corpForm.querySelectorAll('input, select, textarea'));
+        formFields.forEach((f) => {
+            const evtName = (f.tagName === 'SELECT' || f.type === 'checkbox') ? 'change' : 'blur';
+            f.addEventListener(evtName, () => {
+                if (f.value.trim() || f.getAttribute('aria-invalid') === 'true') {
+                    setFieldError(f, validateField(f));
+                }
+            });
+            f.addEventListener('input', () => {
+                if (f.getAttribute('aria-invalid') === 'true') {
+                    setFieldError(f, validateField(f));
+                }
+            });
+        });
+
         corpForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const fields = Array.from(corpForm.querySelectorAll('input, select, textarea'));
-            let firstBad = null;
-            let errCount = 0;
+            const badItems = [];
 
-            fields.forEach((f) => {
+            formFields.forEach((f) => {
                 const msg = validateField(f);
                 setFieldError(f, msg);
                 if (msg) {
-                    errCount++;
-                    if (!firstBad) firstBad = f;
+                    badItems.push({ field: f, msg });
                 }
             });
 
-            if (errCount > 0) {
+            if (badItems.length > 0) {
                 if (outBox) outBox.hidden = true;
                 if (truncNoteEl) truncNoteEl.hidden = true;
+                if (errSummaryEl && errSummaryList) {
+                    errSummaryList.innerHTML = '';
+                    badItems.forEach(({ field, msg }) => {
+                        const li = document.createElement('li');
+                        const a = document.createElement('a');
+                        a.href = '#' + field.id;
+                        a.textContent = msg;
+                        a.addEventListener('click', (ev) => {
+                            ev.preventDefault();
+                            field.focus();
+                        });
+                        li.appendChild(a);
+                        errSummaryList.appendChild(li);
+                    });
+                    errSummaryEl.hidden = false;
+                }
                 if (statusEl) {
                     statusEl.classList.remove('is-success');
-                    statusEl.textContent = `Revisa ${errCount === 1 ? '1 campo pendiente' : errCount + ' campos pendientes'} antes de generar tu solicitud.`;
+                    statusEl.textContent = `Revisa ${badItems.length === 1 ? '1 campo pendiente' : badItems.length + ' campos pendientes'} antes de generar tu solicitud.`;
                 }
-                firstBad?.focus();
+                (errSummaryEl || badItems[0].field).focus();
                 return;
             }
+            if (errSummaryEl) errSummaryEl.hidden = true;
 
             const getVal = (id) => document.getElementById(id)?.value.trim() || 'No especificado';
             const buildMsg = (reqText) => [
