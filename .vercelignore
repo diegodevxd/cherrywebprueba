@@ -1,0 +1,12 @@
+# Archivos excluidos del deploy en Vercel (conservados en el repositorio)
+_archivo/
+paquetes/
+scripts/
+README.md
+.agents/
+.taste-skill/
+modelo3d/
+img/models/
+vendor/
+cuentas/
+skills-lock.json

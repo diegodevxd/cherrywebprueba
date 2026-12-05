@@ -1,21 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isTouch = window.matchMedia('(pointer: coarse)').matches;
-
-    /* ---------- Enlace de correo: mailto en móvil, Gmail web en escritorio ---------- */
-    const bindMailLinks = (root = document) => {
-        if (isTouch) return;
-        root.querySelectorAll('.js-mail').forEach((link) => {
-            if (link.dataset.mailBound) return;
-            link.dataset.mailBound = '1';
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const targetUrl = link.dataset.mailWeb || link.href;
-                window.open(targetUrl, '_blank', 'noopener');
-            });
-        });
-    };
-    bindMailLinks();
 
     /* ---------- Hero: selector manual de vista dentro de la cereza principal ---------- */
     const heroAvifMob = document.getElementById('heroSrcAvifMob');
@@ -101,6 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalClose = document.getElementById('demoModalClose');
     const modalDeviceBtns = Array.from(document.querySelectorAll('[data-modal-device]'));
     let currentModalDevice = 'laptop';
+    let lastModalTrigger = null;
 
     const updateModalViewportScale = () => {
         if (!demoModal?.open || !modalFrame || !modalViewport) return;
@@ -132,21 +117,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const openDemoModal = (url, title, deviceKey) => {
         if (!demoModal || !modalFrame) return;
+        lastModalTrigger = document.activeElement;
         const cleanUrl = url.replace('?embed=1', '');
         if (modalTitle) modalTitle.textContent = title || 'Vista interactiva de demo';
         if (modalOpenLink) modalOpenLink.href = cleanUrl;
         modalFrame.src = url;
         setModalDevice(deviceKey || 'laptop');
         demoModal.showModal();
+        const activeBtn = modalDeviceBtns.find((b) => b.classList.contains('active')) || modalClose;
+        activeBtn?.focus();
         requestAnimationFrame(updateModalViewportScale);
     };
 
     modalDeviceBtns.forEach((b) => b.addEventListener('click', () => setModalDevice(b.dataset.modalDevice)));
     if (modalClose && demoModal) {
         modalClose.addEventListener('click', () => demoModal.close());
-        demoModal.addEventListener('close', () => { if (modalFrame) modalFrame.src = 'about:blank'; });
+        demoModal.addEventListener('close', () => {
+            if (modalFrame) modalFrame.src = 'about:blank';
+            if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+                lastModalTrigger.focus();
+            }
+            lastModalTrigger = null;
+        });
         demoModal.addEventListener('click', (e) => {
             if (e.target === demoModal) demoModal.close();
+        });
+        demoModal.addEventListener('keydown', (e) => {
+            if (e.key !== 'Tab' || !demoModal.open) return;
+            const focusables = Array.from(
+                demoModal.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])')
+            ).filter((el) => el.offsetParent !== null);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
         });
     }
     window.addEventListener('resize', () => {
@@ -215,14 +225,19 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ---------- Navbar: borde al hacer scroll sin forced reflow + sección activa ---------- */
     const navbar = document.getElementById('nav');
     const sentinel = document.getElementById('navSentinel');
+    const heroSection = document.getElementById('inicio');
+    const navAnchors = Array.from(document.querySelectorAll('#navLinks a[href^="#"]:not(.btn-nav)'));
+    const clearNavCurrent = () => navAnchors.forEach((a) => a.removeAttribute('aria-current'));
+
     if (navbar && sentinel && 'IntersectionObserver' in window) {
         const scrollIo = new IntersectionObserver((entries) => {
-            navbar.classList.toggle('scrolled', !entries[0].isIntersecting);
+            const atTop = entries[0].isIntersecting;
+            navbar.classList.toggle('scrolled', !atTop);
+            if (atTop) clearNavCurrent();
         }, { threshold: 0 });
         scrollIo.observe(sentinel);
     }
 
-    const navAnchors = Array.from(document.querySelectorAll('#navLinks a[href^="#"]:not(.btn-nav)'));
     const observedSections = navAnchors
         .map((a) => ({ link: a, el: document.querySelector(a.getAttribute('href')) }))
         .filter((x) => x.el);
@@ -230,6 +245,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const navIo = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (!entry.isIntersecting) return;
+                if (entry.target === heroSection) {
+                    clearNavCurrent();
+                    return;
+                }
                 const id = '#' + entry.target.id;
                 navAnchors.forEach((a) => {
                     if (a.getAttribute('href') === id) a.setAttribute('aria-current', 'location');
@@ -237,35 +256,77 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             });
         }, { rootMargin: '-35% 0px -55% 0px', threshold: 0.01 });
+        if (heroSection) navIo.observe(heroSection);
         observedSections.forEach((s) => navIo.observe(s.el));
     }
 
-    /* ---------- Mobile menu ---------- */
+    /* ---------- Mobile menu (manejo de foco por teclado, Esc e inert) ---------- */
     const burger = document.getElementById('burger');
     const navLinks = document.getElementById('navLinks');
-    const closeMenu = () => {
+    const menuMq = window.matchMedia('(max-width: 760px)');
+    const setBackgroundInert = (state) => {
+        ['main', 'footer', '#waFloatLink'].forEach((sel) => {
+            const el = document.querySelector(sel);
+            if (el) el.inert = state;
+        });
+    };
+    const closeMenu = (restoreFocus = false) => {
         if (!navLinks || !burger) return;
+        const wasOpen = navLinks.classList.contains('open');
+        if (!wasOpen) return;
         navLinks.classList.remove('open');
         burger.classList.remove('open');
         document.body.classList.remove('menu-open');
         burger.setAttribute('aria-expanded', 'false');
+        burger.setAttribute('aria-label', 'Abrir menú');
+        setBackgroundInert(false);
+        if (restoreFocus) burger.focus();
+    };
+    const openMenu = () => {
+        if (!navLinks || !burger) return;
+        navLinks.classList.add('open');
+        burger.classList.add('open');
+        document.body.classList.add('menu-open');
+        burger.setAttribute('aria-expanded', 'true');
+        burger.setAttribute('aria-label', 'Cerrar menú');
+        setBackgroundInert(true);
+        const firstLink = navLinks.querySelector('a');
+        if (firstLink) requestAnimationFrame(() => firstLink.focus());
     };
     if (burger && navLinks) {
         burger.addEventListener('click', () => {
-            const open = navLinks.classList.toggle('open');
-            burger.classList.toggle('open', open);
-            document.body.classList.toggle('menu-open', open);
-            burger.setAttribute('aria-expanded', String(open));
+            if (navLinks.classList.contains('open')) closeMenu(true);
+            else openMenu();
         });
-        navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+        navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => closeMenu(false)));
         document.addEventListener('click', (e) => {
             if (document.body.classList.contains('menu-open') &&
                 !navLinks.contains(e.target) && !burger.contains(e.target)) {
-                closeMenu();
+                closeMenu(false);
             }
         });
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeMenu();
+            if (!navLinks.classList.contains('open')) return;
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeMenu(true);
+                return;
+            }
+            if (e.key === 'Tab' && menuMq.matches) {
+                const items = [burger, ...Array.from(navLinks.querySelectorAll('a'))];
+                const first = items[0];
+                const last = items[items.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+        menuMq.addEventListener('change', (ev) => {
+            if (!ev.matches) closeMenu(false);
         });
     }
 
@@ -348,8 +409,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         segSections?.querySelectorAll('button').forEach((b) => {
             b.addEventListener('click', () => {
-                segSections.querySelectorAll('button').forEach((x) => x.classList.remove('active'));
-                b.classList.add('active');
+                segSections.querySelectorAll('button').forEach((x) => {
+                    const active = x === b;
+                    x.classList.toggle('active', active);
+                    x.setAttribute('aria-pressed', String(active));
+                });
                 sections = b.dataset.val || '4';
                 recompute();
             });
@@ -386,10 +450,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const statusEl = document.getElementById('corpFormStatus');
         const outBox = document.getElementById('corpResultBox');
         const previewEl = document.getElementById('corpMessagePreview');
+        const truncNoteEl = document.getElementById('corpTruncNote');
         const mailBtn = document.getElementById('corpSendMail');
         const waBtn = document.getElementById('corpSendWa');
         const copyBtn = document.getElementById('corpCopyBtn');
         const copyStatus = document.getElementById('corpCopyStatus');
+        const dateInput = document.getElementById('corp-fecha');
+        if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
 
         const setFieldError = (field, msg) => {
             const errEl = document.getElementById(field.id + '-error');
@@ -438,7 +505,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (errCount > 0) {
                 if (outBox) outBox.hidden = true;
+                if (truncNoteEl) truncNoteEl.hidden = true;
                 if (statusEl) {
+                    statusEl.classList.remove('is-success');
                     statusEl.textContent = `Revisa ${errCount === 1 ? '1 campo pendiente' : errCount + ' campos pendientes'} antes de generar tu solicitud.`;
                 }
                 firstBad?.focus();
@@ -446,7 +515,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const getVal = (id) => document.getElementById(id)?.value.trim() || 'No especificado';
-            const lines = [
+            const buildMsg = (reqText) => [
                 'Solicitud de cotización a la medida — Cherry Digital',
                 `Empresa o negocio: ${getVal('corp-empresa')}`,
                 `Contacto: ${getVal('corp-nombre')} (${getVal('corp-puesto')})`,
@@ -455,24 +524,65 @@ document.addEventListener('DOMContentLoaded', () => {
                 `Número de sucursales: ${getVal('corp-sucursales')}`,
                 `Presupuesto aproximado: ${getVal('corp-presupuesto')}`,
                 `Fecha deseada: ${getVal('corp-fecha')}`,
-                `Requerimientos:\n${getVal('corp-necesidades')}`,
+                `Requerimientos:\n${reqText}`,
                 'Aviso de privacidad aceptado.'
-            ];
-            const fullMsg = lines.join('\n');
+            ].join('\n');
+
+            const rawReq = getVal('corp-necesidades');
+            const fullMsg = buildMsg(rawReq);
             const subject = `Cotización a la medida: ${getVal('corp-empresa')}`;
+            const encSub = encodeURIComponent(subject);
+            const mailPrefix = `mailto:cherry.digital15@gmail.com?subject=${encSub}&body=`;
+            const waPrefix = 'https://wa.me/5214423248171?text=';
+            const MAX_RAW_LINK = 1800;
+            const MAX_URL_LEN = 1900;
+            const truncTag = '... [resumen recortado para el enlace; usa "Copiar resumen" para enviarlo completo]';
+
+            let linkMsg = fullMsg;
+            let wasTrimmed = false;
+            const fitsLinks = (msg) =>
+                msg.length <= MAX_RAW_LINK &&
+                (mailPrefix.length + encodeURIComponent(msg).length) <= MAX_URL_LEN &&
+                (waPrefix.length + encodeURIComponent(msg).length) <= MAX_URL_LEN;
+
+            if (!fitsLinks(linkMsg)) {
+                wasTrimmed = true;
+                let lo = 0;
+                let hi = rawReq.length;
+                while (lo < hi) {
+                    const mid = Math.ceil((lo + hi) / 2);
+                    const candidate = buildMsg(rawReq.slice(0, mid) + truncTag);
+                    if (fitsLinks(candidate)) lo = mid;
+                    else hi = mid - 1;
+                }
+                linkMsg = buildMsg(rawReq.slice(0, lo) + truncTag);
+                if (!fitsLinks(linkMsg)) {
+                    while (linkMsg.length > 0 && !fitsLinks(linkMsg)) {
+                        linkMsg = linkMsg.slice(0, Math.max(0, linkMsg.length - 40));
+                    }
+                }
+            }
 
             if (previewEl) previewEl.textContent = fullMsg;
+            if (truncNoteEl) {
+                if (wasTrimmed) {
+                    truncNoteEl.textContent = 'Tu resumen supera los ~1,800 caracteres seguros para enlace. Se recortó en los botones de correo y WhatsApp para evitar errores; usa «Copiar resumen» si deseas enviarlo completo.';
+                    truncNoteEl.hidden = false;
+                } else {
+                    truncNoteEl.hidden = true;
+                    truncNoteEl.textContent = '';
+                }
+            }
             if (mailBtn) {
-                const encSub = encodeURIComponent(subject);
-                const encBody = encodeURIComponent(fullMsg);
-                mailBtn.href = `mailto:cherry.digital15@gmail.com?subject=${encSub}&body=${encBody}`;
-                mailBtn.dataset.mailWeb = `https://mail.google.com/mail/?view=cm&fs=1&to=cherry.digital15@gmail.com&su=${encSub}&body=${encBody}`;
-                bindMailLinks(outBox);
+                mailBtn.href = `${mailPrefix}${encodeURIComponent(linkMsg)}`;
             }
             if (waBtn) {
-                waBtn.href = `https://wa.me/5214423248171?text=${encodeURIComponent(fullMsg)}`;
+                waBtn.href = `${waPrefix}${encodeURIComponent(linkMsg)}`;
             }
-            if (statusEl) statusEl.textContent = 'Solicitud lista. Elige enviar por correo o por WhatsApp.';
+            if (statusEl) {
+                statusEl.classList.add('is-success');
+                statusEl.textContent = 'Solicitud lista. Elige enviar por correo o por WhatsApp.';
+            }
             if (outBox) {
                 outBox.hidden = false;
                 outBox.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
@@ -499,8 +609,10 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const pkgNotice = document.getElementById('selectedPkgNotice');
     const waCta = document.getElementById('waCtaLink');
+    const waDirect = document.getElementById('waDirectLink');
     const waFloat = document.getElementById('waFloatLink');
     const mailCta = document.getElementById('mailCtaLink');
+    const mailDirect = document.getElementById('mailDirectLink');
 
     const selectPackage = (label) => {
         if (!label) return;
@@ -511,12 +623,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const msg = 'Hola Cherry Digital, me interesa contratar el paquete ' + label + '.';
         const waHref = 'https://wa.me/5214423248171?text=' + encodeURIComponent(msg);
         if (waCta) waCta.href = waHref;
+        if (waDirect) waDirect.href = waHref;
         if (waFloat) waFloat.href = waHref;
-        if (mailCta) {
-            const sub = encodeURIComponent('Consulta: ' + label);
-            mailCta.href = 'mailto:cherry.digital15@gmail.com?subject=' + sub;
-            mailCta.dataset.mailWeb = 'https://mail.google.com/mail/?view=cm&fs=1&to=cherry.digital15@gmail.com&su=' + sub;
-        }
+        const mailHref = 'mailto:cherry.digital15@gmail.com?subject=' + encodeURIComponent('Consulta: ' + label);
+        if (mailCta) mailCta.href = mailHref;
+        if (mailDirect) mailDirect.href = mailHref;
     };
 
     const urlPkg = new URLSearchParams(window.location.search).get('paquete');

@@ -4,9 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Clínica Dental Aura — Demo Paquete Next Level | Cherry Digital</title>
-    <meta name="description" content="Demo navegable del paquete Next Level ($8,000 MXN) de Cherry Digital: sitio de 6 secciones con carrusel de testimonios, videos, 2 mapas, 2 PDFs, formulario avanzado y chatbot 24/7.">
-    <link rel="icon" type="image/png" href="../../logo/LOGO.png">
-    <link rel="stylesheet" href="../demo-shared.css">
+    <meta name="description" content="Demo del paquete Next Level ($8,000 MXN) de Cherry Digital: sitio de 6 secciones con testimonios, videos, 2 sucursales y chatbot 24/7.">
+    <link rel="canonical" href="https://cherrycode.dev/demos/next-level/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="../../logo/logo-mark.png">
+    <link rel="stylesheet" href="../demo-shared.css?v=9">
     <style>
         :root {
             --bg: #f7fafb;
@@ -106,19 +108,26 @@
             width: 40px; height: 40px; border-radius: 9px; border: 1px solid var(--line);
             background: var(--bg); font-weight: 700; cursor: pointer;
         }
-        .testi-dots { display: flex; gap: 0.4rem; margin-left: 0.5rem; }
+        .testi-dots { display: flex; gap: 0.25rem; margin-left: 0.35rem; align-items: center; }
         .testi-dots button {
-            width: 10px; height: 10px; border-radius: 999px; border: 0; background: var(--line); cursor: pointer;
+            min-width: 28px; min-height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center;
         }
-        .testi-dots button.active { width: 24px; background: var(--accent); }
+        .testi-dots button::after {
+            content: ''; width: 10px; height: 10px; border-radius: 999px; background: var(--line);
+            transition: width 0.2s ease, background-color 0.2s ease;
+        }
+        .testi-dots button.active::after { width: 22px; background: var(--accent); }
 
-        /* 5. Videos con póster real bajo demanda */
+        /* 5. Videos reales bajo demanda */
         .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
         .video-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
         .video-thumb {
             position: relative; aspect-ratio: 16 / 9; background: #10252b; overflow: hidden;
         }
-        .video-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.76); transition: transform 0.35s ease; }
+        .video-thumb img,
+        .video-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .video-thumb img { filter: brightness(0.76); transition: transform 0.35s ease; }
         .video-card:hover .video-thumb img { transform: scale(1.03); }
         .video-overlay {
             position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
@@ -130,14 +139,6 @@
             background: rgba(12, 116, 137, 0.86); color: #fff; font-size: 1.15rem; cursor: pointer;
         }
         .video-label { font-size: 0.88rem; font-weight: 700; }
-        .video-player-sim {
-            position: absolute; inset: 0; background: rgba(16, 37, 43, 0.92); color: #fff;
-            display: flex; flex-direction: column; justify-content: space-between; padding: 1rem 1.2rem;
-        }
-        .video-player-sim strong { font-size: 0.95rem; }
-        .video-player-sim p { font-size: 0.85rem; color: rgba(255, 255, 255, 0.85); }
-        .video-bar-track { height: 5px; background: rgba(255, 255, 255, 0.2); border-radius: 999px; overflow: hidden; }
-        .video-bar-fill { width: 45%; height: 100%; background: #4cd4e9; }
         .video-body { padding: 1.2rem; }
         .video-body p { font-size: 0.9rem; color: var(--soft); margin-top: 0.25rem; }
 
@@ -217,7 +218,8 @@
             .hero-actions .btn { min-height: 40px; padding: 0.55rem 0.95rem; font-size: 0.85rem; }
             .hero-photo { aspect-ratio: 2 / 1; }
             .hero-caption-bar { padding: 0.85rem 1rem; gap: 0.5rem; }
-            .chat-fab { right: 14px; bottom: 12px; min-height: 40px; padding: 0.55rem 0.95rem; font-size: 0.8rem; }
+            .chat-fab { right: 14px; bottom: 12px; min-height: 44px; padding: 0.55rem 0.95rem; font-size: 0.8rem; }
+            .testi-dots button { min-width: 44px; min-height: 44px; }
         }
     </style>
 </head>
@@ -225,7 +227,7 @@
 
     <aside class="cherry-demo-bar" data-demo-bar aria-label="Barra de demostración Cherry Digital">
         <div class="cherry-demo-meta">
-            <span class="cherry-demo-pill">Demo Next Level · $8,000 MXN + IVA</span>
+            <span class="cherry-demo-pill">Demo Next Level · $8,000 MXN</span>
             <span class="cherry-demo-title">Sitio de muestra (6 secciones · Testimonios · Videos · 2 PDFs · 2 Mapas · Chatbot)</span>
         </div>
         <div class="cherry-demo-actions">
@@ -322,7 +324,7 @@
                     <div class="testi-controls">
                         <button type="button" class="icon-btn" id="nlPrev" aria-label="Testimonio anterior">&larr;</button>
                         <button type="button" class="icon-btn" id="nlNext" aria-label="Siguiente testimonio">&rarr;</button>
-                        <div class="testi-dots" id="nlDots"></div>
+                        <div class="testi-dots" id="nlDots" role="group" aria-label="Elegir testimonio"></div>
                     </div>
                 </div>
             </div>
@@ -335,37 +337,37 @@
                 <p class="sub">Los reproductores solo se cargan al pulsar para mantener la página ágil desde el primer segundo.</p>
                 <div class="video-grid">
                     <article class="video-card">
-                        <div class="video-thumb" data-video-title="Recorrido por consultorios y escáner 3D" data-video-detail="Capítulos: 00:00 Recepción · 00:35 Escáner intraoral · 01:10 Sala de ortodoncia.">
+                        <div class="video-thumb" data-video-title="Recorrido por consultorios y escáner 3D" data-video-src="media/recorrido-clinica">
                             <picture>
                                 <source type="image/avif" srcset="../img/nl-vid1-480.avif 480w, ../img/nl-vid1-880.avif 880w" sizes="(max-width: 780px) 92vw, 480px">
                                 <source type="image/webp" srcset="../img/nl-vid1-480.webp 480w, ../img/nl-vid1-880.webp 880w" sizes="(max-width: 780px) 92vw, 480px">
                                 <img src="../img/nl-vid1-480.webp" alt="Consultorio dental luminoso con unidad clínica" width="880" height="586" loading="lazy" decoding="async">
                             </picture>
                             <div class="video-overlay">
-                                <button type="button" class="play-btn" aria-label="Reproducir vista previa: Recorrido por consultorios">&#9654;</button>
+                                <button type="button" class="play-btn" aria-label="Reproducir video: Recorrido por consultorios y escáner 3D">&#9654;</button>
                                 <span class="video-label">Recorrido por consultorios y escáner 3D</span>
                             </div>
                         </div>
                         <div class="video-body">
                             <h3>Así es tu primera visita</h3>
-                            <p>Enlace compatible con YouTube o Google Drive.</p>
+                            <p>Video optimizado: se descarga solo al pulsar reproducir.</p>
                         </div>
                     </article>
                     <article class="video-card">
-                        <div class="video-thumb" data-video-title="¿Cómo funcionan los alineadores?" data-video-detail="Capítulos: 00:00 Toma de molde 3D · 00:40 Uso diario · 01:15 Controles mensuales.">
+                        <div class="video-thumb" data-video-title="¿Cómo funcionan los alineadores?" data-video-src="media/alineadores-guia">
                             <picture>
                                 <source type="image/avif" srcset="../img/nl-vid2-480.avif 480w, ../img/nl-vid2-880.avif 880w" sizes="(max-width: 780px) 92vw, 480px">
                                 <source type="image/webp" srcset="../img/nl-vid2-480.webp 480w, ../img/nl-vid2-880.webp 880w" sizes="(max-width: 780px) 92vw, 480px">
                                 <img src="../img/nl-vid2-480.webp" alt="Paciente colocando alineador dental transparente" width="880" height="586" loading="lazy" decoding="async">
                             </picture>
                             <div class="video-overlay">
-                                <button type="button" class="play-btn" aria-label="Reproducir vista previa: Cómo funcionan los alineadores">&#9654;</button>
+                                <button type="button" class="play-btn" aria-label="Reproducir video: ¿Cómo funcionan los alineadores?">&#9654;</button>
                                 <span class="video-label">¿Cómo funcionan los alineadores?</span>
                             </div>
                         </div>
                         <div class="video-body">
                             <h3>Resultados paso a paso</h3>
-                            <p>Video explicativo de 90 segundos para pacientes nuevos.</p>
+                            <p>Demostración visual bajo demanda para pacientes nuevos.</p>
                         </div>
                     </article>
                 </div>
@@ -428,11 +430,11 @@
                     </form>
 
                     <div class="info-card">
-                        <div class="branch-tabs">
-                            <button type="button" class="branch-tab active" data-branch="0">Sucursal Centro</button>
-                            <button type="button" class="branch-tab" data-branch="1">Sucursal Juriquilla</button>
+                        <div class="branch-tabs" role="group" aria-label="Seleccionar sucursal">
+                            <button type="button" class="branch-tab active" data-branch="0" aria-pressed="true">Sucursal Centro</button>
+                            <button type="button" class="branch-tab" data-branch="1" aria-pressed="false">Sucursal Juriquilla</button>
                         </div>
-                        <div class="map-box" id="nlMapBox">
+                        <div class="map-box" id="nlMapBox" aria-live="polite">
                             <p class="map-title">Sucursal Centro</p>
                             <p class="map-addr">Av. Constituyentes, Col. Centro, Querétaro.</p>
                             <p class="map-hours"><strong>Horarios:</strong> Lun–Sáb · 9:00 a 19:30 h</p>
@@ -451,13 +453,13 @@
         </section>
     </main>
 
-    <button type="button" class="chat-fab" id="nlChatBtn" aria-expanded="false">Chatbot 24/7</button>
-    <div class="chat-panel" id="nlChatPanel" role="dialog" aria-label="Asistente virtual 24/7">
+    <button type="button" class="chat-fab" id="nlChatBtn" aria-expanded="false" aria-controls="nlChatPanel">Chatbot 24/7</button>
+    <div class="chat-panel" id="nlChatPanel" role="dialog" aria-modal="true" aria-label="Asistente virtual 24/7">
         <div class="chat-head">
             <span>Asistente Aura 24/7</span>
             <button type="button" id="nlChatClose" class="chat-close" aria-label="Cerrar chat">&times;</button>
         </div>
-        <div class="chat-log" id="nlChatLog">
+        <div class="chat-log" id="nlChatLog" role="log" aria-live="polite" aria-relevant="additions">
             <div class="msg-bot">¡Hola! Soy el asistente automático de Clínica Aura. Elige un tema o escribe tu pregunta.</div>
         </div>
         <div class="chat-quick">
@@ -475,10 +477,10 @@
     </div>
 
     <footer>
-        <p>Sitio ficticio de muestra para el paquete <strong>Next Level ($8,000 MXN + IVA)</strong> · Desarrollado por Cherry Digital.</p>
+        <p>Sitio ficticio de muestra para el paquete <strong>Next Level ($8,000 MXN)</strong> · Desarrollado por Cherry Digital.</p>
     </footer>
 
-    <script src="../demo-shared.js" defer></script>
-    <script src="demo.js" defer></script>
+    <script src="../demo-shared.js?v=9" defer></script>
+    <script src="demo.js?v=9" defer></script>
 </body>
 </html>

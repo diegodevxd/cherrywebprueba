@@ -4,9 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vértice Arquitectura — Demo Paquete Rise Plus | Cherry Digital</title>
-    <meta name="description" content="Demo navegable del paquete Rise Plus ($10,000 MXN) de Cherry Digital: sitio de 8 secciones con certificaciones, promociones, simulador interactivo, video real bajo demanda, PDFs y sedes ilimitadas.">
-    <link rel="icon" type="image/png" href="../../logo/LOGO.png">
-    <link rel="stylesheet" href="../demo-shared.css">
+    <meta name="description" content="Demo del paquete Rise Plus ($10,000 MXN) de Cherry Digital: sitio de 8 secciones con simulador interactivo, video, PDFs y sedes.">
+    <link rel="canonical" href="https://cherrycode.dev/demos/rise-plus/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="../../logo/logo-mark.png">
+    <link rel="stylesheet" href="../demo-shared.css?v=9">
     <style>
         :root {
             --bg: #f8f8f6;
@@ -225,7 +227,8 @@
             .hero-box-body { padding: 1rem 1.15rem 1.1rem; gap: 0.65rem; }
             .hero-box-lead { font-size: 0.88rem; }
             .kpi-row strong { font-size: 1.15rem; }
-            .chat-fab { right: 14px; bottom: 12px; min-height: 40px; padding: 0.55rem 0.95rem; font-size: 0.8rem; }
+            .chat-fab { right: 14px; bottom: 12px; min-height: 44px; padding: 0.55rem 0.95rem; font-size: 0.8rem; }
+            footer { padding-bottom: 4.75rem; }
         }
     </style>
 </head>
@@ -233,7 +236,7 @@
 
     <aside class="cherry-demo-bar" data-demo-bar aria-label="Barra de demostración Cherry Digital">
         <div class="cherry-demo-meta">
-            <span class="cherry-demo-pill">Demo Rise Plus · $10,000 MXN + IVA</span>
+            <span class="cherry-demo-pill">Demo Rise Plus · $10,000 MXN</span>
             <span class="cherry-demo-title">Sitio de muestra (8 secciones · Certificaciones · Promos · Simulador · PDFs y sedes ilimitadas)</span>
         </div>
         <div class="cherry-demo-actions">
@@ -420,24 +423,24 @@
                 <div class="sim-grid">
                     <div class="sim-panel">
                         <span class="sim-lbl">Tipo de proyecto</span>
-                        <div class="seg" id="rpType">
-                            <button type="button" data-rate="18500" class="active">Residencial</button>
-                            <button type="button" data-rate="14500">Comercial</button>
-                            <button type="button" data-rate="9800">Remodelación</button>
+                        <div class="seg" id="rpType" role="group" aria-label="Tipo de proyecto">
+                            <button type="button" data-rate="18500" class="active" aria-pressed="true">Residencial</button>
+                            <button type="button" data-rate="14500" aria-pressed="false">Comercial</button>
+                            <button type="button" data-rate="9800" aria-pressed="false">Remodelación</button>
                         </div>
 
                         <label for="rpArea" class="sim-lbl">Superficie: <strong id="rpAreaVal" style="color:#f1cfa0;">120 m²</strong></label>
                         <input id="rpArea" class="sim-range" type="range" min="40" max="400" step="10" value="120">
 
                         <span class="sim-lbl">Nivel de acabados</span>
-                        <div class="seg" id="rpFinish">
-                            <button type="button" data-mult="1" class="active">Estándar</button>
-                            <button type="button" data-mult="1.22">Premium</button>
-                            <button type="button" data-mult="1.45">Autor</button>
+                        <div class="seg" id="rpFinish" role="group" aria-label="Nivel de acabados">
+                            <button type="button" data-mult="1" class="active" aria-pressed="true">Estándar</button>
+                            <button type="button" data-mult="1.22" aria-pressed="false">Premium</button>
+                            <button type="button" data-mult="1.45" aria-pressed="false">Autor</button>
                         </div>
 
                         <div class="sim-footer">
-                            <div>
+                            <div aria-live="polite" aria-atomic="true">
                                 <span class="sim-est-lbl">Inversión estimada</span>
                                 <span class="sim-total" id="rpTotal">$2,220,000 MXN</span>
                             </div>
@@ -487,12 +490,12 @@
 
                     <div class="card">
                         <p class="loc-heading">Sedes de atención:</p>
-                        <div class="loc-tabs">
-                            <button type="button" class="loc-tab active" data-loc="0">Estudio Centro</button>
-                            <button type="button" class="loc-tab" data-loc="1">Showroom Norte</button>
-                            <button type="button" class="loc-tab" data-loc="2">Oficina Bajío</button>
+                        <div class="loc-tabs" role="group" aria-label="Sedes de atención">
+                            <button type="button" class="loc-tab active" data-loc="0" aria-pressed="true">Estudio Centro</button>
+                            <button type="button" class="loc-tab" data-loc="1" aria-pressed="false">Showroom Norte</button>
+                            <button type="button" class="loc-tab" data-loc="2" aria-pressed="false">Oficina Bajío</button>
                         </div>
-                        <div id="rpLocBox" class="loc-box">
+                        <div id="rpLocBox" class="loc-box" aria-live="polite">
                             <strong>Estudio Centro</strong>
                             <p>Corregidora Sur, Querétaro · Lun–Vie 9:00–18:30</p>
                         </div>
@@ -517,13 +520,13 @@
         </section>
     </main>
 
-    <button type="button" class="chat-fab" id="rpChatBtn" aria-expanded="false">Chatbot 24/7</button>
-    <div class="chat-panel" id="rpChatPanel" role="dialog" aria-label="Asistente virtual Rise Plus">
+    <button type="button" class="chat-fab" id="rpChatBtn" aria-expanded="false" aria-controls="rpChatPanel">Chatbot 24/7</button>
+    <div class="chat-panel" id="rpChatPanel" role="dialog" aria-modal="true" aria-label="Asistente virtual Rise Plus">
         <div class="chat-head">
             <span>Asistente Vértice 24/7</span>
             <button type="button" id="rpChatClose" class="chat-close" aria-label="Cerrar chat">&times;</button>
         </div>
-        <div class="chat-log" id="rpChatLog">
+        <div class="chat-log" id="rpChatLog" role="log" aria-live="polite" aria-relevant="additions">
             <div class="msg-bot">Hola, te ayudo con estimaciones de obra, sedes, certificaciones o el código VERTICE26.</div>
         </div>
         <div class="chat-quick">
@@ -541,10 +544,10 @@
     </div>
 
     <footer>
-        <p>Sitio ficticio de muestra para el paquete <strong>Rise Plus ($10,000 MXN + IVA)</strong> · Desarrollado por Cherry Digital.</p>
+        <p>Sitio ficticio de muestra para el paquete <strong>Rise Plus ($10,000 MXN)</strong> · Desarrollado por Cherry Digital.</p>
     </footer>
 
-    <script src="../demo-shared.js" defer></script>
-    <script src="demo.js" defer></script>
+    <script src="../demo-shared.js?v=9" defer></script>
+    <script src="demo.js?v=9" defer></script>
 </body>
 </html>

@@ -26,16 +26,22 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     document.querySelectorAll('#rpType button').forEach((b) => {
         b.addEventListener('click', () => {
-            document.querySelectorAll('#rpType button').forEach((x) => x.classList.remove('active'));
-            b.classList.add('active');
+            document.querySelectorAll('#rpType button').forEach((x) => {
+                const active = x === b;
+                x.classList.toggle('active', active);
+                x.setAttribute('aria-pressed', String(active));
+            });
             rate = Number(b.dataset.rate);
             updateSim();
         });
     });
     document.querySelectorAll('#rpFinish button').forEach((b) => {
         b.addEventListener('click', () => {
-            document.querySelectorAll('#rpFinish button').forEach((x) => x.classList.remove('active'));
-            b.classList.add('active');
+            document.querySelectorAll('#rpFinish button').forEach((x) => {
+                const active = x === b;
+                x.classList.toggle('active', active);
+                x.setAttribute('aria-pressed', String(active));
+            });
             mult = Number(b.dataset.mult);
             updateSim();
         });
@@ -73,8 +79,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const locBox = document.getElementById('rpLocBox');
     document.querySelectorAll('[data-loc]').forEach((t) => {
         t.addEventListener('click', () => {
-            document.querySelectorAll('[data-loc]').forEach((x) => x.classList.remove('active'));
-            t.classList.add('active');
+            document.querySelectorAll('[data-loc]').forEach((x) => {
+                const active = x === t;
+                x.classList.toggle('active', active);
+                x.setAttribute('aria-pressed', String(active));
+            });
             const l = locs[Number(t.dataset.loc)];
             if (!locBox || !l) return;
             locBox.innerHTML = '';

@@ -152,7 +152,8 @@ html.demo-embedded .chat-panel {
     .cherry-demo-btn {
         flex: 0 0 auto;
         white-space: nowrap;
-        padding: 0.42rem 0.8rem;
+        min-height: 44px;
+        padding: 0.5rem 0.85rem;
         font-size: 0.78rem;
         justify-content: center;
     }

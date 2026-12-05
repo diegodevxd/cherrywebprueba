@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const b = document.createElement('button');
         b.type = 'button';
         b.setAttribute('aria-label', 'Testimonio ' + (i + 1));
+        b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
         b.addEventListener('click', () => showQ(i));
         dotsWrap?.appendChild(b);
         return b;
@@ -20,39 +21,42 @@ document.addEventListener('DOMContentLoaded', () => {
         qi = (i + quotes.length) % quotes.length;
         if (qEl) qEl.textContent = quotes[qi][0];
         if (aEl) aEl.textContent = quotes[qi][1];
-        dots.forEach((d, idx) => d.classList.toggle('active', idx === qi));
+        dots.forEach((d, idx) => {
+            const active = idx === qi;
+            d.classList.toggle('active', active);
+            d.setAttribute('aria-pressed', String(active));
+        });
     };
     showQ(0);
     document.getElementById('nlPrev')?.addEventListener('click', () => showQ(qi - 1));
     document.getElementById('nlNext')?.addEventListener('click', () => showQ(qi + 1));
 
-    // Videos bajo demanda
-    document.querySelectorAll('[data-video-title]').forEach((slot) => {
+    // Videos reales bajo demanda (WebM/MP4 libres de derechos alojados localmente)
+    document.querySelectorAll('[data-video-src]').forEach((slot) => {
         const playBtn = slot.querySelector('.play-btn');
         playBtn?.addEventListener('click', () => {
-            const title = slot.dataset.videoTitle || 'Video';
-            const detail = slot.dataset.videoDetail || '';
-            const sim = document.createElement('div');
-            sim.className = 'video-player-sim';
-            const top = document.createElement('div');
-            const st = document.createElement('strong');
-            st.textContent = `Reproduciendo: ${title}`;
-            const p = document.createElement('p');
-            p.textContent = detail;
-            top.append(st, p);
+            const base = slot.dataset.videoSrc;
+            const title = slot.dataset.videoTitle || 'Video de clínica';
+            if (!base) return;
+            const video = document.createElement('video');
+            video.controls = true;
+            video.autoplay = true;
+            video.muted = true;
+            video.loop = true;
+            video.playsInline = true;
+            video.setAttribute('aria-label', title);
 
-            const track = document.createElement('div');
-            track.className = 'video-bar-track';
-            const fill = document.createElement('div');
-            fill.className = 'video-bar-fill';
-            track.appendChild(fill);
+            const srcWebm = document.createElement('source');
+            srcWebm.src = `${base}.webm`;
+            srcWebm.type = 'video/webm';
 
-            const note = document.createElement('p');
-            note.textContent = 'Vista cargada bajo demanda tras hacer clic.';
+            const srcMp4 = document.createElement('source');
+            srcMp4.src = `${base}.mp4`;
+            srcMp4.type = 'video/mp4';
 
-            sim.append(top, track, note);
-            slot.querySelector('.video-overlay')?.remove();
-            slot.appendChild(sim);
+            video.append(srcWebm, srcMp4);
+            slot.innerHTML = '';
+            slot.appendChild(video);
         });
     });
 
@@ -64,8 +68,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const mapBox = document.getElementById('nlMapBox');
     document.querySelectorAll('[data-branch]').forEach((tab) => {
         tab.addEventListener('click', () => {
-            document.querySelectorAll('[data-branch]').forEach((t) => t.classList.remove('active'));
-            tab.classList.add('active');
+            document.querySelectorAll('[data-branch]').forEach((t) => {
+                const active = t === tab;
+                t.classList.toggle('active', active);
+                t.setAttribute('aria-pressed', String(active));
+            });
             const b = branches[Number(tab.dataset.branch)];
             if (!mapBox || !b) return;
             mapBox.innerHTML = '';
@@ -115,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 { terms: ['sucursal', 'ubicacion', 'donde', 'direccion', 'juriquilla', 'centro'], answer: 'Tenemos 2 sedes en Querétaro: Col. Centro (Av. Constituyentes) y Juriquilla (Blvd. Villas del Mesón).' },
                 { terms: ['precio', 'costo', 'valoracion', 'cuanto', 'consulta'], answer: 'La valoración con escaneo intraoral 3D cuesta $450 MXN y se abona si inicias tratamiento.' },
                 { terms: ['alineador', 'ortodoncia', 'brackets', 'invis'], answer: 'Los alineadores invisibles se planean con escaneo 3D y tienen duración promedio de 6 a 14 meses.' },
-                { terms: ['pago', 'meses', 'tarjeta', 'factura', 'financiamiento'], answer: 'Aceptamos transferencia, tarjetas y planes mensuales. Emitimos factura si la solicitas en recepción.' },
+                { terms: ['pago', 'meses', 'tarjeta', 'financiamiento'], answer: 'Aceptamos transferencia, tarjetas y planes mensuales sin intereses en ortodoncia.' },
                 { terms: ['cita', 'agendar', 'reservar', 'turno'], answer: 'Llena el formulario en la sección Contacto indicando tu sucursal y horario preferido.' },
                 { terms: ['hola', 'buen', 'gracias'], answer: '¡Hola! Con gusto te ayudo. Pregúntame por horarios, sucursales, valoración o alineadores.' }
             ],
