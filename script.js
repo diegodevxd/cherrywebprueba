@@ -1,36 +1,102 @@
 document.addEventListener('DOMContentLoaded', () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* ---------- Hero: selector manual de vista dentro de la cereza principal ---------- */
-    const heroAvifMob = document.getElementById('heroSrcAvifMob');
-    const heroAvif = document.getElementById('heroSrcAvif');
-    const heroWebpMob = document.getElementById('heroSrcWebpMob');
-    const heroWebp = document.getElementById('heroSrcWebp');
-    const heroImg = document.getElementById('heroMainImg');
-    const lensMeta = {
-        '1': { alt: 'Desarrollo web a medida en código para negocios' },
-        '2': { alt: 'Equipo colaborando frente a laptops en sitio multipágina' },
-        '4': { alt: 'Panel de métricas y sistemas automatizados 24/7' }
-    };
-    const lensButtons = Array.from(document.querySelectorAll('[data-hero-lens]'));
-    if (heroAvif && heroWebp && heroImg && lensButtons.length) {
-        lensButtons.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const id = btn.dataset.heroLens;
-                if (!lensMeta[id]) return;
-                lensButtons.forEach((b) => {
-                    const active = b === btn;
-                    b.classList.toggle('active', active);
-                    b.setAttribute('aria-pressed', String(active));
-                });
-                if (heroAvifMob) heroAvifMob.srcset = `img/hero/hero-${id}-480.avif`;
-                if (heroWebpMob) heroWebpMob.srcset = `img/hero/hero-${id}-480.webp`;
-                heroAvif.srcset = `img/hero/hero-${id}-800.avif`;
-                heroWebp.srcset = `img/hero/hero-${id}-800.webp`;
-                heroImg.src = `img/hero/hero-${id}-800.webp`;
-                heroImg.alt = lensMeta[id].alt;
+    /* ---------- Hero: carrusel accesible de 3 imágenes (con pausa y prefers-reduced-motion) ---------- */
+    const carousel = document.getElementById('heroCarousel');
+    const track = document.getElementById('heroCarouselTrack');
+    const hcStatus = document.getElementById('hcStatus');
+    const hcPrev = document.getElementById('hcPrev');
+    const hcNext = document.getElementById('hcNext');
+    const hcPause = document.getElementById('hcPause');
+    const hcDots = Array.from(document.querySelectorAll('[data-hc-slide]'));
+    const slideLabels = ['Arranque', 'Multipágina', 'Sistemas 24/7'];
+
+    if (carousel && track && hcDots.length) {
+        let slideIdx = 0;
+        let userPaused = reduceMotion;
+        let hoverPaused = false;
+        let timerId = null;
+
+        const updateCarousel = (manual = false) => {
+            track.style.transform = `translate3d(-${slideIdx * 100}%, 0, 0)`;
+            hcDots.forEach((d, idx) => {
+                const active = idx === slideIdx;
+                d.classList.toggle('active', active);
+                d.setAttribute('aria-pressed', String(active));
+            });
+            if (hcStatus) {
+                hcStatus.setAttribute('aria-live', manual ? 'polite' : 'off');
+                hcStatus.textContent = `0${slideIdx + 1} / 0${slideLabels.length} · ${slideLabels[slideIdx]}`;
+            }
+        };
+
+        const goToSlide = (nextIdx, manual = false) => {
+            slideIdx = (nextIdx + slideLabels.length) % slideLabels.length;
+            updateCarousel(manual);
+        };
+
+        const stopAuto = () => {
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+            }
+        };
+
+        const syncAuto = () => {
+            stopAuto();
+            if (!userPaused && !hoverPaused && !reduceMotion) {
+                timerId = setInterval(() => goToSlide(slideIdx + 1, false), 5000);
+            }
+        };
+
+        const updatePauseBtn = () => {
+            if (!hcPause) return;
+            hcPause.setAttribute('aria-pressed', String(userPaused));
+            hcPause.setAttribute('aria-label', userPaused ? 'Reanudar carrusel' : 'Pausar carrusel');
+            hcPause.title = userPaused ? 'Reanudar carrusel' : 'Pausar carrusel';
+            hcPause.innerHTML = userPaused
+                ? '<span aria-hidden="true">&#9654;</span>'
+                : '<span aria-hidden="true">&#10074;&#10074;</span>';
+        };
+
+        hcPrev?.addEventListener('click', () => { goToSlide(slideIdx - 1, true); syncAuto(); });
+        hcNext?.addEventListener('click', () => { goToSlide(slideIdx + 1, true); syncAuto(); });
+        hcDots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                goToSlide(Number(dot.dataset.hcSlide) || 0, true);
+                syncAuto();
             });
         });
+        hcPause?.addEventListener('click', () => {
+            userPaused = !userPaused;
+            updatePauseBtn();
+            syncAuto();
+        });
+
+        carousel.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                goToSlide(slideIdx - 1, true);
+                syncAuto();
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                goToSlide(slideIdx + 1, true);
+                syncAuto();
+            }
+        });
+        carousel.addEventListener('mouseenter', () => { hoverPaused = true; stopAuto(); });
+        carousel.addEventListener('mouseleave', () => { hoverPaused = false; syncAuto(); });
+        carousel.addEventListener('focusin', () => { hoverPaused = true; stopAuto(); });
+        carousel.addEventListener('focusout', (e) => {
+            if (!carousel.contains(e.relatedTarget)) {
+                hoverPaused = false;
+                syncAuto();
+            }
+        });
+
+        updatePauseBtn();
+        updateCarousel(false);
+        syncAuto();
     }
 
     /* ---------- Dispositivos: pestañas en móvil + iframe escalado con transform: scale() ---------- */
@@ -407,8 +473,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             if (tiendaHintEl) {
                 tiendaHintEl.textContent = tiendaAllowed
-                    ? 'Extra opcional en ' + pkg + ' (+$3,000 MXN).'
-                    : 'Tienda en línea disponible desde Next Level (6+ secciones).';
+                    ? `Tienda en línea en ${pkg} (+$3,000 MXN): catálogo con pedidos por WhatsApp o transferencia; sin cobro en línea por ahora.`
+                    : 'Tienda en línea disponible desde Next Level (catálogo con pedidos por WhatsApp o transferencia; sin cobro en línea por ahora).';
             }
 
             if (amountEl) amountEl.textContent = fmt(total);
