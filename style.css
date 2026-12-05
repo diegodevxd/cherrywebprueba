@@ -1884,8 +1884,14 @@ details[open] .acc-icon::after { transform: rotate(90deg); opacity: 0; }
     .hero-showcase { padding-top: 30px; }
     .cherry-illust { width: 92px; top: -4px; right: 4px; }
     .hero-carousel { border-radius: 16px; }
-    .hero-carousel-bar { padding: 0.55rem 0.65rem; gap: 0.45rem; }
-    .hc-controls { width: 100%; justify-content: space-between; gap: 0.25rem; }
+    .hero-carousel-bar {
+        flex-direction: column;
+        align-items: center;
+        padding: 0.55rem 0.7rem 0.65rem;
+        gap: 0.35rem;
+    }
+    .hc-controls { width: auto; justify-content: center; gap: 0.25rem; }
+    .hc-dots { gap: 0; }
     .hc-btn { min-width: 40px; min-height: 44px; }
     .hc-dot { min-width: 28px; min-height: 44px; }
 
