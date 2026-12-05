@@ -4,9 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Estudio Botánica MX — Demo Plan Mantenimiento | Cherry Digital</title>
-    <meta name="description" content="Demo navegable del plan Mantenimiento ($1,000 MXN/mes) de Cherry Digital: actualizaciones de contenido, respaldos, monitoreo de seguridad, ajustes menores, soporte WhatsApp y reporte mensual.">
-    <link rel="icon" type="image/png" href="../../logo/LOGO.png">
-    <link rel="stylesheet" href="../demo-shared.css">
+    <meta name="description" content="Demo del plan Mantenimiento ($1,000 MXN/mes): hasta 4 cambios menores en máx. 2 días hábiles, respaldo mensual, monitoreo y renovación de hosting y dominio.">
+    <link rel="canonical" href="https://cherrycode.dev/demos/mantenimiento/">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="../../logo/logo-mark.png">
+    <link rel="stylesheet" href="../demo-shared.css?v=9">
     <style>
         :root {
             --bg: #f6f7f5;
@@ -95,12 +97,24 @@
         .field input { font: inherit; padding: 0.65rem 0.8rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
         .form-ok { display: none; margin-top: 0.65rem; font-size: 0.86rem; color: var(--accent-dark); font-weight: 600; }
         .form-ok.is-visible { display: block; }
-        .pdf-status { font-size: 0.86rem; color: var(--accent-dark); font-weight: 600; margin-bottom: 0.8rem; }
+        a, button { cursor: pointer; touch-action: manipulation; }
+        .kpi strong { font-variant-numeric: tabular-nums; }
+        .compare-box {
+            margin: 0 0 2rem; background: var(--surface); border: 1px solid var(--line);
+            border-left: 4px solid var(--accent); border-radius: 14px; padding: 1.25rem 1.5rem;
+            display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.25rem; align-items: center;
+        }
+        .compare-box h2 { font-size: 1.12rem; margin-bottom: 0.3rem; }
+        .compare-box p { font-size: 0.9rem; color: var(--soft); }
+        .compare-nums { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.88rem; border-left: 1px solid var(--line); padding-left: 1.2rem; }
+        .compare-nums strong { color: var(--accent-dark); font-variant-numeric: tabular-nums; }
 
         footer { padding: 2rem 5vw; text-align: center; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--soft); margin-top: 2rem; }
 
+        .pdf-status { font-size: 0.86rem; color: var(--accent-dark); font-weight: 600; margin-bottom: 0.8rem; }
         @media (max-width: 780px) {
-            .hero-split, .grid-2 { grid-template-columns: 1fr; }
+            .hero-split, .grid-2, .compare-box { grid-template-columns: 1fr; }
+            .compare-nums { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; padding-top: 0.8rem; }
         }
     </style>
 </head>
@@ -108,8 +122,8 @@
 
     <aside class="cherry-demo-bar" data-demo-bar aria-label="Barra de demostración Cherry Digital">
         <div class="cherry-demo-meta">
-            <span class="cherry-demo-pill">Demo Mantenimiento · $1,000 MXN / mes + IVA</span>
-            <span class="cherry-demo-title">Portal ilustrativo de respaldo, seguridad, cambios y reporte mensual</span>
+            <span class="cherry-demo-pill">Demo Mantenimiento · $1,000 MXN / mes</span>
+            <span class="cherry-demo-title">Hasta 4 cambios menores/mes · Máx. 2 días hábiles · Respaldo mensual · Sin plazo forzoso</span>
         </div>
         <div class="cherry-demo-actions">
             <a href="../../#paquetes" class="cherry-demo-btn cherry-demo-btn--back">&larr; Volver<span class="cherry-demo-desktop-only"> a Cherry Digital</span></a>
@@ -126,9 +140,9 @@
         <section class="hero">
             <div class="hero-split">
                 <div>
-                    <span class="tag">Seguimiento mensual · Ejemplo de flujo</span>
-                    <h1>Tu web cuidada, actualizada y respaldada cada mes.</h1>
-                    <p class="sub">Así organizamos las solicitudes de cambio, revisiones previas a publicación, respaldos periódicos y reportes del plan Mantenimiento ($1,000 MXN/mes + IVA si requieres factura).</p>
+                    <span class="tag">Sin plazo forzoso · Conviene desde 3 cambios al mes</span>
+                    <h1>Tu web siempre al día, en línea y respaldada cada mes.</h1>
+                    <p class="sub">El plan Mantenimiento ($1,000 MXN/mes por transferencia) incluye hasta 4 cambios menores al mes aplicados en máximo 2 días hábiles, respaldo mensual, monitoreo en línea y gestión de renovación de hosting y dominio.</p>
                 </div>
                 <div class="hero-photo">
                     <picture>
@@ -140,17 +154,29 @@
             </div>
 
             <div class="grid-4">
-                <div class="kpi"><span>Disponibilidad</span><strong>Monitoreo activo</strong></div>
-                <div class="kpi"><span>Respaldos</span><strong>Periódicos</strong></div>
-                <div class="kpi"><span>Cambios de contenido</span><strong>Validación previa</strong></div>
-                <div class="kpi"><span>Reporte mensual</span><strong>PDF resumen</strong></div>
+                <div class="kpi"><span>Cambios menores incluidos</span><strong>Hasta 4 / mes</strong></div>
+                <div class="kpi"><span>Tiempo de aplicación</span><strong>Máx. 2 días hábiles</strong></div>
+                <div class="kpi"><span>Respaldo y disponibilidad</span><strong>Respaldo mensual</strong></div>
+                <div class="kpi"><span>Hosting y dominio</span><strong>Gestión anual</strong></div>
+            </div>
+
+            <div class="compare-box">
+                <div>
+                    <h2>Conviene desde 3 cambios menores al mes</h2>
+                    <p>Cancela cuando quieras y tu sitio sigue en línea mientras el hosting esté pagado. Los cambios mayores (una sección o función nueva) se cotizan aparte.</p>
+                </div>
+                <div class="compare-nums">
+                    <span>Con plan (hasta 4 cambios/mes): <strong>$1,000 MXN/mes</strong></span>
+                    <span>Cambio menor adicional en el mes: <strong>$250 MXN c/u</strong></span>
+                    <span>Sin plan de mantenimiento: <strong>$350 MXN</strong> por cambio menor</span>
+                </div>
             </div>
         </section>
 
         <section class="grid-2">
             <div class="panel">
-                <h2>1. Actualizaciones de contenido y diseño</h2>
-                <p class="muted">Envías tu solicitud por el canal acordado, preparamos el cambio en vista previa para tu visto bueno y lo publicamos sin que tengas que tocar código:</p>
+                <h2>1. Hasta 4 cambios menores al mes (máx. 2 días hábiles)</h2>
+                <p class="muted">Actualizamos textos, fotos, precios o promociones en máximo 2 días hábiles. Si necesitas más de 4 cambios menores en el mes, cada adicional cuesta $250 MXN:</p>
                 <div class="preview-banner">
                     <span class="preview-kicker">Banner en vista previa</span>
                     <p id="mntBannerText" class="preview-text">20% de descuento en macetas de cerámica esta semana</p>
@@ -166,37 +192,37 @@
             </div>
 
             <div class="panel">
-                <h2>2. Flujo de bitácora, respaldos y seguridad</h2>
-                <p class="muted">Cada ajuste se acompaña de respaldo previo y revisión de certificados y enlaces:</p>
+                <h2>2. Respaldo mensual, monitoreo y renovaciones</h2>
+                <p class="muted">Mantenemos tu sitio vigilado en línea y gestionamos la renovación anual de tu hosting y dominio (su costo anual se paga aparte):</p>
                 <ul class="list" id="mntBackups">
-                    <li><span><strong>Respaldo completo previo a cambios</strong><br><small>Copia de HTML, CSS, JS y recursos multimedia</small></span><span class="pill">Respaldado</span></li>
-                    <li><span><strong>Revisión de seguridad y certificado SSL</strong><br><small>Verificación periódica de disponibilidad y cabeceras</small></span><span class="pill">Activo</span></li>
-                    <li><span><strong>Ajuste menor de diseño aprobado</strong><br><small>Espaciado móvil en catálogo de productos</small></span><span class="pill">Publicado</span></li>
+                    <li><span><strong>Respaldo mensual completo</strong><br><small>Copia mensual de código HTML, CSS, JS y multimedia</small></span><span class="pill">Respaldado</span></li>
+                    <li><span><strong>Monitoreo de sitio en línea</strong><br><small>Verificación continua de disponibilidad y certificado SSL</small></span><span class="pill">En línea</span></li>
+                    <li><span><strong>Renovación de hosting y dominio</strong><br><small>Gestión administrativa para evitar vencimientos (dominio a tu nombre)</small></span><span class="pill">Gestionado</span></li>
                 </ul>
             </div>
         </section>
 
         <section class="grid-2">
             <div class="panel">
-                <h2>3. Reporte mensual de tu sitio</h2>
-                <p class="muted">Al cierre de cada mes recibes un resumen en PDF con las actualizaciones realizadas, estado de respaldos y notas técnicas.</p>
+                <h2>3. Resumen de condiciones del plan</h2>
+                <p class="muted">Sin plazo forzoso: cancelas cuando quieras y tu sitio sigue en línea mientras el hosting esté pagado. Cambios mayores (nueva sección o función) se cotizan aparte.</p>
                 <p data-pdf-status class="pdf-status" aria-live="polite"></p>
-                <button type="button" class="btn btn-outline" data-pdf-title="Reporte Mensual Estudio Botanica MX" data-pdf-sub="Bitacora de respaldos, SSL y cambios - Demo Plan Mantenimiento" data-pdf-file="reporte-mensual-demo.pdf">Descargar reporte de muestra (PDF)</button>
+                <button type="button" class="btn btn-outline" data-pdf-title="Resumen Plan Mantenimiento" data-pdf-sub="4 cambios menores/mes, respaldo mensual y monitoreo - Cherry Digital" data-pdf-file="plan-mantenimiento-resumen.pdf">Descargar resumen de muestra (PDF)</button>
             </div>
 
             <div class="panel">
                 <h2>4. Canal de atención para cambios</h2>
-                <p class="muted">Comunicación directa para solicitar textos nuevos, fotografías, promociones o ajustes menores en tu sitio web.</p>
-                <a href="../../?paquete=mantenimiento#contacto" class="btn btn-wa">Solicitar plan Mantenimiento</a>
+                <p class="muted">Solicita cambios de textos, fotografías, precios o promociones directo por WhatsApp o correo con respuesta en máximo 2 días hábiles.</p>
+                <a href="../../?paquete=mantenimiento#contacto" class="btn btn-wa">Contratar plan Mantenimiento</a>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>Demo ilustrativa para el plan <strong>Mantenimiento ($1,000 MXN / mes + IVA)</strong> · Cherry Digital.</p>
+        <p>Demo ilustrativa para el plan <strong>Mantenimiento ($1,000 MXN / mes)</strong> · Cherry Digital.</p>
     </footer>
 
-    <script src="../demo-shared.js" defer></script>
-    <script src="demo.js" defer></script>
+    <script src="../demo-shared.js?v=9" defer></script>
+    <script src="demo.js?v=9" defer></script>
 </body>
 </html>

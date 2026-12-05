@@ -1,52 +1,102 @@
 document.addEventListener('DOMContentLoaded', () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isTouch = window.matchMedia('(pointer: coarse)').matches;
 
-    /* ---------- Enlace de correo: mailto en móvil, Gmail web en escritorio ---------- */
-    const bindMailLinks = (root = document) => {
-        if (isTouch) return;
-        root.querySelectorAll('.js-mail').forEach((link) => {
-            if (link.dataset.mailBound) return;
-            link.dataset.mailBound = '1';
-            link.addEventListener('click', (e) => {
+    /* ---------- Hero: carrusel accesible de 3 imágenes (con pausa y prefers-reduced-motion) ---------- */
+    const carousel = document.getElementById('heroCarousel');
+    const track = document.getElementById('heroCarouselTrack');
+    const hcStatus = document.getElementById('hcStatus');
+    const hcPrev = document.getElementById('hcPrev');
+    const hcNext = document.getElementById('hcNext');
+    const hcPause = document.getElementById('hcPause');
+    const hcDots = Array.from(document.querySelectorAll('[data-hc-slide]'));
+    const slideLabels = ['Arranque', 'Multipágina', 'Sistemas 24/7'];
+
+    if (carousel && track && hcDots.length) {
+        let slideIdx = 0;
+        let userPaused = reduceMotion;
+        let hoverPaused = false;
+        let timerId = null;
+
+        const updateCarousel = (manual = false) => {
+            track.style.transform = `translate3d(-${slideIdx * 100}%, 0, 0)`;
+            hcDots.forEach((d, idx) => {
+                const active = idx === slideIdx;
+                d.classList.toggle('active', active);
+                d.setAttribute('aria-pressed', String(active));
+            });
+            if (hcStatus) {
+                hcStatus.setAttribute('aria-live', manual ? 'polite' : 'off');
+                hcStatus.textContent = `0${slideIdx + 1} / 0${slideLabels.length} · ${slideLabels[slideIdx]}`;
+            }
+        };
+
+        const goToSlide = (nextIdx, manual = false) => {
+            slideIdx = (nextIdx + slideLabels.length) % slideLabels.length;
+            updateCarousel(manual);
+        };
+
+        const stopAuto = () => {
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+            }
+        };
+
+        const syncAuto = () => {
+            stopAuto();
+            if (!userPaused && !hoverPaused && !reduceMotion) {
+                timerId = setInterval(() => goToSlide(slideIdx + 1, false), 5000);
+            }
+        };
+
+        const updatePauseBtn = () => {
+            if (!hcPause) return;
+            hcPause.setAttribute('aria-pressed', String(userPaused));
+            hcPause.setAttribute('aria-label', userPaused ? 'Reanudar carrusel' : 'Pausar carrusel');
+            hcPause.title = userPaused ? 'Reanudar carrusel' : 'Pausar carrusel';
+            hcPause.innerHTML = userPaused
+                ? '<span aria-hidden="true">&#9654;</span>'
+                : '<span aria-hidden="true">&#10074;&#10074;</span>';
+        };
+
+        hcPrev?.addEventListener('click', () => { goToSlide(slideIdx - 1, true); syncAuto(); });
+        hcNext?.addEventListener('click', () => { goToSlide(slideIdx + 1, true); syncAuto(); });
+        hcDots.forEach((dot) => {
+            dot.addEventListener('click', () => {
+                goToSlide(Number(dot.dataset.hcSlide) || 0, true);
+                syncAuto();
+            });
+        });
+        hcPause?.addEventListener('click', () => {
+            userPaused = !userPaused;
+            updatePauseBtn();
+            syncAuto();
+        });
+
+        carousel.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
                 e.preventDefault();
-                const targetUrl = link.dataset.mailWeb || link.href;
-                window.open(targetUrl, '_blank', 'noopener');
-            });
+                goToSlide(slideIdx - 1, true);
+                syncAuto();
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                goToSlide(slideIdx + 1, true);
+                syncAuto();
+            }
         });
-    };
-    bindMailLinks();
+        carousel.addEventListener('mouseenter', () => { hoverPaused = true; stopAuto(); });
+        carousel.addEventListener('mouseleave', () => { hoverPaused = false; syncAuto(); });
+        carousel.addEventListener('focusin', () => { hoverPaused = true; stopAuto(); });
+        carousel.addEventListener('focusout', (e) => {
+            if (!carousel.contains(e.relatedTarget)) {
+                hoverPaused = false;
+                syncAuto();
+            }
+        });
 
-    /* ---------- Hero: selector manual de vista dentro de la cereza principal ---------- */
-    const heroAvifMob = document.getElementById('heroSrcAvifMob');
-    const heroAvif = document.getElementById('heroSrcAvif');
-    const heroWebpMob = document.getElementById('heroSrcWebpMob');
-    const heroWebp = document.getElementById('heroSrcWebp');
-    const heroImg = document.getElementById('heroMainImg');
-    const lensMeta = {
-        '1': { alt: 'Desarrollo web a medida en código para negocios' },
-        '2': { alt: 'Equipo colaborando frente a laptops en sitio multipágina' },
-        '4': { alt: 'Panel de métricas y sistemas automatizados 24/7' }
-    };
-    const lensButtons = Array.from(document.querySelectorAll('[data-hero-lens]'));
-    if (heroAvif && heroWebp && heroImg && lensButtons.length) {
-        lensButtons.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const id = btn.dataset.heroLens;
-                if (!lensMeta[id]) return;
-                lensButtons.forEach((b) => {
-                    const active = b === btn;
-                    b.classList.toggle('active', active);
-                    b.setAttribute('aria-pressed', String(active));
-                });
-                if (heroAvifMob) heroAvifMob.srcset = `img/hero/hero-${id}-480.avif`;
-                if (heroWebpMob) heroWebpMob.srcset = `img/hero/hero-${id}-480.webp`;
-                heroAvif.srcset = `img/hero/hero-${id}-800.avif`;
-                heroWebp.srcset = `img/hero/hero-${id}-800.webp`;
-                heroImg.src = `img/hero/hero-${id}-800.webp`;
-                heroImg.alt = lensMeta[id].alt;
-            });
-        });
+        updatePauseBtn();
+        updateCarousel(false);
+        syncAuto();
     }
 
     /* ---------- Dispositivos: pestañas en móvil + iframe escalado con transform: scale() ---------- */
@@ -101,6 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalClose = document.getElementById('demoModalClose');
     const modalDeviceBtns = Array.from(document.querySelectorAll('[data-modal-device]'));
     let currentModalDevice = 'laptop';
+    let lastModalTrigger = null;
 
     const updateModalViewportScale = () => {
         if (!demoModal?.open || !modalFrame || !modalViewport) return;
@@ -132,21 +183,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const openDemoModal = (url, title, deviceKey) => {
         if (!demoModal || !modalFrame) return;
+        lastModalTrigger = document.activeElement;
         const cleanUrl = url.replace('?embed=1', '');
         if (modalTitle) modalTitle.textContent = title || 'Vista interactiva de demo';
         if (modalOpenLink) modalOpenLink.href = cleanUrl;
         modalFrame.src = url;
         setModalDevice(deviceKey || 'laptop');
         demoModal.showModal();
+        const activeBtn = modalDeviceBtns.find((b) => b.classList.contains('active')) || modalClose;
+        activeBtn?.focus();
         requestAnimationFrame(updateModalViewportScale);
     };
 
     modalDeviceBtns.forEach((b) => b.addEventListener('click', () => setModalDevice(b.dataset.modalDevice)));
     if (modalClose && demoModal) {
         modalClose.addEventListener('click', () => demoModal.close());
-        demoModal.addEventListener('close', () => { if (modalFrame) modalFrame.src = 'about:blank'; });
+        demoModal.addEventListener('close', () => {
+            if (modalFrame) modalFrame.src = 'about:blank';
+            if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+                lastModalTrigger.focus();
+            }
+            lastModalTrigger = null;
+        });
         demoModal.addEventListener('click', (e) => {
             if (e.target === demoModal) demoModal.close();
+        });
+        demoModal.addEventListener('keydown', (e) => {
+            if (e.key !== 'Tab' || !demoModal.open) return;
+            const focusables = Array.from(
+                demoModal.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])')
+            ).filter((el) => el.offsetParent !== null);
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
         });
     }
     window.addEventListener('resize', () => {
@@ -215,14 +291,19 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ---------- Navbar: borde al hacer scroll sin forced reflow + sección activa ---------- */
     const navbar = document.getElementById('nav');
     const sentinel = document.getElementById('navSentinel');
+    const heroSection = document.getElementById('inicio');
+    const navAnchors = Array.from(document.querySelectorAll('#navLinks a[href^="#"]:not(.btn-nav)'));
+    const clearNavCurrent = () => navAnchors.forEach((a) => a.removeAttribute('aria-current'));
+
     if (navbar && sentinel && 'IntersectionObserver' in window) {
         const scrollIo = new IntersectionObserver((entries) => {
-            navbar.classList.toggle('scrolled', !entries[0].isIntersecting);
+            const atTop = entries[0].isIntersecting;
+            navbar.classList.toggle('scrolled', !atTop);
+            if (atTop) clearNavCurrent();
         }, { threshold: 0 });
         scrollIo.observe(sentinel);
     }
 
-    const navAnchors = Array.from(document.querySelectorAll('#navLinks a[href^="#"]:not(.btn-nav)'));
     const observedSections = navAnchors
         .map((a) => ({ link: a, el: document.querySelector(a.getAttribute('href')) }))
         .filter((x) => x.el);
@@ -230,6 +311,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const navIo = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 if (!entry.isIntersecting) return;
+                if (entry.target === heroSection) {
+                    clearNavCurrent();
+                    return;
+                }
                 const id = '#' + entry.target.id;
                 navAnchors.forEach((a) => {
                     if (a.getAttribute('href') === id) a.setAttribute('aria-current', 'location');
@@ -237,35 +322,77 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             });
         }, { rootMargin: '-35% 0px -55% 0px', threshold: 0.01 });
+        if (heroSection) navIo.observe(heroSection);
         observedSections.forEach((s) => navIo.observe(s.el));
     }
 
-    /* ---------- Mobile menu ---------- */
+    /* ---------- Mobile menu (manejo de foco por teclado, Esc e inert) ---------- */
     const burger = document.getElementById('burger');
     const navLinks = document.getElementById('navLinks');
-    const closeMenu = () => {
+    const menuMq = window.matchMedia('(max-width: 760px)');
+    const setBackgroundInert = (state) => {
+        ['main', 'footer', '#waFloatLink'].forEach((sel) => {
+            const el = document.querySelector(sel);
+            if (el) el.inert = state;
+        });
+    };
+    const closeMenu = (restoreFocus = false) => {
         if (!navLinks || !burger) return;
+        const wasOpen = navLinks.classList.contains('open');
+        if (!wasOpen) return;
         navLinks.classList.remove('open');
         burger.classList.remove('open');
         document.body.classList.remove('menu-open');
         burger.setAttribute('aria-expanded', 'false');
+        burger.setAttribute('aria-label', 'Abrir menú');
+        setBackgroundInert(false);
+        if (restoreFocus) burger.focus();
+    };
+    const openMenu = () => {
+        if (!navLinks || !burger) return;
+        navLinks.classList.add('open');
+        burger.classList.add('open');
+        document.body.classList.add('menu-open');
+        burger.setAttribute('aria-expanded', 'true');
+        burger.setAttribute('aria-label', 'Cerrar menú');
+        setBackgroundInert(true);
+        const firstLink = navLinks.querySelector('a');
+        if (firstLink) requestAnimationFrame(() => firstLink.focus());
     };
     if (burger && navLinks) {
         burger.addEventListener('click', () => {
-            const open = navLinks.classList.toggle('open');
-            burger.classList.toggle('open', open);
-            document.body.classList.toggle('menu-open', open);
-            burger.setAttribute('aria-expanded', String(open));
+            if (navLinks.classList.contains('open')) closeMenu(true);
+            else openMenu();
         });
-        navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+        navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => closeMenu(false)));
         document.addEventListener('click', (e) => {
             if (document.body.classList.contains('menu-open') &&
                 !navLinks.contains(e.target) && !burger.contains(e.target)) {
-                closeMenu();
+                closeMenu(false);
             }
         });
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeMenu();
+            if (!navLinks.classList.contains('open')) return;
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeMenu(true);
+                return;
+            }
+            if (e.key === 'Tab' && menuMq.matches) {
+                const items = [burger, ...Array.from(navLinks.querySelectorAll('a'))];
+                const first = items[0];
+                const last = items[items.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+        menuMq.addEventListener('change', (ev) => {
+            if (!ev.matches) closeMenu(false);
         });
     }
 
@@ -293,6 +420,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const curEl = sim.querySelector('[data-sim-cur]');
         const pkgEl = sim.querySelector('[data-sim-pkg]');
         const corpLink = sim.querySelector('[data-sim-corp]');
+        const tiendaHintEl = sim.querySelector('[data-sim-tienda-hint]');
         let sections = '4';
         const extras = { chatbot: false, tienda: false };
         const fmt = (n) => '$' + n.toLocaleString('es-MX');
@@ -311,6 +439,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     tiendaBtn.textContent = 'Tienda / APIs · A cotizar';
                     tiendaBtn.setAttribute('aria-pressed', 'false');
                 }
+                if (tiendaHintEl) tiendaHintEl.textContent = 'Integraciones y tienda se cotizan según alcance.';
                 if (amountEl) amountEl.textContent = 'Por alcance';
                 if (curEl) curEl.textContent = 'Entregas por etapas';
                 if (pkgEl) pkgEl.textContent = 'Proyecto a la medida';
@@ -322,9 +451,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const base = nSec === 4 ? 5000 : nSec === 6 ? 8000 : 10000;
             const pkg = nSec === 4 ? 'Launch Kit' : nSec === 6 ? 'Next Level' : 'Rise Plus';
             const chatIncluded = nSec >= 6;
+            const tiendaAllowed = nSec >= 6;
+            if (!tiendaAllowed) extras.tienda = false;
+
             let total = base;
             if (extras.chatbot && nSec === 4) total += 1500;
-            if (extras.tienda) total += 3000;
+            if (extras.tienda && tiendaAllowed) total += 3000;
 
             if (chatbotBtn) {
                 chatbotBtn.disabled = false;
@@ -334,10 +466,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 chatbotBtn.setAttribute('aria-pressed', String(chatIncluded || extras.chatbot));
             }
             if (tiendaBtn) {
-                tiendaBtn.disabled = false;
-                tiendaBtn.textContent = 'Tienda en línea';
-                tiendaBtn.classList.toggle('active', extras.tienda);
-                tiendaBtn.setAttribute('aria-pressed', String(extras.tienda));
+                tiendaBtn.disabled = !tiendaAllowed;
+                tiendaBtn.textContent = tiendaAllowed ? 'Tienda en línea (+$3,000)' : 'Tienda · Desde Next Level';
+                tiendaBtn.classList.toggle('active', tiendaAllowed && extras.tienda);
+                tiendaBtn.setAttribute('aria-pressed', String(tiendaAllowed && extras.tienda));
+            }
+            if (tiendaHintEl) {
+                tiendaHintEl.textContent = tiendaAllowed
+                    ? `Tienda en línea en ${pkg} (+$3,000 MXN): catálogo con pedidos por WhatsApp o transferencia; sin cobro en línea por ahora.`
+                    : 'Tienda en línea disponible desde Next Level (catálogo con pedidos por WhatsApp o transferencia; sin cobro en línea por ahora).';
             }
 
             if (amountEl) amountEl.textContent = fmt(total);
@@ -345,11 +482,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (pkgEl) pkgEl.textContent = 'Paquete ' + pkg;
             if (corpLink) corpLink.hidden = true;
         };
+        recompute();
 
         segSections?.querySelectorAll('button').forEach((b) => {
             b.addEventListener('click', () => {
-                segSections.querySelectorAll('button').forEach((x) => x.classList.remove('active'));
-                b.classList.add('active');
+                segSections.querySelectorAll('button').forEach((x) => {
+                    const active = x === b;
+                    x.classList.toggle('active', active);
+                    x.setAttribute('aria-pressed', String(active));
+                });
                 sections = b.dataset.val || '4';
                 recompute();
             });
@@ -363,7 +504,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (tiendaBtn) {
             tiendaBtn.addEventListener('click', () => {
-                if (sections === 'custom') return;
+                if (sections === 'custom' || parseInt(sections, 10) < 6) return;
                 extras.tienda = !extras.tienda;
                 recompute();
             });
@@ -384,12 +525,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const corpForm = document.getElementById('corpForm');
     if (corpForm) {
         const statusEl = document.getElementById('corpFormStatus');
+        const errSummaryEl = document.getElementById('corpErrorSummary');
+        const errSummaryList = document.getElementById('corpErrorSummaryList');
         const outBox = document.getElementById('corpResultBox');
         const previewEl = document.getElementById('corpMessagePreview');
+        const truncNoteEl = document.getElementById('corpTruncNote');
         const mailBtn = document.getElementById('corpSendMail');
         const waBtn = document.getElementById('corpSendWa');
         const copyBtn = document.getElementById('corpCopyBtn');
         const copyStatus = document.getElementById('corpCopyStatus');
+        const dateInput = document.getElementById('corp-fecha');
+        if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
 
         const setFieldError = (field, msg) => {
             const errEl = document.getElementById(field.id + '-error');
@@ -421,32 +567,63 @@ document.addEventListener('DOMContentLoaded', () => {
             return '';
         };
 
+        const formFields = Array.from(corpForm.querySelectorAll('input, select, textarea'));
+        formFields.forEach((f) => {
+            const evtName = (f.tagName === 'SELECT' || f.type === 'checkbox') ? 'change' : 'blur';
+            f.addEventListener(evtName, () => {
+                if (f.value.trim() || f.getAttribute('aria-invalid') === 'true') {
+                    setFieldError(f, validateField(f));
+                }
+            });
+            f.addEventListener('input', () => {
+                if (f.getAttribute('aria-invalid') === 'true') {
+                    setFieldError(f, validateField(f));
+                }
+            });
+        });
+
         corpForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            const fields = Array.from(corpForm.querySelectorAll('input, select, textarea'));
-            let firstBad = null;
-            let errCount = 0;
+            const badItems = [];
 
-            fields.forEach((f) => {
+            formFields.forEach((f) => {
                 const msg = validateField(f);
                 setFieldError(f, msg);
                 if (msg) {
-                    errCount++;
-                    if (!firstBad) firstBad = f;
+                    badItems.push({ field: f, msg });
                 }
             });
 
-            if (errCount > 0) {
+            if (badItems.length > 0) {
                 if (outBox) outBox.hidden = true;
-                if (statusEl) {
-                    statusEl.textContent = `Revisa ${errCount === 1 ? '1 campo pendiente' : errCount + ' campos pendientes'} antes de generar tu solicitud.`;
+                if (truncNoteEl) truncNoteEl.hidden = true;
+                if (errSummaryEl && errSummaryList) {
+                    errSummaryList.innerHTML = '';
+                    badItems.forEach(({ field, msg }) => {
+                        const li = document.createElement('li');
+                        const a = document.createElement('a');
+                        a.href = '#' + field.id;
+                        a.textContent = msg;
+                        a.addEventListener('click', (ev) => {
+                            ev.preventDefault();
+                            field.focus();
+                        });
+                        li.appendChild(a);
+                        errSummaryList.appendChild(li);
+                    });
+                    errSummaryEl.hidden = false;
                 }
-                firstBad?.focus();
+                if (statusEl) {
+                    statusEl.classList.remove('is-success');
+                    statusEl.textContent = `Revisa ${badItems.length === 1 ? '1 campo pendiente' : badItems.length + ' campos pendientes'} antes de generar tu solicitud.`;
+                }
+                (errSummaryEl || badItems[0].field).focus();
                 return;
             }
+            if (errSummaryEl) errSummaryEl.hidden = true;
 
             const getVal = (id) => document.getElementById(id)?.value.trim() || 'No especificado';
-            const lines = [
+            const buildMsg = (reqText) => [
                 'Solicitud de cotización a la medida — Cherry Digital',
                 `Empresa o negocio: ${getVal('corp-empresa')}`,
                 `Contacto: ${getVal('corp-nombre')} (${getVal('corp-puesto')})`,
@@ -455,24 +632,65 @@ document.addEventListener('DOMContentLoaded', () => {
                 `Número de sucursales: ${getVal('corp-sucursales')}`,
                 `Presupuesto aproximado: ${getVal('corp-presupuesto')}`,
                 `Fecha deseada: ${getVal('corp-fecha')}`,
-                `Requerimientos:\n${getVal('corp-necesidades')}`,
+                `Requerimientos:\n${reqText}`,
                 'Aviso de privacidad aceptado.'
-            ];
-            const fullMsg = lines.join('\n');
+            ].join('\n');
+
+            const rawReq = getVal('corp-necesidades');
+            const fullMsg = buildMsg(rawReq);
             const subject = `Cotización a la medida: ${getVal('corp-empresa')}`;
+            const encSub = encodeURIComponent(subject);
+            const mailPrefix = `mailto:cherry.digital15@gmail.com?subject=${encSub}&body=`;
+            const waPrefix = 'https://wa.me/5214423248171?text=';
+            const MAX_RAW_LINK = 1800;
+            const MAX_URL_LEN = 1900;
+            const truncTag = '... [resumen recortado para el enlace; usa "Copiar resumen" para enviarlo completo]';
+
+            let linkMsg = fullMsg;
+            let wasTrimmed = false;
+            const fitsLinks = (msg) =>
+                msg.length <= MAX_RAW_LINK &&
+                (mailPrefix.length + encodeURIComponent(msg).length) <= MAX_URL_LEN &&
+                (waPrefix.length + encodeURIComponent(msg).length) <= MAX_URL_LEN;
+
+            if (!fitsLinks(linkMsg)) {
+                wasTrimmed = true;
+                let lo = 0;
+                let hi = rawReq.length;
+                while (lo < hi) {
+                    const mid = Math.ceil((lo + hi) / 2);
+                    const candidate = buildMsg(rawReq.slice(0, mid) + truncTag);
+                    if (fitsLinks(candidate)) lo = mid;
+                    else hi = mid - 1;
+                }
+                linkMsg = buildMsg(rawReq.slice(0, lo) + truncTag);
+                if (!fitsLinks(linkMsg)) {
+                    while (linkMsg.length > 0 && !fitsLinks(linkMsg)) {
+                        linkMsg = linkMsg.slice(0, Math.max(0, linkMsg.length - 40));
+                    }
+                }
+            }
 
             if (previewEl) previewEl.textContent = fullMsg;
+            if (truncNoteEl) {
+                if (wasTrimmed) {
+                    truncNoteEl.textContent = 'Tu resumen supera los ~1,800 caracteres seguros para enlace. Se recortó en los botones de correo y WhatsApp para evitar errores; usa «Copiar resumen» si deseas enviarlo completo.';
+                    truncNoteEl.hidden = false;
+                } else {
+                    truncNoteEl.hidden = true;
+                    truncNoteEl.textContent = '';
+                }
+            }
             if (mailBtn) {
-                const encSub = encodeURIComponent(subject);
-                const encBody = encodeURIComponent(fullMsg);
-                mailBtn.href = `mailto:cherry.digital15@gmail.com?subject=${encSub}&body=${encBody}`;
-                mailBtn.dataset.mailWeb = `https://mail.google.com/mail/?view=cm&fs=1&to=cherry.digital15@gmail.com&su=${encSub}&body=${encBody}`;
-                bindMailLinks(outBox);
+                mailBtn.href = `${mailPrefix}${encodeURIComponent(linkMsg)}`;
             }
             if (waBtn) {
-                waBtn.href = `https://wa.me/5214423248171?text=${encodeURIComponent(fullMsg)}`;
+                waBtn.href = `${waPrefix}${encodeURIComponent(linkMsg)}`;
             }
-            if (statusEl) statusEl.textContent = 'Solicitud lista. Elige enviar por correo o por WhatsApp.';
+            if (statusEl) {
+                statusEl.classList.add('is-success');
+                statusEl.textContent = 'Solicitud lista. Elige enviar por correo o por WhatsApp.';
+            }
             if (outBox) {
                 outBox.hidden = false;
                 outBox.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
@@ -499,8 +717,10 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const pkgNotice = document.getElementById('selectedPkgNotice');
     const waCta = document.getElementById('waCtaLink');
+    const waDirect = document.getElementById('waDirectLink');
     const waFloat = document.getElementById('waFloatLink');
     const mailCta = document.getElementById('mailCtaLink');
+    const mailDirect = document.getElementById('mailDirectLink');
 
     const selectPackage = (label) => {
         if (!label) return;
@@ -511,12 +731,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const msg = 'Hola Cherry Digital, me interesa contratar el paquete ' + label + '.';
         const waHref = 'https://wa.me/5214423248171?text=' + encodeURIComponent(msg);
         if (waCta) waCta.href = waHref;
+        if (waDirect) waDirect.href = waHref;
         if (waFloat) waFloat.href = waHref;
-        if (mailCta) {
-            const sub = encodeURIComponent('Consulta: ' + label);
-            mailCta.href = 'mailto:cherry.digital15@gmail.com?subject=' + sub;
-            mailCta.dataset.mailWeb = 'https://mail.google.com/mail/?view=cm&fs=1&to=cherry.digital15@gmail.com&su=' + sub;
-        }
+        const mailHref = 'mailto:cherry.digital15@gmail.com?subject=' + encodeURIComponent('Consulta: ' + label);
+        if (mailCta) mailCta.href = mailHref;
+        if (mailDirect) mailDirect.href = mailHref;
     };
 
     const urlPkg = new URLSearchParams(window.location.search).get('paquete');

@@ -73,14 +73,44 @@
             log.appendChild(div);
             log.scrollTop = log.scrollHeight;
         };
+        const getFocusable = () => Array.from(
+            panel.querySelectorAll('button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter((el) => el.offsetParent !== null);
+
         const toggle = (force) => {
             const open = typeof force === 'boolean' ? force : !panel.classList.contains('open');
             panel.classList.toggle('open', open);
             btn.setAttribute('aria-expanded', String(open));
-            if (open && input) input.focus();
+            if (open) {
+                (input || close || getFocusable()[0])?.focus();
+            } else {
+                btn.focus();
+            }
         };
         btn.addEventListener('click', () => toggle());
         if (close) close.addEventListener('click', () => toggle(false));
+
+        panel.addEventListener('keydown', (e) => {
+            if (!panel.classList.contains('open')) return;
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                toggle(false);
+                return;
+            }
+            if (e.key === 'Tab') {
+                const items = getFocusable();
+                if (!items.length) return;
+                const first = items[0];
+                const last = items[items.length - 1];
+                if (e.shiftKey && document.activeElement === first) {
+                    e.preventDefault();
+                    last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        });
 
         panel.querySelectorAll('[data-chat-q]').forEach((qBtn) => {
             qBtn.addEventListener('click', () => {

@@ -71,11 +71,13 @@ html.demo-embedded .chat-panel {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
+    min-height: 44px;
     padding: 0.48rem 0.95rem;
     border-radius: 9px;
     font-size: 0.82rem;
     font-weight: 600;
     text-decoration: none;
+    touch-action: manipulation;
     transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     cursor: pointer;
 }
@@ -120,6 +122,7 @@ html.demo-embedded .chat-panel {
 }
 .chat-form button {
     flex: 0 0 auto;
+    min-height: 44px;
     padding: 0.5rem 0.85rem;
     border-radius: 8px;
     border: 0;
@@ -127,7 +130,11 @@ html.demo-embedded .chat-panel {
     color: #fff;
     font-size: 0.82rem;
     font-weight: 700;
+    touch-action: manipulation;
     cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
 @media (max-width: 760px) {
@@ -152,7 +159,8 @@ html.demo-embedded .chat-panel {
     .cherry-demo-btn {
         flex: 0 0 auto;
         white-space: nowrap;
-        padding: 0.42rem 0.8rem;
+        min-height: 44px;
+        padding: 0.5rem 0.85rem;
         font-size: 0.78rem;
         justify-content: center;
     }

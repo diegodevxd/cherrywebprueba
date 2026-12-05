@@ -20,8 +20,9 @@
     <meta name="twitter:description" content="Sitios web rápidos, elegantes y diseñados para convertir visitas en clientes. Paquetes desde $5,000 MXN y proyectos a la medida.">
     <meta name="twitter:image" content="https://cherrycode.dev/img/share-og.jpg">
 
+    <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="logo/logo-mark.png">
-    <link rel="apple-touch-icon" href="logo/LOGO.png">
+    <link rel="apple-touch-icon" href="logo/logo-mark.png">
 
     <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-normal-latin.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-normal-latin.woff2" crossorigin>
@@ -29,7 +30,7 @@
     <link rel="preload" as="image" type="image/avif" media="(min-width: 641px)" href="img/hero/hero-1-800.avif">
 
     <script src="/m-enter.js"></script>
-    <link rel="stylesheet" href="/style.min.css?v=8">
+    <link rel="stylesheet" href="/style.min.css?v=9">
 
     <script type="application/ld+json">
     {
@@ -37,8 +38,14 @@
       "@type": "Organization",
       "name": "Cherry Digital",
       "url": "https://cherrycode.dev/",
-      "logo": "https://cherrycode.dev/logo/LOGO.png",
+      "logo": "https://cherrycode.dev/logo/logo-mark.png",
       "email": "cherry.digital15@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "León",
+        "addressRegion": "Guanajuato",
+        "addressCountry": "MX"
+      },
       "sameAs": [
         "https://www.instagram.com/cherry.digital15/",
         "https://www.youtube.com/@CherryDigital15",
@@ -61,6 +68,9 @@
                 </picture>
                 <span class="brand-word">Cherry Digital<span class="dot">.</span></span>
             </a>
+            <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span>
+            </button>
             <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
                 <a href="#servicios">Servicios</a>
                 <a href="#paquetes">Paquetes</a>
@@ -69,9 +79,6 @@
                 <a href="#equipo">Equipo</a>
                 <a href="#contacto" class="btn-nav">Contacto</a>
             </nav>
-            <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
-                <span></span><span></span>
-            </button>
         </div>
     </header>
 
@@ -83,11 +90,11 @@
             <div class="hero-inner hero-text">
                 <span class="eyebrow">Equipo freelance · Desarrollo web</span>
                 <h1 class="hero-title">
-                    Desarrollo web a medida,<br>
-                    <em>rápido &amp; funcional.</em>
+                    Tu negocio digital,<br>
+                    <em>fresco &amp; funcional.</em>
                 </h1>
                 <p class="hero-lead">
-                    Sitios web rápidos para negocios y proyectos a la medida, desarrollados por un equipo freelance con trato directo y código limpio.
+                    Ponemos la cereza en tu pastel digital. Sitios web rápidos, elegantes y diseñados para convertir visitas en clientes. Desarrollados por ingenieros para impulsar el crecimiento de tu negocio.
                 </p>
                 <div class="hero-actions">
                     <a href="#paquetes" class="btn-solid">
@@ -106,77 +113,113 @@
             </div>
 
             <div class="hero-media">
-                <div class="cherry-stage">
-                    <span class="cherry-floor cherry-floor-b" aria-hidden="true"></span>
-                    <span class="cherry-floor cherry-floor-a" aria-hidden="true"></span>
-
-                    <div class="cherry cherry-b" aria-hidden="true">
-                        <div class="cherry-ring cherry-ring-b">
-                            <div class="cherry-photo">
-                                <picture>
-                                    <source type="image/avif" media="(max-width: 640px)" srcset="img/hero/hero-5-480.avif">
-                                    <source type="image/avif" srcset="img/hero/hero-5-800.avif">
-                                    <source type="image/webp" media="(max-width: 640px)" srcset="img/hero/hero-5-480.webp">
-                                    <source type="image/webp" srcset="img/hero/hero-5-800.webp">
-                                    <img src="img/hero/hero-5-800.webp" alt="" loading="lazy" decoding="async" width="800" height="533">
-                                </picture>
-                                <span class="cherry-gloss cherry-gloss-b"></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="cherry cherry-a">
-                        <div class="cherry-ring cherry-ring-a">
-                            <div class="cherry-photo">
-                                <picture id="heroMainPicture">
-                                    <source id="heroSrcAvifMob" type="image/avif" media="(max-width: 640px)" srcset="img/hero/hero-1-480.avif">
-                                    <source id="heroSrcAvif" type="image/avif" srcset="img/hero/hero-1-800.avif">
-                                    <source id="heroSrcWebpMob" type="image/webp" media="(max-width: 640px)" srcset="img/hero/hero-1-480.webp">
-                                    <source id="heroSrcWebp" type="image/webp" srcset="img/hero/hero-1-800.webp">
-                                    <img id="heroMainImg" src="img/hero/hero-1-800.webp" alt="Desarrollo web a medida en código para negocios" loading="eager" fetchpriority="high" decoding="async" width="800" height="533">
-                                </picture>
-                                <span class="cherry-gloss" aria-hidden="true"></span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <svg class="cherry-art" viewBox="0 0 500 490" fill="none" aria-hidden="true">
+                <div class="hero-showcase">
+                    <svg class="cherry-illust" viewBox="0 0 240 220" fill="none" aria-hidden="true">
                         <defs>
-                            <linearGradient id="stemGradA" x1="165" y1="148" x2="264" y2="42" gradientUnits="userSpaceOnUse">
+                            <radialGradient id="cherryGlowA" cx="35%" cy="30%" r="65%">
+                                <stop offset="0%" stop-color="#FF6B7D"/>
+                                <stop offset="32%" stop-color="#D9263E"/>
+                                <stop offset="76%" stop-color="#A81427"/>
+                                <stop offset="100%" stop-color="#690917"/>
+                            </radialGradient>
+                            <radialGradient id="cherryGlowB" cx="34%" cy="30%" r="66%">
+                                <stop offset="0%" stop-color="#F05266"/>
+                                <stop offset="36%" stop-color="#C42438"/>
+                                <stop offset="80%" stop-color="#911022"/>
+                                <stop offset="100%" stop-color="#580713"/>
+                            </radialGradient>
+                            <linearGradient id="hcStemA" x1="78" y1="98" x2="128" y2="20" gradientUnits="userSpaceOnUse">
                                 <stop offset="0" stop-color="#355D20"/>
                                 <stop offset="0.55" stop-color="#538231"/>
-                                <stop offset="1" stop-color="#6A9840"/>
+                                <stop offset="1" stop-color="#6E9E43"/>
                             </linearGradient>
-                            <linearGradient id="stemGradB" x1="385" y1="178" x2="264" y2="42" gradientUnits="userSpaceOnUse">
+                            <linearGradient id="hcStemB" x1="176" y1="112" x2="128" y2="20" gradientUnits="userSpaceOnUse">
                                 <stop offset="0" stop-color="#2F531C"/>
                                 <stop offset="0.6" stop-color="#4A762B"/>
-                                <stop offset="1" stop-color="#6A9840"/>
+                                <stop offset="1" stop-color="#6E9E43"/>
                             </linearGradient>
-                            <linearGradient id="leafGrad" x1="112" y1="12" x2="264" y2="62" gradientUnits="userSpaceOnUse">
-                                <stop offset="0" stop-color="#79B142"/>
+                            <linearGradient id="hcLeafGrad" x1="44" y1="6" x2="128" y2="34" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" stop-color="#7BB544"/>
                                 <stop offset="0.55" stop-color="#4F832E"/>
                                 <stop offset="1" stop-color="#355E20"/>
                             </linearGradient>
                         </defs>
-                        <path d="M153 144 Q165 151 177 144" stroke="#5A0B17" stroke-opacity="0.38" stroke-width="4" stroke-linecap="round"/>
-                        <path d="M376 174 Q385 180 394 174" stroke="#4D0913" stroke-opacity="0.38" stroke-width="3.2" stroke-linecap="round"/>
-                        <path d="M165 148 C166 96, 206 58, 264 42" stroke="url(#stemGradA)" stroke-width="7.5" stroke-linecap="round"/>
-                        <path d="M166 144 C168 96, 207 60, 262 44" stroke="#B4DE82" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
-                        <path d="M385 178 C380 116, 330 66, 264 42" stroke="url(#stemGradB)" stroke-width="6.2" stroke-linecap="round"/>
-                        <path d="M383 174 C378 115, 329 68, 266 44" stroke="#A6D474" stroke-opacity="0.38" stroke-width="1.4" stroke-linecap="round"/>
-                        <path d="M264 42 C226 6, 146 10, 112 44 C156 76, 224 68, 264 42 Z" fill="url(#leafGrad)"/>
-                        <path d="M118 44 C168 41, 218 42, 261 42" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1.8" stroke-linecap="round"/>
-                        <path d="M164 43 L144 30 M198 42 L176 26 M230 42 L212 28" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1.2" stroke-linecap="round"/>
-                        <path d="M166 44 L148 56 M200 43 L184 59" stroke="#244214" stroke-opacity="0.28" stroke-width="1.1" stroke-linecap="round"/>
-                        <ellipse cx="264" cy="42" rx="7" ry="5.5" transform="rotate(-14 264 42)" fill="#4D3620"/>
-                        <circle cx="262.5" cy="40.5" r="2.2" fill="#7D5C3C" fill-opacity="0.7"/>
-                    </svg>
-                </div>
+                        <ellipse cx="82" cy="202" rx="46" ry="8" fill="#5A0B17" fill-opacity="0.16"/>
+                        <ellipse cx="174" cy="186" rx="34" ry="6.5" fill="#4D0913" fill-opacity="0.14"/>
 
-                <div class="hero-lens-tabs" role="group" aria-label="Cambiar vista del proyecto">
-                    <button type="button" class="hero-lens-btn active" data-hero-lens="1" aria-pressed="true">Arranque</button>
-                    <button type="button" class="hero-lens-btn" data-hero-lens="2" aria-pressed="false">Multipágina</button>
-                    <button type="button" class="hero-lens-btn" data-hero-lens="4" aria-pressed="false">Sistemas 24/7</button>
+                        <!-- Cereza secundaria (derecha) -->
+                        <circle cx="174" cy="138" r="44" fill="url(#cherryGlowB)"/>
+                        <ellipse cx="158" cy="119" rx="13" ry="7.5" transform="rotate(-32 158 119)" fill="#FFFFFF" fill-opacity="0.34"/>
+                        <circle cx="151" cy="126" r="3" fill="#FFFFFF" fill-opacity="0.48"/>
+                        <path d="M164 98 Q174 105 184 98" stroke="#4D0913" stroke-opacity="0.45" stroke-width="2.6" stroke-linecap="round"/>
+
+                        <!-- Cereza principal (izquierda) -->
+                        <circle cx="82" cy="144" r="56" fill="url(#cherryGlowA)"/>
+                        <ellipse cx="62" cy="119" rx="17" ry="9.5" transform="rotate(-32 62 119)" fill="#FFFFFF" fill-opacity="0.44"/>
+                        <circle cx="53" cy="128" r="3.8" fill="#FFFFFF" fill-opacity="0.62"/>
+                        <path d="M56 184 Q82 197 110 183" stroke="#FFBAC3" stroke-opacity="0.22" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M70 92 Q82 100 94 92" stroke="#5A0B17" stroke-opacity="0.48" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- Tallos y hoja -->
+                        <path d="M82 94 C84 62, 102 36, 128 20" stroke="url(#hcStemA)" stroke-width="5.2" stroke-linecap="round"/>
+                        <path d="M83 91 C85 62, 102 38, 127 22" stroke="#BCE48C" stroke-opacity="0.45" stroke-width="1.3" stroke-linecap="round"/>
+                        <path d="M174 100 C170 66, 152 38, 128 20" stroke="url(#hcStemB)" stroke-width="4.4" stroke-linecap="round"/>
+                        <path d="M172 97 C168 65, 151 39, 129 22" stroke="#ADD87C" stroke-opacity="0.38" stroke-width="1.1" stroke-linecap="round"/>
+                        <path d="M128 20 C108 3, 62 5, 44 23 C68 41, 106 36, 128 20 Z" fill="url(#hcLeafGrad)"/>
+                        <path d="M48 23 C75 21, 102 21, 126 20" stroke="#FFFFFF" stroke-opacity="0.42" stroke-width="1.3" stroke-linecap="round"/>
+                        <path d="M74 22 L62 14 M94 21 L82 12 M110 21 L101 13" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="1" stroke-linecap="round"/>
+                        <ellipse cx="128" cy="20" rx="5.2" ry="4" transform="rotate(-14 128 20)" fill="#4D3620"/>
+                    </svg>
+
+                    <div class="hero-carousel" id="heroCarousel" role="region" aria-roledescription="carrusel" aria-label="Galería de soluciones Cherry Digital">
+                        <div class="hero-carousel-viewport">
+                            <div class="hero-carousel-track" id="heroCarouselTrack">
+                                <div class="hero-carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 3: Arranque digital">
+                                    <picture>
+                                        <source type="image/avif" media="(max-width: 640px)" srcset="img/hero/hero-1-480.avif">
+                                        <source type="image/avif" srcset="img/hero/hero-1-800.avif">
+                                        <source type="image/webp" media="(max-width: 640px)" srcset="img/hero/hero-1-480.webp">
+                                        <source type="image/webp" srcset="img/hero/hero-1-800.webp">
+                                        <img src="img/hero/hero-1-800.webp" alt="Desarrollo web a medida en código limpio para negocios" loading="eager" fetchpriority="high" decoding="async" width="800" height="533">
+                                    </picture>
+                                </div>
+                                <div class="hero-carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 3: Presencia multipágina">
+                                    <picture>
+                                        <source type="image/avif" media="(max-width: 640px)" srcset="img/hero/hero-2-480.avif">
+                                        <source type="image/avif" srcset="img/hero/hero-2-800.avif">
+                                        <source type="image/webp" media="(max-width: 640px)" srcset="img/hero/hero-2-480.webp">
+                                        <source type="image/webp" srcset="img/hero/hero-2-800.webp">
+                                        <img src="img/hero/hero-2-800.webp" alt="Equipo colaborando frente a laptops en sitio multipágina" loading="lazy" decoding="async" width="800" height="533">
+                                    </picture>
+                                </div>
+                                <div class="hero-carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 3: Sistemas y automatización 24/7">
+                                    <picture>
+                                        <source type="image/avif" media="(max-width: 640px)" srcset="img/hero/hero-4-480.avif">
+                                        <source type="image/avif" srcset="img/hero/hero-4-800.avif">
+                                        <source type="image/webp" media="(max-width: 640px)" srcset="img/hero/hero-4-480.webp">
+                                        <source type="image/webp" srcset="img/hero/hero-4-800.webp">
+                                        <img src="img/hero/hero-4-800.webp" alt="Panel de métricas y sistemas automatizados 24/7" loading="lazy" decoding="async" width="800" height="533">
+                                    </picture>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hero-carousel-bar">
+                            <span class="hc-status" id="hcStatus" aria-live="off">01 / 03 · Arranque</span>
+                            <div class="hc-controls">
+                                <button type="button" class="hc-btn" id="hcPrev" aria-label="Imagen anterior del carrusel">&larr;</button>
+                                <div class="hc-dots" role="group" aria-label="Elegir diapositiva">
+                                    <button type="button" class="hc-dot active" data-hc-slide="0" aria-label="Diapositiva 1: Arranque" aria-pressed="true"></button>
+                                    <button type="button" class="hc-dot" data-hc-slide="1" aria-label="Diapositiva 2: Multipágina" aria-pressed="false"></button>
+                                    <button type="button" class="hc-dot" data-hc-slide="2" aria-label="Diapositiva 3: Sistemas 24/7" aria-pressed="false"></button>
+                                </div>
+                                <button type="button" class="hc-btn hc-pause" id="hcPause" aria-label="Pausar carrusel" aria-pressed="false" title="Pausar carrusel">
+                                    <span aria-hidden="true">&#10074;&#10074;</span>
+                                </button>
+                                <button type="button" class="hc-btn" id="hcNext" aria-label="Siguiente imagen del carrusel">&rarr;</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -281,7 +324,7 @@
             <div class="section-head">
                 <span class="eyebrow">Inversión</span>
                 <h2 class="section-title">Paquetes de desarrollo web y mantenimiento.</h2>
-                <p class="section-sub">Alcance claro desde el inicio para negocios que arrancan, crecen o requieren mantenimiento continuo. Para proyectos de 9+ secciones o funciones especiales, cotiza en la sección <a href="#corporativo" class="inline-link">A la medida</a>.</p>
+                <p class="section-sub">Alcance claro desde el inicio para negocios que arrancan, crecen o requieren mantenimiento continuo. Hosting y dominio se cobran aparte (nosotros los gestionamos y tú pagas su costo anual; el dominio queda a tu nombre). <strong>El código es tuyo al terminar y liquidar.</strong> Para proyectos de 9+ secciones o funciones especiales, cotiza en <a href="#corporativo" class="inline-link">A la medida</a>.</p>
             </div>
 
             <div class="pricing-grid">
@@ -295,6 +338,7 @@
                         <span class="amount">$5,000</span>
                         <span class="currency">MXN</span>
                     </div>
+                    <p class="plan-hosting-note">Hosting y dominio aparte · nosotros los gestionamos, dominio a tu nombre.</p>
                     <ul class="feature-list">
                         <li>Landing page profesional (4 secciones)</li>
                         <li>Formulario de contacto simple</li>
@@ -302,6 +346,7 @@
                         <li>Botón de descarga (1 archivo PDF)</li>
                         <li>Ubicación en Google Maps + horarios</li>
                         <li>Capacitación básica al finalizar</li>
+                        <li>El código es tuyo al terminar y liquidar</li>
                     </ul>
                     <p class="plan-delivery"><span>Entrega</span> 5–7 días hábiles</p>
                     <div class="plan-actions">
@@ -320,6 +365,7 @@
                         <span class="amount">$8,000</span>
                         <span class="currency">MXN</span>
                     </div>
+                    <p class="plan-hosting-note">Hosting y dominio aparte · nosotros los gestionamos, dominio a tu nombre.</p>
                     <ul class="feature-list">
                         <li>Sitio de 6 secciones + carrusel de testimonios</li>
                         <li>Formulario de contacto avanzado</li>
@@ -329,8 +375,11 @@
                         <li>Videos con enlace (YouTube / Drive)</li>
                         <li>Chatbot de atención 24/7</li>
                         <li>Capacitación básica al finalizar</li>
+                        <li>El código es tuyo al terminar y liquidar</li>
                     </ul>
+                    <p class="plan-chatbot-note"><strong>Chatbot 24/7:</strong> elige respuestas predeterminadas / IA local (sin costo mensual) o IA en la nube (con tu API key del proveedor).</p>
                     <p class="plan-delivery"><span>Entrega</span> 10–14 días hábiles</p>
+                    <p class="plan-extra">Extra opcional: tienda en línea (catálogo con pedidos por WhatsApp o transferencia; sin cobro en línea por ahora)</p>
                     <div class="plan-actions">
                         <a href="demos/next-level/index.html" class="btn-outline">Ver demo</a>
                         <a href="#contacto" class="btn-solid" data-select-pkg="Next Level ($8,000 MXN)">Me interesa</a>
@@ -346,6 +395,7 @@
                         <span class="amount">$10,000</span>
                         <span class="currency">MXN</span>
                     </div>
+                    <p class="plan-hosting-note">Hosting y dominio aparte · nosotros los gestionamos, dominio a tu nombre.</p>
                     <ul class="feature-list">
                         <li>Sitio de 8 secciones (certificaciones y promociones)</li>
                         <li>Formulario de contacto avanzado</li>
@@ -355,9 +405,11 @@
                         <li>Videos con enlace o simulador interactivo</li>
                         <li>Testimonios + Chatbot 24/7</li>
                         <li>Capacitación básica al finalizar</li>
+                        <li>El código es tuyo al terminar y liquidar</li>
                     </ul>
+                    <p class="plan-chatbot-note"><strong>Chatbot 24/7:</strong> elige respuestas predeterminadas / IA local (sin costo mensual) o IA en la nube (con tu API key del proveedor).</p>
                     <p class="plan-delivery"><span>Entrega</span> 3–4 semanas</p>
-                    <p class="plan-extra">Extras opcionales: tienda en línea · pasarela de pagos</p>
+                    <p class="plan-extra">Extra opcional: tienda en línea (catálogo con pedidos por WhatsApp o transferencia; sin cobro en línea por ahora)</p>
                     <div class="plan-actions">
                         <a href="demos/rise-plus/index.html" class="btn-outline">Ver demo</a>
                         <a href="#contacto" class="btn-solid" data-select-pkg="Rise Plus ($10,000 MXN)">Me interesa</a>
@@ -366,7 +418,7 @@
 
                 <!-- Mantenimiento (mensual) -->
                 <article class="plan plan-monthly">
-                    <span class="plan-badge badge-new">Nuevo · Mensual</span>
+                    <span class="plan-badge badge-new">Conviene desde 3 cambios</span>
                     <header class="plan-head">
                         <h3 class="plan-name">Mantenimiento</h3>
                     </header>
@@ -374,16 +426,17 @@
                         <span class="amount">$1,000</span>
                         <span class="currency">MXN / mes</span>
                     </div>
+                    <p class="plan-hosting-note">Sin plazo forzoso · hosting y dominio aparte.</p>
                     <ul class="feature-list">
-                        <li>Actualizaciones de contenido (textos, fotos, promos)</li>
-                        <li>Respaldos periódicos de tu sitio</li>
-                        <li>Monitoreo de seguridad y disponibilidad</li>
-                        <li>Ajustes menores de diseño</li>
-                        <li>Soporte prioritario por WhatsApp</li>
-                        <li>Reporte mensual de tu sitio</li>
+                        <li>Hasta 4 cambios menores al mes (textos, fotos, precios, promos)</li>
+                        <li>Cambios aplicados en máximo 2 días hábiles</li>
+                        <li>Respaldo mensual y monitoreo en línea</li>
+                        <li>Gestión de renovación de hosting y dominio</li>
+                        <li>Cambio menor adicional en el mes: $250 MXN c/u</li>
+                        <li>Sin plan: cada cambio menor cuesta $350 MXN</li>
                     </ul>
-                    <p class="plan-delivery"><span>Modalidad</span> Pago mensual · cancela cuando quieras</p>
-                    <p class="plan-extra">Complemento ideal para cualquier paquete</p>
+                    <p class="plan-delivery"><span>Modalidad</span> Cancela cuando quieras · tu sitio sigue en línea mientras el hosting esté pagado</p>
+                    <p class="plan-extra">Cambios mayores (nueva sección o función) se cotizan aparte</p>
                     <div class="plan-actions">
                         <a href="demos/mantenimiento/index.html" class="btn-outline">Ver demo</a>
                         <a href="#contacto" class="btn-solid" data-select-pkg="Mantenimiento ($1,000 MXN / mes)">Me interesa</a>
@@ -421,16 +474,29 @@
                         <tr><th scope="row">Direcciones en Google Maps</th><td>1</td><td class="col-featured">2</td><td>Ilimitadas</td></tr>
                         <tr><th scope="row">Carrusel de testimonios</th><td class="no">—</td><td class="col-featured yes">Sí</td><td class="yes">Sí</td></tr>
                         <tr><th scope="row">Videos con enlace</th><td class="no">—</td><td class="col-featured yes">Sí</td><td class="yes">Sí</td></tr>
-                        <tr><th scope="row">Chatbot 24/7</th><td class="no">—</td><td class="col-featured yes">Sí</td><td class="yes">Sí</td></tr>
+                        <tr><th scope="row">Chatbot 24/7</th><td class="no">—</td><td class="col-featured yes">Sí (IA local/fija o nube*)</td><td class="yes">Sí (IA local/fija o nube*)</td></tr>
                         <tr><th scope="row">Simulador interactivo</th><td class="no">—</td><td class="col-featured no">—</td><td class="yes">Sí</td></tr>
                         <tr><th scope="row">Certificaciones y promociones</th><td class="no">—</td><td class="col-featured no">—</td><td class="yes">Sí</td></tr>
+                        <tr><th scope="row">Tienda en línea (extra opcional)</th><td class="no">—</td><td class="col-featured yes">Catálogo sin cobro en línea</td><td class="yes">Catálogo sin cobro en línea</td></tr>
                         <tr><th scope="row">Capacitación básica</th><td class="yes">Sí</td><td class="col-featured yes">Sí</td><td class="yes">Sí</td></tr>
+                        <tr><th scope="row">Propiedad del código</th><td class="yes">Tuyo al terminar</td><td class="col-featured yes">Tuyo al terminar</td><td class="yes">Tuyo al terminar</td></tr>
                         <tr><th scope="row">Tiempo de entrega</th><td>5–7 días</td><td class="col-featured">10–14 días</td><td>3–4 semanas</td></tr>
                         <tr class="row-price"><th scope="row">Precio base</th><td>$5,000 MXN</td><td class="col-featured">$8,000 MXN</td><td>$10,000 MXN</td></tr>
                     </tbody>
                 </table>
             </div>
-            <p class="compare-iva-note">Los precios publicados corresponden al total a pagar por transferencia bancaria. ¿Necesitas más de 8 secciones o integraciones especiales? Revisa la sección <a href="#corporativo" class="inline-link">A la medida</a>.</p>
+            <p class="compare-note">Precios totales mediante transferencia (<strong>50% anticipo al iniciar y 50% al entregar</strong>; sin CFDI). <strong>El código es tuyo al terminar y liquidar.</strong> Hosting y dominio se cobran aparte: nosotros los gestionamos y tú pagas su costo anual (hosting ~$1,000 MXN/año; dominio según extensión .com o .com.mx, siempre a tu nombre). *Chatbot 24/7: eliges respuestas predeterminadas / IA local sin costo mensual, o IA en la nube (el costo de la API key del proveedor corre por tu cuenta). Tienda en línea (extra opcional desde Next Level, +$3,000 MXN): catálogo con pedidos por WhatsApp o transferencia; sin cobro en línea por ahora. ¿Necesitas 9+ secciones? Revisa <a href="#corporativo" class="inline-link">A la medida</a>.</p>
+            <div class="compare-maint-callout">
+                <div>
+                    <h3>Después de la entrega: Plan Mantenimiento ($1,000 MXN/mes)</h3>
+                    <p>Incluye hasta <strong>4 cambios menores al mes</strong> (textos, fotos, precios, promos) aplicados en máximo 2 días hábiles, respaldo mensual, monitoreo en línea y gestión de renovación de hosting y dominio. Sin plazo forzoso: cancelas cuando quieras y tu sitio sigue en línea mientras el hosting esté pagado.</p>
+                </div>
+                <div class="compare-maint-prices">
+                    <span>Conviene desde <strong>3 cambios al mes</strong> (3 &times; $350 = $1,050).</span>
+                    <span>Cambio menor adicional en el plan: <strong>$250 MXN c/u</strong>.</span>
+                    <span>Sin plan: <strong>$350 MXN</strong> por cambio menor · cambios mayores aparte.</span>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -507,7 +573,7 @@
                             <p>Estructura semántica, navegación por teclado, rendimiento cuidado y metadatos técnicos.</p>
                         </article>
                     </div>
-                    <p class="corp-scope-note">Cada capacidad se cotiza por alcance y con entregas por etapas, pagando por transferencia bancaria (por ahora no emitimos factura).</p>
+                    <p class="corp-scope-note">Cada capacidad se cotiza por alcance y con entregas por etapas, pagando por transferencia bancaria (50% de anticipo al iniciar y 50% al entregar; por ahora no emitimos factura). Al terminar y liquidar, el código es tuyo.</p>
                 </div>
 
                 <div class="corp-form-card">
@@ -515,15 +581,19 @@
                     <p class="corp-form-sub">Cuéntanos qué necesitas para preparar un resumen estructurado y enviarlo directo al equipo por correo o WhatsApp.</p>
 
                     <form id="corpForm" novalidate>
+                        <div class="corp-error-summary" id="corpErrorSummary" role="alert" tabindex="-1" hidden>
+                            <strong id="corpErrorSummaryTitle">Revisa los siguientes campos antes de continuar:</strong>
+                            <ul id="corpErrorSummaryList"></ul>
+                        </div>
                         <div class="field-grid">
                             <div class="field-block">
                                 <label class="field-label" for="corp-empresa">Empresa o negocio *</label>
-                                <input class="field-input" id="corp-empresa" name="empresa" type="text" required autocomplete="organization" aria-describedby="corp-empresa-error">
+                                <input class="field-input" id="corp-empresa" name="empresa" type="text" maxlength="120" required autocomplete="organization" aria-describedby="corp-empresa-error">
                                 <p class="field-error" id="corp-empresa-error"></p>
                             </div>
                             <div class="field-block">
                                 <label class="field-label" for="corp-nombre">Nombre completo *</label>
-                                <input class="field-input" id="corp-nombre" name="nombre" type="text" required autocomplete="name" aria-describedby="corp-nombre-error">
+                                <input class="field-input" id="corp-nombre" name="nombre" type="text" maxlength="120" required autocomplete="name" aria-describedby="corp-nombre-error">
                                 <p class="field-error" id="corp-nombre-error"></p>
                             </div>
                         </div>
@@ -531,12 +601,13 @@
                         <div class="field-grid">
                             <div class="field-block">
                                 <label class="field-label" for="corp-puesto">Puesto *</label>
-                                <input class="field-input" id="corp-puesto" name="puesto" type="text" required autocomplete="organization-title" aria-describedby="corp-puesto-error">
+                                <input class="field-input" id="corp-puesto" name="puesto" type="text" maxlength="120" required autocomplete="organization-title" aria-describedby="corp-puesto-error">
                                 <p class="field-error" id="corp-puesto-error"></p>
                             </div>
                             <div class="field-block">
                                 <label class="field-label" for="corp-sucursales">Número de sucursales *</label>
                                 <select class="field-input" id="corp-sucursales" name="sucursales" required aria-describedby="corp-sucursales-error">
+                                    <option value="" selected disabled>Selecciona una opción</option>
                                     <option value="1 sucursal / sede única">1 sucursal / sede única</option>
                                     <option value="2 a 5 sucursales">2 a 5 sucursales</option>
                                     <option value="6 a 20 sucursales">6 a 20 sucursales</option>
@@ -549,12 +620,12 @@
                         <div class="field-grid">
                             <div class="field-block">
                                 <label class="field-label" for="corp-correo">Correo electrónico *</label>
-                                <input class="field-input" id="corp-correo" name="correo" type="email" required autocomplete="email" aria-describedby="corp-correo-error">
+                                <input class="field-input" id="corp-correo" name="correo" type="email" maxlength="120" required autocomplete="email" aria-describedby="corp-correo-error">
                                 <p class="field-error" id="corp-correo-error"></p>
                             </div>
                             <div class="field-block">
                                 <label class="field-label" for="corp-telefono">Teléfono *</label>
-                                <input class="field-input" id="corp-telefono" name="telefono" type="tel" required autocomplete="tel" aria-describedby="corp-telefono-error">
+                                <input class="field-input" id="corp-telefono" name="telefono" type="tel" maxlength="30" required autocomplete="tel" aria-describedby="corp-telefono-error">
                                 <p class="field-error" id="corp-telefono-error"></p>
                             </div>
                         </div>
@@ -579,7 +650,8 @@
 
                         <div class="field-block">
                             <label class="field-label" for="corp-necesidades">¿Qué necesitan construir? *</label>
-                            <textarea class="field-input" id="corp-necesidades" name="necesidades" rows="3" required placeholder="Describe secciones, integraciones (CRM/ERP), CMS, sucursales o idiomas requeridos" aria-describedby="corp-necesidades-error"></textarea>
+                            <textarea class="field-input" id="corp-necesidades" name="necesidades" rows="3" maxlength="1200" required placeholder="Describe secciones, integraciones (CRM/ERP), CMS, sucursales o idiomas requeridos" aria-describedby="corp-necesidades-hint corp-necesidades-error"></textarea>
+                            <p class="field-hint" id="corp-necesidades-hint">Sugerencia: describe lo principal en máximo 1,200 caracteres.</p>
                             <p class="field-error" id="corp-necesidades-error"></p>
                         </div>
 
@@ -599,8 +671,9 @@
                         <h4>Resumen listo para enviar</h4>
                         <p>Elige el canal que prefieras para enviarnos esta solicitud:</p>
                         <pre class="corp-preview" id="corpMessagePreview"></pre>
+                        <p class="corp-trunc-note" id="corpTruncNote" role="status" aria-live="polite" hidden></p>
                         <div class="corp-send-actions">
-                            <a href="mailto:cherry.digital15@gmail.com" id="corpSendMail" class="btn-solid js-mail">Abrir en correo</a>
+                            <a href="mailto:cherry.digital15@gmail.com" id="corpSendMail" class="btn-solid">Abrir en correo</a>
                             <a href="https://wa.me/5214423248171" id="corpSendWa" class="btn-whatsapp" target="_blank" rel="noopener">Enviar por WhatsApp</a>
                             <button type="button" id="corpCopyBtn" class="btn-outline">Copiar resumen</button>
                         </div>
@@ -638,7 +711,7 @@
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><line x1="7" y1="7.5" x2="7" y2="7.5"/><line x1="7" y1="16.5" x2="7" y2="16.5"/></svg>
                             </span>
                             <h3>Hosting y servidor</h3>
-                            <p>Es el espacio donde vive tu sitio en internet disponible 24/7. Para proyectos estándar se contrata aparte (~$1,000/año) o puede desplegarse en la nube de tu empresa.</p>
+                            <p>Se cobra aparte del desarrollo (~$1,000 MXN/año en proyectos estándar) o puede ir en la nube de tu empresa. Nosotros lo gestionamos y tú pagas su costo anual aparte.</p>
                         </article>
 
                         <article class="concept-card">
@@ -646,7 +719,7 @@
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>
                             </span>
                             <h3>Dominio propio</h3>
-                            <p>Tu dirección institucional en internet, como <strong>tuempresa.com</strong>, bajo titularidad y control de tu organización.</p>
+                            <p>Tu dirección institucional (como <strong>tuempresa.com</strong> o <strong>.com.mx</strong>). Se cobra aparte según la extensión; nosotros lo gestionamos y siempre queda a tu nombre.</p>
                         </article>
 
                         <article class="concept-card">
@@ -662,7 +735,7 @@
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z"/><circle cx="9" cy="10.5" r="0.6" fill="currentColor"/><circle cx="12" cy="10.5" r="0.6" fill="currentColor"/><circle cx="15" cy="10.5" r="0.6" fill="currentColor"/></svg>
                             </span>
                             <h3>Asistente / Chatbot</h3>
-                            <p>Atención automatizada con respuestas frecuentes y canalización hacia formulario o WhatsApp.</p>
+                            <p>Eliges entre respuestas predeterminadas o IA local (sin costo mensual) o IA en la nube (el costo de la API key del proveedor corre por tu cuenta).</p>
                         </article>
 
                     </div>
@@ -672,22 +745,23 @@
                         <h3>¿Cuánto costaría tu sitio?</h3>
                         <div class="sim" data-sim>
                             <div class="sim-field">
-                                <span class="sim-label">Secciones</span>
-                                <div class="sim-seg" data-sim-sections>
-                                    <button type="button" data-val="4" class="active">4</button>
-                                    <button type="button" data-val="6">6</button>
-                                    <button type="button" data-val="8">8</button>
-                                    <button type="button" data-val="custom">9+ / A medida</button>
+                                <span class="sim-label" id="simSectionsLabel">Secciones</span>
+                                <div class="sim-seg" data-sim-sections role="group" aria-labelledby="simSectionsLabel">
+                                    <button type="button" data-val="4" class="active" aria-pressed="true">4</button>
+                                    <button type="button" data-val="6" aria-pressed="false">6</button>
+                                    <button type="button" data-val="8" aria-pressed="false">8</button>
+                                    <button type="button" data-val="custom" aria-pressed="false">9+ / A medida</button>
                                 </div>
                             </div>
                             <div class="sim-field">
-                                <span class="sim-label">Extras</span>
-                                <div class="sim-seg sim-seg-multi">
-                                    <button type="button" data-sim-toggle="chatbot">Chatbot 24/7</button>
-                                    <button type="button" data-sim-toggle="tienda">Tienda en línea</button>
+                                <span class="sim-label" id="simExtrasLabel">Extras</span>
+                                <div class="sim-seg sim-seg-multi" role="group" aria-labelledby="simExtrasLabel">
+                                    <button type="button" data-sim-toggle="chatbot" aria-pressed="false">Chatbot 24/7</button>
+                                    <button type="button" data-sim-toggle="tienda" aria-pressed="false" disabled>Tienda · Desde Next Level</button>
                                 </div>
+                                <p class="sim-hint" data-sim-tienda-hint>Tienda en línea disponible desde Next Level (catálogo con pedidos por WhatsApp o transferencia; sin cobro en línea por ahora).</p>
                             </div>
-                            <div class="sim-result">
+                            <div class="sim-result" aria-live="polite" aria-atomic="true">
                                 <div>
                                     <span class="sim-amount" data-sim-amount>$5,000</span>
                                     <span class="sim-cur" data-sim-cur>MXN aprox.</span>
@@ -699,6 +773,7 @@
                         </div>
                     </article>
                 </div>
+                <p class="compare-note"><strong>Sobre Tienda en línea:</strong> extra opcional disponible desde Next Level (+$3,000 MXN); funciona como catálogo con pedidos por WhatsApp o transferencia bancaria, sin cobro en línea por ahora.</p>
             </div>
         </div>
     </section>
@@ -744,15 +819,23 @@
                 </details>
                 <details>
                     <summary>Métodos de pago <span class="acc-icon" aria-hidden="true"></span></summary>
-                    <p>Se aceptan únicamente pagos mediante transferencia bancaria.</p>
+                    <p>Se aceptan únicamente pagos mediante transferencia bancaria: <strong>50% de anticipo al iniciar y 50% al entregar</strong>.</p>
+                </details>
+                <details>
+                    <summary>Hosting y dominio <span class="acc-icon" aria-hidden="true"></span></summary>
+                    <p>Se cobran aparte del desarrollo de la página. Nosotros los gestionamos y el cliente paga su costo anual aparte (hosting ~$1,000 MXN/año; dominio según la extensión, .com o .com.mx). El dominio siempre queda a nombre del cliente.</p>
+                </details>
+                <details>
+                    <summary>Propiedad del código <span class="acc-icon" aria-hidden="true"></span></summary>
+                    <p>Al terminar y liquidar el proyecto, te entregamos el código completo de tu sitio web. El código es tuyo.</p>
                 </details>
                 <details>
                     <summary>Factura fiscal <span class="acc-icon" aria-hidden="true"></span></summary>
                     <p>Por ahora no emitimos factura (CFDI), ya que trabajamos como equipo freelance. Los precios publicados son el total a pagar mediante transferencia bancaria.</p>
                 </details>
                 <details>
-                    <summary>Alcance y ajustes <span class="acc-icon" aria-hidden="true"></span></summary>
-                    <p>El servicio incluye lo detallado en cada paquete. Cualquier ajuste, modificación o solicitud adicional se cotiza por separado. Tiempos y precios se confirman al aceptar la cotización.</p>
+                    <summary>Alcance, mantenimiento y cambios <span class="acc-icon" aria-hidden="true"></span></summary>
+                    <p>El desarrollo incluye lo detallado en cada paquete; cualquier ajuste o solicitud adicional durante el proyecto se cotiza por separado. Después de la entrega, puedes contratar el Plan Mantenimiento ($1,000 MXN/mes, sin plazo forzoso: hasta 4 cambios menores/mes en máx. 2 días hábiles, respaldo mensual, monitoreo en línea y gestión de renovación de hosting y dominio; adicional $250 MXN) o solicitar cambios menores sin plan por $350 MXN cada uno. Cambios mayores (sección o función nueva) se cotizan aparte.</p>
                 </details>
                 <details>
                     <summary>Contrato de prestación de servicios <span class="acc-icon" aria-hidden="true"></span></summary>
@@ -771,6 +854,11 @@
                     <span class="eyebrow eyebrow-invert">¿Listo para empezar?</span>
                     <h2>Hablemos de tu próximo proyecto.</h2>
                     <p>Cuéntanos qué necesitas y te ayudamos a elegir el paquete ideal o a preparar una cotización a la medida.</p>
+                    <ol class="hire-steps" aria-label="Pasos para contratar">
+                        <li><span class="hire-step-num" aria-hidden="true">01</span><div><strong>Eliges tu paquete o alcance</strong><span>Revisa las opciones base o envíanos tu solicitud a la medida.</span></div></li>
+                        <li><span class="hire-step-num" aria-hidden="true">02</span><div><strong>Nos escribes directo</strong><span>Platicamos por WhatsApp o correo para confirmar tus necesidades.</span></div></li>
+                        <li><span class="hire-step-num" aria-hidden="true">03</span><div><strong>Propuesta, contrato y 50/50</strong><span>Te enviamos propuesta y contrato; inicias con 50% de anticipo por transferencia y liquidas el 50% al entregar (el código es tuyo).</span></div></li>
+                    </ol>
                     <p class="selected-pkg-pill" id="selectedPkgNotice" hidden></p>
                     <a href="https://wa.me/5214423248171" id="waCtaLink" class="btn-whatsapp" target="_blank" rel="noopener">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43l-.48-.01c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
@@ -780,6 +868,20 @@
 
                 <div class="cta-channels">
                     <p class="channels-label">Canales directos</p>
+                    <div class="direct-contacts">
+                        <a href="https://wa.me/5214423248171" id="waDirectLink" class="direct-contact-item" target="_blank" rel="noopener">
+                            <span class="direct-contact-k">WhatsApp</span>
+                            <span class="direct-contact-v">+52 442 324 8171</span>
+                        </a>
+                        <a href="mailto:cherry.digital15@gmail.com?subject=Consulta%20desde%20la%20web" id="mailDirectLink" class="direct-contact-item">
+                            <span class="direct-contact-k">Correo</span>
+                            <span class="direct-contact-v">cherry.digital15@gmail.com</span>
+                        </a>
+                        <div class="direct-contact-item direct-contact-loc">
+                            <span class="direct-contact-k">Ubicación</span>
+                            <span class="direct-contact-v">León, Guanajuato, México</span>
+                        </div>
+                    </div>
                     <div class="social-row social-row--invert">
                         <a href="https://www.facebook.com/share/14SLVMsYhkg/?mibextid=wwXIfr" class="social-icon" target="_blank" rel="noopener" aria-label="Facebook de Cherry Digital">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8.5V7c0-.55.45-1 1-1h1.5V3.5H14A3.5 3.5 0 0 0 10.5 7v1.5H8V11h2.5v10H14V11h2.4l.4-2.5H14Z"/></svg>
@@ -793,7 +895,7 @@
                         <a href="https://www.youtube.com/@CherryDigital15" class="social-icon" target="_blank" rel="noopener" aria-label="YouTube de Cherry Digital">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="11" rx="3.5"/><path d="M10.5 9.7v4.6l4-2.3-4-2.3Z" fill="currentColor" stroke="none"/></svg>
                         </a>
-                        <a href="mailto:cherry.digital15@gmail.com?subject=Consulta%20desde%20la%20web" id="mailCtaLink" class="social-icon js-mail" data-mail-web="https://mail.google.com/mail/?view=cm&fs=1&to=cherry.digital15@gmail.com&su=Consulta%20desde%20la%20web" aria-label="Escribir a Cherry Digital por correo">
+                        <a href="mailto:cherry.digital15@gmail.com?subject=Consulta%20desde%20la%20web" id="mailCtaLink" class="social-icon" aria-label="Escribir a Cherry Digital por correo">
                             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M4.5 7l7.5 6 7.5-6"/></svg>
                         </a>
                     </div>
@@ -802,7 +904,7 @@
 
             <div class="footer-inner">
                 <span class="logo">Cherry<span class="dot">.</span></span>
-                <p>&copy; 2026 Cherry Digital · Equipo de desarrollo web freelance</p>
+                <p>&copy; 2026 Cherry Digital · Equipo freelance · León, Guanajuato, México</p>
                 <div class="footer-links">
                     <a href="/aviso-de-privacidad" class="footer-privacy">Aviso de privacidad</a>
                     <a href="#inicio" class="footer-top">Volver arriba ↑</a>
@@ -836,6 +938,6 @@
         <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.24 8.24 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.16.25-.64.81-.79.98-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43l-.48-.01c-.16 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.16 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
     </a>
 
-    <script src="/script.min.js?v=8" defer></script>
+    <script src="/script.min.js?v=9" defer></script>
 </body>
 </html>
